@@ -9,22 +9,21 @@ public class Couteau {
     private Vecteur vect;
     private ChargeImage imgChar;
     private int vitesseRotation;
-    private int actuelRotation;
+
 
     public Couteau(Vecteur vect, ChargeImage imgChar, int vitesse){
         this.vect = vect;
         this.imgChar = imgChar;
         vitesseRotation = vitesse;
         couteauActif.add(this);
-        actuelRotation = 0;
     }
 
 
     public void addRotation(){
-        if (actuelRotation < 360)
-            actuelRotation+=3;
+        if (vect.getDirection() < 360)
+            vect.addDirection(3);
         else
-            actuelRotation = 0;
+            vect.setDirection(0);
     }
 
 
@@ -44,7 +43,7 @@ public class Couteau {
 
 
     public int getActuelRotation() {
-        return actuelRotation;
+        return vect.getDirection();
     }
 
 

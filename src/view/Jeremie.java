@@ -1,5 +1,6 @@
 package src.view;
 
+import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
@@ -18,23 +19,22 @@ public class Jeremie extends JPanel{
 
     public Jeremie(){
         this.setPreferredSize(new Dimension(300, 300));
-        c = new Couteau(new Vecteur(0, 0, false, new Coord(0,0)), ChargeImage.couteau, 1);
+        c = new Couteau(new Vecteur(0, 0, false, new Coord(100,0)), ChargeImage.couteau, 1);
         this.update();
     }
 
     public void update(){
-        System.out.println("update lancé");
-        new Timer(10, (a) -> {repaint();System.out.println("a");}).start();
+        new Timer(10, (a) -> {repaint();}).start();
     }
 
     @Override
     public void paintComponent(Graphics g){
+        g.setColor(Color.WHITE);
+        ((Graphics2D)g).fill(getBounds());
         for (Couteau c:Couteau.couteauActif){
-            BufferedImage img = c.getImgChar().getSprite();
-            img = ChargeImage.rotate(img, c.getActuelRotation());
+            BufferedImage img = ChargeImage.rotate(c.getImgChar().getSprite(), c.getActuelRotation()); 
             g.drawImage(img, c.getVect().getPos().getX(), c.getVect().getPos().getY(), null);
             c.addRotation();
-            System.out.println(c.getActuelRotation());
         }
     }
 }

@@ -2,7 +2,7 @@ package src.model;
 
 public class Vecteur {
     private int force;
-    private int direction;
+    private int direction; // = degré ou angle
     private boolean sens;
     private Coord pos;
 
@@ -27,6 +27,10 @@ public class Vecteur {
 
     public void setDirection(int direction) {
         this.direction = direction;
+    }
+    
+    public void addDirection(int direction){
+        this.direction += direction;
     }
 
     public boolean isSens() {
