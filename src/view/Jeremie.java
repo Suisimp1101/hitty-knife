@@ -16,10 +16,11 @@ import src.model.Vecteur;
 
 public class Jeremie extends JPanel{
     Couteau c; // mit içi arbitrairement, à enlever
+    static Dimension tailleEcran = java.awt.Toolkit.getDefaultToolkit().getScreenSize();
 
     public Jeremie(){
-        this.setPreferredSize(new Dimension(300, 300));
-        c = new Couteau(new Vecteur(0, 0, false, new Coord(100,0)), ChargeImage.couteau, 1);
+        System.out.println(tailleEcran);
+        c = new Couteau(new Vecteur(0, 0, false, new Coord((int)tailleEcran.getWidth()/2-(ChargeImage.couteau.getSprite().getWidth()/2),(int)tailleEcran.getHeight()-ChargeImage.couteau.getSprite().getHeight())), ChargeImage.couteau, 1);
         this.update();
     }
 

@@ -1,4 +1,6 @@
 package src.view;
+import java.awt.Dimension;
+
 import javax.swing.JFrame;
 
 public class Fenetre extends JFrame{
