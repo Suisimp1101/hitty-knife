@@ -28,4 +28,8 @@ public class Vecteur {
     public Vecteur getVecteurInverse(){
         return new Vecteur(arrive, origine);
     }
+
+    public int distance(){
+        return Math.abs((arrive.getX()-origine.getX()) + (arrive.getY()-origine.getY()));
+    }
 }

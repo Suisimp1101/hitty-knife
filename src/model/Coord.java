@@ -25,4 +25,13 @@ public class Coord {
     public void setY(int y) {
         this.y = y;
     }   
+    
+    public static boolean egale(Coord x, Coord y){
+        return (x.getX() == y.getX() && x.getY() == y.getY());
+    }
+
+    public void translate(int x, int y){
+        this.x+=x;
+        this.y+=y;
+    }
 }  

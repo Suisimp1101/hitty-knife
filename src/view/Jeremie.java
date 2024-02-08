@@ -4,6 +4,10 @@ import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
+import java.awt.image.BufferedImage;
+
+import javax.swing.JFileChooser;
+import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.Timer;
 
@@ -16,12 +20,12 @@ public class Jeremie extends JPanel{
     static Dimension tailleEcran = java.awt.Toolkit.getDefaultToolkit().getScreenSize();
 
     public Jeremie(){
-        c = new Couteau(new Vecteur(new Coord(20, 20), new Coord(20, 20)), ChargeImage.couteau, 0, 0);
+        c = new Couteau(new Vecteur(new Coord(500, 600), new Coord(120, 250)), ChargeImage.couteau, 1, 0);
         this.update();
     }
 
     public void update(){
-        new Timer(10, (a) -> {repaint();}).start();
+        new Timer(10, (a) -> {repaint();c.addRotation();c.getHitbox().deplacementEnVecteur();}).start();
     }
 
     @Override
@@ -29,7 +33,17 @@ public class Jeremie extends JPanel{
         g.setColor(Color.WHITE);
         ((Graphics2D)g).fill(getBounds());
         g.setColor(Color.BLACK);
-        g.drawImage(c.getImgChar().getSprite(), c.getHitbox().getActuelPos().getX(), c.getHitbox().getActuelPos().getY(), null);
         ((Graphics2D)g).draw(c.getHitbox().getContenu());
+        drawCut(g, c);
+        ((Graphics2D)g).drawLine(c.getVect().getOrigine().getX(), c.getVect().getOrigine().getY(), c.getVect().getArrive().getX(), c.getVect().getArrive().getY());
     }
+
+
+    /*
+     * fonction s'occupant de draw le couteau 
+     */
+    public void drawCut(Graphics g, Couteau c){
+        g.drawImage(ChargeImage.rotate(c.getImgChar().getSprite(), c.getActuelRotation()), c.getHitbox().getActuelPos().getX(), c.getHitbox().getActuelPos().getY(), null);
+    }
+
 }
