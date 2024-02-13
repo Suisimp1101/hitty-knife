@@ -15,12 +15,12 @@ import src.model.Coord;
 import src.model.Vecteur;
 import src.model.Entite.Couteau;
 
-public class Jeremie extends JPanel{
+public class Board extends JPanel{
     Couteau c; // mit içi arbitrairement, à enlever
     static Dimension tailleEcran = java.awt.Toolkit.getDefaultToolkit().getScreenSize();
 
-    public Jeremie(){
-        c = new Couteau(new Vecteur(new Coord(10, 10), new Coord(500, 700)), ChargeImage.couteau, 5, 2);
+    public Board(){
+        c = new Couteau(new Vecteur(new Coord(500, 600), new Coord(120, 250)), ChargeImage.couteau, 1, 0);
         this.update();
     }
 

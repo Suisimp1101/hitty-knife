@@ -8,7 +8,7 @@ public class Fenetre extends JFrame{
         this.setExtendedState(JFrame.MAXIMIZED_BOTH); 
         this.setUndecorated(true);
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        Jeremie panel = new Jeremie();
+        Board panel = new Board();
         this.add(panel);
         this.setVisible(true);
     }
