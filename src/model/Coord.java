@@ -34,4 +34,12 @@ public class Coord {
         this.x+=x;
         this.y+=y;
     }
+
+    public String toString(){
+        return ("(" + x + "," + y + ")");
+    }
+
+    public Coord clone(){
+        return new Coord(x, y);
+    }
 }  

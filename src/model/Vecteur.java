@@ -3,10 +3,14 @@ package src.model;
 public class Vecteur {
     private Coord origine;
     private Coord arrive;
+    private float coefDirecteur;
+    private float ordonneAOrigine;
 
     public Vecteur(Coord or, Coord ar){
         origine = or;
         arrive = ar;
+        coefDirecteur = (ar.getY() - or.getY()) / (float) (ar.getX() - or.getX()); 
+        ordonneAOrigine = ar.getY() - (coefDirecteur*ar.getX());
     }
 
     public Coord getOrigine() {
@@ -31,5 +35,18 @@ public class Vecteur {
 
     public int distance(){
         return Math.abs((arrive.getX()-origine.getX()) + (arrive.getY()-origine.getY()));
+    }
+    
+    /*
+     * Calcule la valeur y de telle sorte que si x appartient au vecteur alors le vecteur (x, y) appartient aux vecteur 
+     */
+    public int calculY(int x){        
+        return Math.round((coefDirecteur*x)+ordonneAOrigine);
+
+    }
+
+    @Override
+    public String toString(){
+        return origine + " -> " + arrive;
     }
 }

@@ -20,7 +20,7 @@ public class Jeremie extends JPanel{
     static Dimension tailleEcran = java.awt.Toolkit.getDefaultToolkit().getScreenSize();
 
     public Jeremie(){
-        c = new Couteau(new Vecteur(new Coord(500, 600), new Coord(120, 250)), ChargeImage.couteau, 1, 0);
+        c = new Couteau(new Vecteur(new Coord(10, 10), new Coord(500, 700)), ChargeImage.couteau, 5, 2);
         this.update();
     }
 
@@ -35,7 +35,9 @@ public class Jeremie extends JPanel{
         g.setColor(Color.BLACK);
         ((Graphics2D)g).draw(c.getHitbox().getContenu());
         drawCut(g, c);
+        g.setColor(Color.RED);
         ((Graphics2D)g).drawLine(c.getVect().getOrigine().getX(), c.getVect().getOrigine().getY(), c.getVect().getArrive().getX(), c.getVect().getArrive().getY());
+        ((Graphics2D)g).fillOval(c.getVect().getArrive().getX(), c.getVect().getArrive().getY(), 10, 10);
     }
 
 

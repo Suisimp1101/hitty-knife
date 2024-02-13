@@ -1,5 +1,7 @@
 package src.model;
 import java.awt.Polygon;
+import java.time.Year;
+
 import src.model.Entite.Objet;
 
 
@@ -13,7 +15,7 @@ public class Hitbox {
         contenu.addPoint(obj.getVect().getOrigine().getX()+obj.getImgChar().getSprite().getWidth(), obj.getVect().getOrigine().getY());
         contenu.addPoint(obj.getVect().getOrigine().getX()+obj.getImgChar().getSprite().getWidth(), obj.getVect().getOrigine().getY() + obj.getImgChar().getSprite().getHeight());
         contenu.addPoint(obj.getVect().getOrigine().getX(), obj.getVect().getOrigine().getY() + obj.getImgChar().getSprite().getHeight());
-        actuelPos=obj.getVect().getOrigine();
+        actuelPos=obj.getVect().getOrigine().clone();
         this.obj=obj;
     }
 
@@ -25,14 +27,27 @@ public class Hitbox {
         return actuelPos;
     }
 
+    public boolean objectifAtteint(){
+        return (Coord.egale(actuelPos, obj.getVect().getArrive()));
+    }
+
     public void deplacementEnVecteur(){
         int x;
         int y;
-        float angle = (float)(Math.atan2(obj.getVect().getArrive().getY()-obj.getVect().getOrigine().getY(), obj.getVect().getArrive().getX()-obj.getVect().getOrigine().getX()));
-        x=Math.min((int) ((Math.cos(angle))*2), obj.getVect().distance());
-        y=Math.min((int) ((Math.sin(angle))*2), obj.getVect().distance());
+        if (obj.getVect().getArrive().getX() < actuelPos.getX()){
+            x = actuelPos.getX() - 1;
+        } else {
+            x = actuelPos.getX() + 1;
+        }
+        y = obj.getVect().calculY(x);
+        x = x - actuelPos.getX();
+        y = y - actuelPos.getY();
         contenu.translate(x, y);
         actuelPos.translate(x, y);
+        if (objectifAtteint()){
+            obj.setVect(obj.getVect().getVecteurInverse());
+            System.out.println(obj.getVect());
+        }
     }
 
 }
