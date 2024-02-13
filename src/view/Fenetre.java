@@ -1,5 +1,4 @@
 package src.view;
-import java.awt.Dimension;
 
 import javax.swing.JFrame;
 
@@ -8,8 +7,9 @@ public class Fenetre extends JFrame{
         this.setExtendedState(JFrame.MAXIMIZED_BOTH); 
         this.setUndecorated(true);
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        Board panel = new Board();
-        this.add(panel);
+        //Board panel = new Board();
+        //this.add(panel);
+        this.add(new StartMenu(1920, 1080));
         this.setVisible(true);
     }
     

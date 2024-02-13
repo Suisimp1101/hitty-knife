@@ -1,6 +1,5 @@
 package src.model;
 import java.awt.Polygon;
-import java.time.Year;
 
 import src.model.Entite.Objet;
 
@@ -42,6 +41,8 @@ public class Hitbox {
         y = obj.getVect().calculY(x);
         x = x - actuelPos.getX();
         y = y - actuelPos.getY();
+        x *= obj.getVitesseDeplacement();
+        y *= obj.getVitesseDeplacement();
         contenu.translate(x, y);
         actuelPos.translate(x, y);
         if (objectifAtteint()){

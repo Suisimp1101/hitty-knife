@@ -1,0 +1,80 @@
+package src.view;
+
+import java.awt.Dimension;
+import java.awt.Graphics;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+
+import javax.swing.ImageIcon;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.SwingUtilities;
+
+public class StartMenu extends JPanel{
+    private ImageIcon startIcon = new ImageIcon("src/ressources/Buttons/play.png");
+    private ImageIcon startSelectedIcon = new ImageIcon("src/ressources/Buttons/selectedPlay.png");
+    private ImageIcon exitIcon = new ImageIcon("src/ressources/Buttons/exit.png");
+    private ImageIcon exitSelectedIcon = new ImageIcon("src/ressources/Buttons/selectedExit.png");
+
+    private JLabel start = new JLabel(startIcon);
+    private JLabel exit = new JLabel(exitIcon);
+
+    public StartMenu(int width, int height) {
+        setLayout(null);
+        setPreferredSize(new Dimension(width, height));
+        setVisible(true);
+
+        start.setBounds(width/2-100, height/2 + 20, 74, 23);
+        start.setVisible(true);
+        add(start);
+
+        exit.setBounds(width/2-100, height/2 + 100, 69, 25);
+        exit.setVisible(true);
+        add(exit);
+
+        StartMenu s = this;
+
+        start.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent e) {
+                s.setVisible(false);
+                Fenetre frame = (Fenetre) SwingUtilities.getWindowAncestor(s);
+                frame.getContentPane().remove(s);
+                frame.add(new Board());
+            }
+
+            @Override
+            public void mouseEntered(MouseEvent e) {
+                start.setIcon(startSelectedIcon);
+            }
+
+            @Override
+            public void mouseExited(MouseEvent e) {
+                start.setIcon(startIcon);
+            }
+        });
+        
+        exit.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent e) {
+                System.exit(0);
+            }
+
+            @Override
+            public void mouseEntered(MouseEvent e) {
+                exit.setIcon(exitSelectedIcon);
+            }
+
+            @Override
+            public void mouseExited(MouseEvent e) {
+                exit.setIcon(exitIcon);
+            }
+        });        
+    }
+
+    @Override
+    public void paintComponent(Graphics g) {
+        super.paintComponent(g);
+    }
+}
+

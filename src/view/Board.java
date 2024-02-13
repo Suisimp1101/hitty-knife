@@ -4,48 +4,63 @@ import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
-import java.awt.image.BufferedImage;
 
-import javax.swing.JFileChooser;
-import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.Timer;
 
-import src.model.Coord;
-import src.model.Vecteur;
+import src.model.GameState;
 import src.model.Entite.Couteau;
+import src.model.Entite.Cible;
 
 public class Board extends JPanel{
-    Couteau c; // mit içi arbitrairement, à enlever
+    GameState game;
     static Dimension tailleEcran = java.awt.Toolkit.getDefaultToolkit().getScreenSize();
 
     public Board(){
-        c = new Couteau(new Vecteur(new Coord(500, 600), new Coord(120, 250)), ChargeImage.couteau, 1, 0);
+        game = new GameState();
         this.update();
     }
 
     public void update(){
-        new Timer(10, (a) -> {repaint();c.addRotation();c.getHitbox().deplacementEnVecteur();}).start();
+        new Timer(10, (a) -> {
+            repaint();
+            game.update();
+        }).start();
     }
 
     @Override
     public void paintComponent(Graphics g){
         g.setColor(Color.WHITE);
         ((Graphics2D)g).fill(getBounds());
-        g.setColor(Color.BLACK);
-        ((Graphics2D)g).draw(c.getHitbox().getContenu());
-        drawCut(g, c);
-        g.setColor(Color.RED);
-        ((Graphics2D)g).drawLine(c.getVect().getOrigine().getX(), c.getVect().getOrigine().getY(), c.getVect().getArrive().getX(), c.getVect().getArrive().getY());
-        ((Graphics2D)g).fillOval(c.getVect().getArrive().getX(), c.getVect().getArrive().getY(), 10, 10);
+        drawTargets(g);
+        drawCut(g);
     }
 
 
     /*
      * fonction s'occupant de draw le couteau 
      */
-    public void drawCut(Graphics g, Couteau c){
-        g.drawImage(ChargeImage.rotate(c.getImgChar().getSprite(), c.getActuelRotation()), c.getHitbox().getActuelPos().getX(), c.getHitbox().getActuelPos().getY(), null);
+    public void drawCut(Graphics g){
+        for(Couteau c : game.getCouteauActif()) {
+            g.setColor(Color.BLACK);
+            ((Graphics2D)g).draw(c.getHitbox().getContenu());
+            g.drawImage(ChargeImage.rotate(c.getImgChar().getSprite(), c.getActuelRotation()), c.getHitbox().getActuelPos().getX(), c.getHitbox().getActuelPos().getY(), null);
+            g.setColor(Color.RED);
+            ((Graphics2D)g).drawLine(c.getVect().getOrigine().getX(), c.getVect().getOrigine().getY(), c.getVect().getArrive().getX(), c.getVect().getArrive().getY());
+            ((Graphics2D)g).fillOval(c.getVect().getArrive().getX(), c.getVect().getArrive().getY(), 10, 10);
+        }
+    }
+
+    public void drawTargets(Graphics g) {
+        for(Cible c : game.getCiblesActives()) {
+            ((Graphics2D)g).draw(c.getHitbox().getContenu());
+
+            g.drawImage(c.getImgChar().getSprite(), c.getHitbox().getActuelPos().getX(), c.getHitbox().getActuelPos().getY(), null);
+            
+            g.setColor(Color.RED);
+            ((Graphics2D)g).drawLine(c.getVect().getOrigine().getX(), c.getVect().getOrigine().getY(), c.getVect().getArrive().getX(), c.getVect().getArrive().getY());
+            ((Graphics2D)g).fillOval(c.getVect().getArrive().getX(), c.getVect().getArrive().getY(), 10, 10);
+        }
     }
 
 }
