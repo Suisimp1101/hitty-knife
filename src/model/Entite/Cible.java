@@ -1,5 +1,6 @@
 package src.model.Entite;
 
+import src.model.GameState;
 import src.model.Vecteur;
 import src.view.ChargeImage;
 
@@ -16,5 +17,9 @@ public class Cible extends Objet {
 
     public Cible(Vecteur vect, ChargeImage imgChar, int vitesseDep, int typeDeplacement) {
         super(vect, imgChar, vitesseDep, typeDeplacement);
+    }
+
+    public void destroy(){
+        GameState.removeTarget(this);
     }
 }

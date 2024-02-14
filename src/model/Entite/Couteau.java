@@ -1,5 +1,6 @@
 package src.model.Entite;
 
+import src.model.GameState;
 import src.model.Vecteur;
 import src.view.ChargeImage;
 
@@ -44,5 +45,8 @@ public class Couteau extends Objet{
     }
     public boolean isRotating(){
         return isRotating;
+    }
+    public void destroy(){
+        GameState.removeKnife(this);
     }
 }

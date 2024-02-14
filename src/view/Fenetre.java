@@ -9,7 +9,7 @@ public class Fenetre extends JFrame{
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         //Board panel = new Board();
         //this.add(panel);
-        this.add(new StartMenu(1920, 1080));
+        this.add(new StartMenu((int)Board.tailleEcran.getWidth(), (int)Board.tailleEcran.getHeight()));
         this.setVisible(true);
     }
     

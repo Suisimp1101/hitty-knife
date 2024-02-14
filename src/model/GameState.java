@@ -8,8 +8,8 @@ import src.view.ChargeImage;
 
 public class GameState {
     private int score;
-    private ArrayList<Couteau> couteauxActifs;
-    private ArrayList<Cible> ciblesActives;
+    private static ArrayList<Couteau> couteauxActifs;
+    private static ArrayList<Cible> ciblesActives;
 
     public ArrayList<Couteau> getCouteauActif() {
         return couteauxActifs;
@@ -29,7 +29,7 @@ public class GameState {
      * Removes a knife from the list
      * @param c : the removed knife
      */
-    public void removeKnife(Couteau c) {
+    public static void removeKnife(Couteau c) {
         couteauxActifs.remove(c);
     }
 
@@ -51,7 +51,7 @@ public class GameState {
      * Removes a target from the list
      * @param c : the destroyed target
      */
-    public void removeTarget(Cible c) {
+    public static void removeTarget(Cible c) {
         ciblesActives.remove(c);
     }
 
@@ -69,7 +69,7 @@ public class GameState {
         ciblesActives = new ArrayList<Cible>();
 
         //tests
-        couteauxActifs.add(new Couteau(new Vecteur(new Coord(100, 100), new Coord(400,100)), ChargeImage.couteau, 1, 1));
+        couteauxActifs.add(new Couteau(new Vecteur(new Coord(800, 100), new Coord(400,100)), ChargeImage.couteau, 1, 1));
         ciblesActives.add(new Cible(new Vecteur(new Coord(100,400), new Coord(400, 400)), ChargeImage.cible, 1, 0));
         ciblesActives.add(new Cible(new Vecteur(new Coord(100,700), new Coord(400, 700)), ChargeImage.cible, 1, 0));
 
@@ -86,11 +86,11 @@ public class GameState {
         for(Couteau c : couteauxActifs) {
             //déplace les couteaux (mise à jour des coord)
             c.addRotation();
-            c.getHitbox().deplacementEnVecteur();
+            c.deplacementEnVecteur();
         }
         for(Cible c : ciblesActives) {
             //déplace les cibles
-            c.getHitbox().deplacementEnVecteur();
+            c.deplacementEnVecteur();
         }
     }
 }

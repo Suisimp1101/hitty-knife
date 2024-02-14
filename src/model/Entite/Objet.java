@@ -1,33 +1,37 @@
 package src.model.Entite;
 
+import src.model.Coord;
 import src.model.Hitbox;
 import src.model.Vecteur;
+import src.view.Board;
 import src.view.ChargeImage;
 
 
-public class Objet {
-    protected Vecteur vect;
+public abstract class Objet {
+    protected Vecteur vectDeplacement;
     protected ChargeImage imgChar;
     protected int vitesseDeplacement;
     protected int typeDeplacement;
     protected Hitbox hitbox;
+    protected Coord actualPos;
     public static final int deplacementDroit = 0;
     public static final int deplacementCourbe = 1;
     
     public Objet(Vecteur v, ChargeImage img, int vitesse, int typeDeplacement){
-        vect=v;
+        vectDeplacement=v;
         imgChar=img;
         vitesseDeplacement=vitesse;
         this.typeDeplacement = typeDeplacement;
+        actualPos = vectDeplacement.getOrigine().clone();
         hitbox = new Hitbox(this);
     }
 
     public Vecteur getVect() {
-        return vect;
+        return vectDeplacement;
     }
 
-    public void setVect(Vecteur vect) {
-        this.vect = vect;
+    public void setVect(Vecteur vectDeplacement) {
+        this.vectDeplacement = vectDeplacement;
     }
 
     public ChargeImage getImgChar() {
@@ -61,6 +65,40 @@ public class Objet {
     public void setHitbox(Hitbox hitbox) {
         this.hitbox = hitbox;
     }
+
+    public Coord getActualPos(){
+        return actualPos;
+    }
+
+    public void setActualPos(Coord coord){
+        actualPos = coord;
+    }
+
+    public boolean objectifAtteint(){
+        return (Coord.egale(actualPos, vectDeplacement.getArrive()));
+    }
     
+    public void deplacementEnVecteur(){
+        if (vectDeplacement == null){
+            return;
+        }
+        int x = (vectDeplacement.getArrive().getX() < actualPos.getX() ? actualPos.getX() - 1 : actualPos.getX() + 1);
+        int y = vectDeplacement.calculY(x);
+        x = (x - actualPos.getX())*vitesseDeplacement;
+        y = (y - actualPos.getY())*vitesseDeplacement;
+        hitbox.getContenu().translate(x, y);
+        actualPos.translate(x, y);
+        if (objectifAtteint()){
+            System.out.println(this.getClass().getSimpleName() + this +" : " + vectDeplacement);
+            Vecteur v =  vectDeplacement.getVecteurInverse();
+            this.vectDeplacement = v;
+        } else if (actualPos.getX() > Board.tailleEcran.getWidth() || actualPos.getY() > Board.tailleEcran.getHeight()){
+            destroy();
+        } else if (actualPos.getX() < 0 || actualPos.getY() < 0){
+            destroy();
+        }
+    }
+
+    public abstract void destroy();
     
 }
