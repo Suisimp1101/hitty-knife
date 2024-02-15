@@ -1,8 +1,11 @@
 package src.model.Entite;
 
+import java.awt.Rectangle;
+
 import src.model.Coord;
 import src.model.Hitbox;
 import src.model.Vecteur;
+import src.model.GameState;
 import src.view.Board;
 import src.view.ChargeImage;
 
@@ -78,7 +81,7 @@ public abstract class Objet {
         return (Coord.egale(actualPos, vectDeplacement.getArrive()));
     }
     
-    public void deplacementEnVecteur(){
+    public void deplacementEnVecteur(GameState game){
         if (vectDeplacement == null){
             return;
         }
@@ -101,9 +104,25 @@ public abstract class Objet {
             this.vectDeplacement = v;
         } else if (actualPos.getX() > Board.tailleEcran.getWidth() || actualPos.getY() > Board.tailleEcran.getHeight()){
             destroy();
+            game.setCombo(0);
         } else if (actualPos.getX() < 0 || actualPos.getY() < 0){
             destroy();
+            game.setCombo(0);
         }
+    }
+
+    public boolean collision(Couteau c,Cible d,GameState game){
+        if(c.getHitbox().getContenu().intersects(new Rectangle(d.getVect().getOrigine().getX(), d.getVect().getOrigine().getY(),d.getImgChar().getSprite().getWidth(),d.getImgChar().getSprite().getHeight()))){
+            d.destroy();
+            if(game.getCombo()<3){
+                c.destroy();
+            }
+            game.setCombo(game.getCombo()+1);
+            game.setScore(game.getCombo()>3 ? game.getScore()+2+game.getCombo()*2 : game.getScore()+game.getCombo());
+            game.setArgent(game.getArgent()+10);
+            return true;
+        }
+        return false;
     }
 
     public abstract void destroy();
