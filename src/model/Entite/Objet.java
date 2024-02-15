@@ -1,5 +1,7 @@
 package src.model.Entite;
 
+import java.awt.Rectangle;
+
 import src.model.Coord;
 import src.model.Hitbox;
 import src.model.Vecteur;
@@ -110,7 +112,7 @@ public abstract class Objet {
     }
 
     public boolean collision(Couteau c,Cible d,GameState game){
-        if(d.getHitbox().getContenu().contains(new Point(c.getActualPos().getX(), c.getActualPos().getY()))){
+        if(c.getHitbox().getContenu().intersects(new Rectangle(d.getVect().getOrigine().getX(), d.getVect().getOrigine().getY(),d.getImgChar(),d.getImgChar().getSprite().getHeight()))){
             d.destroy();
             if(game.getCombo()<3){
                 c.destroy();

@@ -1,6 +1,7 @@
 package src.model;
 
 import java.util.ArrayList;
+import java.awt.Point;
 
 import src.model.Entite.Cible;
 import src.model.Entite.Couteau;
@@ -143,7 +144,7 @@ public class GameState {
                 //vérifie les collisions couteau/cible
                 if(ciblesActives.get(j).collision(couteauxActifs.get(i), ciblesActives.get(j), this)){
                     i--;
-                    j--;
+                    break;
                 }
             }
         }
