@@ -109,6 +109,20 @@ public abstract class Objet {
         }
     }
 
+    public boolean collision(Couteau c,Cible d,GameState game){
+        if(d.getHitbox().getContenu().contains(new Point(c.getActualPos().getX(), c.getActualPos().getY()))){
+            d.destroy();
+            if(game.getCombo()<3){
+                c.destroy();
+            }
+            game.setCombo(game.getCombo()+1);
+            game.setScore(game.getCombo()>3 ? game.getScore()+2+game.getCombo()*2 : game.getScore()+game.getCombo());
+            game.setArgent(game.getArgent()+10);
+            return true;
+        }
+        return false;
+    }
+
     public abstract void destroy();
     
 }

@@ -135,18 +135,21 @@ public class GameState {
      *  -
      */ 
     public void update() {
-        for(Couteau c : couteauxActifs) {
+        for(int i = 0; i < couteauxActifs.size(); i++) {
             //déplace les couteaux (mise à jour des coord)
-            c.addRotation();
-            c.deplacementEnVecteur(this);
-            for(Cible ci : ciblesActives) {
+            couteauxActifs.get(i).addRotation();
+            couteauxActifs.get(i).deplacementEnVecteur(this);
+            for(int j = 0; j < ciblesActives.size(); j++) {
                 //vérifie les collisions couteau/cible
-                ci.collision(c,this);
+                if(ciblesActives.get(j).collision(couteauxActifs.get(i), ciblesActives.get(j), this)){
+                    i--;
+                    j--;
+                }
             }
         }
-        for(Cible c : ciblesActives) {
+        for(int i = 0; i < ciblesActives.size(); i++) {
             //déplace les cibles
-            c.deplacementEnVecteur(this);
+            ciblesActives.get(i).deplacementEnVecteur(this);
         }
     }
 }
