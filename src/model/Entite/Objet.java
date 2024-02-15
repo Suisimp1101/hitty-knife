@@ -112,7 +112,7 @@ public abstract class Objet {
     }
 
     public boolean collision(Couteau c,Cible d,GameState game){
-        if(c.getHitbox().getContenu().intersects(new Rectangle(d.getVect().getOrigine().getX(), d.getVect().getOrigine().getY(),d.getImgChar(),d.getImgChar().getSprite().getHeight()))){
+        if(c.getHitbox().getContenu().intersects(new Rectangle(d.getVect().getOrigine().getX(), d.getVect().getOrigine().getY(),d.getImgChar().getSprite().getWidth(),d.getImgChar().getSprite().getHeight()))){
             d.destroy();
             if(game.getCombo()<3){
                 c.destroy();
