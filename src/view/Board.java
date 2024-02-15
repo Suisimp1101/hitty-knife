@@ -8,6 +8,7 @@ import java.awt.Graphics2D;
 import javax.swing.JPanel;
 import javax.swing.Timer;
 
+import src.controller.ControllerCouteau;
 import src.model.GameState;
 import src.model.Entite.Couteau;
 import src.model.Entite.Cible;
@@ -15,10 +16,15 @@ import src.model.Entite.Cible;
 public class Board extends JPanel{
     GameState game;
     public static Dimension tailleEcran = java.awt.Toolkit.getDefaultToolkit().getScreenSize();
+    ControllerCouteau controller;
 
     public Board(){
         game = new GameState();
         this.update();
+        controller = new ControllerCouteau(game);
+        this.addKeyListener(controller);
+        this.setFocusable(true); // Ensure the board is focusable
+        this.requestFocusInWindow(); // Request focus for the board to receive key events
     }
 
     public void update(){
