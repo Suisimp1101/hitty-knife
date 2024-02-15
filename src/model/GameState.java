@@ -69,7 +69,7 @@ public class GameState {
         ciblesActives = new ArrayList<Cible>();
 
         //tests
-        couteauxActifs.add(new Couteau(new Vecteur(new Coord(800, 100), new Coord(400,100)), ChargeImage.couteau, 1, 1));
+        couteauxActifs.add(new Couteau(new Vecteur(new Coord(800, 100), new Coord(400,100)), ChargeImage.couteau, -1, 1));
         ciblesActives.add(new Cible(new Vecteur(new Coord(100,400), new Coord(400, 400)), ChargeImage.cible, 1, 0));
         ciblesActives.add(new Cible(new Vecteur(new Coord(100,700), new Coord(400, 700)), ChargeImage.cible, 1, 0));
 
@@ -85,9 +85,15 @@ public class GameState {
     public void update() {
         for(Couteau c : couteauxActifs) {
             //déplace les couteaux (mise à jour des coord)
-            c.addRotation();
+            if(c.isRotating()){
+                //c.addRotation();
+            }else{
+                c.launchKnife();
+            }
+            c.stopRotation();
             c.deplacementEnVecteur();
         }
+
         for(Cible c : ciblesActives) {
             //déplace les cibles
             c.deplacementEnVecteur();

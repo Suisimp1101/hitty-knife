@@ -82,7 +82,7 @@ public abstract class Objet {
         if (vectDeplacement == null){
             return;
         }
-        int x = (vectDeplacement.getArrive().getX() < actualPos.getX() ? actualPos.getX() - 1 : actualPos.getX() + 1);
+        int x = (vectDeplacement.getArrive().getX() < actualPos.getX() ? actualPos.getX() - 1 : ((vectDeplacement.getArrive().getX() == actualPos.getX()) ? actualPos.getX() : actualPos.getX() + 1));
         int y = vectDeplacement.calculY(x);
         x = (x - actualPos.getX())*vitesseDeplacement;
         y = (y - actualPos.getY())*vitesseDeplacement;
