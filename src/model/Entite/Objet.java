@@ -3,6 +3,7 @@ package src.model.Entite;
 import src.model.Coord;
 import src.model.Hitbox;
 import src.model.Vecteur;
+import src.model.GameState;
 import src.view.Board;
 import src.view.ChargeImage;
 
@@ -78,7 +79,7 @@ public abstract class Objet {
         return (Coord.egale(actualPos, vectDeplacement.getArrive()));
     }
     
-    public void deplacementEnVecteur(){
+    public void deplacementEnVecteur(GameState game){
         if (vectDeplacement == null){
             return;
         }
@@ -101,8 +102,10 @@ public abstract class Objet {
             this.vectDeplacement = v;
         } else if (actualPos.getX() > Board.tailleEcran.getWidth() || actualPos.getY() > Board.tailleEcran.getHeight()){
             destroy();
+            game.setCombo(0);
         } else if (actualPos.getX() < 0 || actualPos.getY() < 0){
             destroy();
+            game.setCombo(0);
         }
     }
 
