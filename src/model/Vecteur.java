@@ -45,6 +45,10 @@ public class Vecteur {
 
     }
 
+    public int calculX(int y){
+        return Math.round((y-ordonneAOrigine)/coefDirecteur);
+    }
+
     @Override
     public String toString(){
         return origine + " -> " + arrive;

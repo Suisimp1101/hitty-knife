@@ -31,8 +31,10 @@ public class Couteau extends Objet{
     }
 
     public void addRotation() {
-        actuelRotation+=vitesseRotation;
-        actuelRotation = actuelRotation%360;
+        if (isRotating()){
+            actuelRotation+=vitesseRotation;
+            actuelRotation = actuelRotation%360;
+        }
     }
 
     public void stopRotation(){
@@ -53,25 +55,21 @@ public class Couteau extends Objet{
 
     public int getCos(int x){
         double a = Math.toRadians(x);
-        return (int) Math.round(Math.cos(a)*1000);
+        return (int) Math.round(Math.cos(a)*10000);
     }
 
     public int getSin(int x){
         double a = Math.toRadians(x);
-        return (int) Math.round(Math.sin(a)*1000);
+        return (int) Math.round(Math.sin(a)*10000);
     }
 
     public void launchKnife(){
         this.stopRotation();
-        Coord pointe=new Coord(this.getCos(this.actuelRotation)+this.getActualPos().getX(),this.getSin(this.actuelRotation)+this.getActualPos().getY());
-        //this.vectDeplacement.setOrigine(this.getActualPos());
-        //this.vectDeplacement.setArrive(pointe);
+        int x = (int)Math.round( this.getActualPos().getX()+(this.getHitbox().getContenu().getBounds2D().getWidth()/2) );
+        int y = (int)Math.round( this.getActualPos().getY() + (this.getHitbox().getContenu().getBounds2D().getHeight()/2) );
+        Coord pointe=new Coord(this.getCos(this.actuelRotation)+x,this.getSin(this.actuelRotation)+y);
+        this.vectDeplacement.setOrigine(this.getActualPos().clone());
+        this.vectDeplacement.setArrive(pointe.clone());
         vectDeplacement = new Vecteur(this.getActualPos(), pointe);
-        System.out.print(this.getActualPos().getX());
-        System.out.print(" ");
-        System.out.println(this.getActualPos().getY());
-        System.out.print(this.getCos(this.actuelRotation)+this.getActualPos().getX());
-        System.out.print(" ");
-        System.out.println(this.getSin(this.actuelRotation)+this.getActualPos().getY());
     } 
 }

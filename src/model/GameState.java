@@ -5,6 +5,7 @@ import java.awt.Point;
 
 import src.model.Entite.Cible;
 import src.model.Entite.Couteau;
+import src.model.Entite.Objet;
 import src.model.Vecteur;
 import src.view.ChargeImage;
 
@@ -119,13 +120,14 @@ public class GameState {
         couteauxActifs.add(new Couteau(new Vecteur(new Coord(300, 100), new Coord(850,100)), ChargeImage.couteau, 1, 1));
         couteauxActifs.add(new Couteau(new Vecteur(new Coord(200, 100), new Coord(850,100)), ChargeImage.couteau, 1, 1));
         couteauxActifs.add(new Couteau(new Vecteur(new Coord(100, 100), new Coord(850,100)), ChargeImage.couteau, 1, 1));
-        ciblesActives.add(new Cible(new Vecteur(new Coord(500,100), new Coord(500, 100)), ChargeImage.cible, 1, 0));
+        ciblesActives.add(new Cible(new Vecteur(new Coord(500,800), new Coord(700, 800)), ChargeImage.cible, 1, 0));
+        /*ciblesActives.add(new Cible(new Vecteur(new Coord(500,100), new Coord(500, 100)), ChargeImage.cible, 1, 0));
         ciblesActives.add(new Cible(new Vecteur(new Coord(600,100), new Coord(600, 100)), ChargeImage.cible, 1, 0));
         ciblesActives.add(new Cible(new Vecteur(new Coord(700,100), new Coord(700, 100)), ChargeImage.cible, 1, 0));
         ciblesActives.add(new Cible(new Vecteur(new Coord(800,100), new Coord(800, 100)), ChargeImage.cible, 1, 0));
         ciblesActives.add(new Cible(new Vecteur(new Coord(100,400), new Coord(400, 400)), ChargeImage.cible, 1, 0));
         ciblesActives.add(new Cible(new Vecteur(new Coord(100,700), new Coord(400, 700)), ChargeImage.cible, 1, 0));
-
+        */
     }
 
     /**
@@ -142,7 +144,7 @@ public class GameState {
             couteauxActifs.get(i).deplacementEnVecteur(this);
             for(int j = 0; j < ciblesActives.size(); j++) {
                 //vérifie les collisions couteau/cible
-                if(ciblesActives.get(j).collision(couteauxActifs.get(i), ciblesActives.get(j), this)){
+                if(couteauxActifs.size()>i && Objet.collision(couteauxActifs.get(i), ciblesActives.get(j), this)){
                     i--;
                     break;
                 }

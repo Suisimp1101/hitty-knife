@@ -85,6 +85,29 @@ public abstract class Objet {
         if (vectDeplacement == null){
             return;
         }
+
+        int x = vectDeplacement.getArrive().getX() - actualPos.getX();
+        int y = vectDeplacement.getArrive().getY() - actualPos.getY();
+
+        if (Math.abs(x) > Math.abs(y))
+            deplacementEnFonctionDeX();
+        else 
+            deplacementEnFonctionDeY();
+
+        
+        if (objectifAtteint()){
+            Vecteur v =  vectDeplacement.getVecteurInverse();
+            this.vectDeplacement = v;
+        } else if (actualPos.getX() > Board.tailleEcran.getWidth() || actualPos.getY() > Board.tailleEcran.getHeight()){
+            destroy();
+            game.setCombo(0);
+        } else if (actualPos.getX() < 0 || actualPos.getY() < 0){
+            destroy();
+            game.setCombo(0);
+        }
+    }
+
+    public void deplacementEnFonctionDeX(){
         int x;
         int y;
         if (actualPos.getX() == vectDeplacement.getArrive().getX() && actualPos.getY() != vectDeplacement.getArrive().getY()){
@@ -98,20 +121,25 @@ public abstract class Objet {
         }
         hitbox.getContenu().translate(x, y);
         actualPos.translate(x, y);
-        if (objectifAtteint()){
-            System.out.println(this.getClass().getSimpleName() + this +" : " + vectDeplacement);
-            Vecteur v =  vectDeplacement.getVecteurInverse();
-            this.vectDeplacement = v;
-        } else if (actualPos.getX() > Board.tailleEcran.getWidth() || actualPos.getY() > Board.tailleEcran.getHeight()){
-            destroy();
-            game.setCombo(0);
-        } else if (actualPos.getX() < 0 || actualPos.getY() < 0){
-            destroy();
-            game.setCombo(0);
-        }
     }
 
-    public boolean collision(Couteau c,Cible d,GameState game){
+    public void deplacementEnFonctionDeY(){
+        int x;
+        int y;
+        if (actualPos.getY() == vectDeplacement.getArrive().getY() && actualPos.getX() != vectDeplacement.getArrive().getX()){
+            y = 0;
+            x = (vectDeplacement.getArrive().getX() < actualPos.getX() ? -vitesseDeplacement : vitesseDeplacement);
+        } else {
+            y = (vectDeplacement.getArrive().getY() < actualPos.getY() ? actualPos.getY() - 1 : actualPos.getY() + 1);
+            x = vectDeplacement.calculX(y);
+            y = (y - actualPos.getY())*vitesseDeplacement;
+            x = (x - actualPos.getX())*vitesseDeplacement;
+        }
+        hitbox.getContenu().translate(x, y);
+        actualPos.translate(x, y);
+    }
+
+    public static boolean collision(Couteau c,Cible d,GameState game){
         if(c.getHitbox().getContenu().intersects(new Rectangle(d.getVect().getOrigine().getX(), d.getVect().getOrigine().getY(),d.getImgChar().getSprite().getWidth(),d.getImgChar().getSprite().getHeight()))){
             d.destroy();
             if(game.getCombo()<3){
