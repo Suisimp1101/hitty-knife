@@ -21,7 +21,7 @@ public class Board extends JPanel{
     public Board(){
         game = new GameState();
         this.update();
-        controller = new ControllerCouteau();
+        controller = new ControllerCouteau(game);
         this.addKeyListener(controller);
         this.setFocusable(true); // Ensure the board is focusable
         this.requestFocusInWindow(); // Request focus for the board to receive key events
