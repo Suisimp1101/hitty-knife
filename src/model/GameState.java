@@ -16,7 +16,7 @@ public class GameState {
     private static ArrayList<Couteau> couteauxActifs;
     private static ArrayList<Cible> ciblesActives;
 
-    public ArrayList<Couteau> getCouteauActif() {
+    public static ArrayList<Couteau> getCouteauActif() {
         return couteauxActifs;
     }
 
@@ -24,7 +24,7 @@ public class GameState {
      * Adds knives in hand
      * @param c : an array of Knives to add in-game
      */
-    public void addKnives(Couteau... c) {
+    public static void addKnives(Couteau... c) {
         for(int i = 0; i < c.length; i++) {
             couteauxActifs.add(c[i]);
         }
@@ -38,7 +38,7 @@ public class GameState {
         couteauxActifs.remove(c);
     }
 
-    public ArrayList<Cible> getCiblesActives() {
+    public static ArrayList<Cible> getCiblesActives() {
         return ciblesActives;
     }
 
@@ -116,18 +116,16 @@ public class GameState {
         ciblesActives = new ArrayList<Cible>();
 
         //tests
-        couteauxActifs.add(new Couteau(new Vecteur(new Coord(400, 100), new Coord(850,100)), ChargeImage.couteau, 1, 1));
-        couteauxActifs.add(new Couteau(new Vecteur(new Coord(300, 100), new Coord(850,100)), ChargeImage.couteau, 1, 1));
-        couteauxActifs.add(new Couteau(new Vecteur(new Coord(200, 100), new Coord(850,100)), ChargeImage.couteau, 1, 1));
-        couteauxActifs.add(new Couteau(new Vecteur(new Coord(100, 100), new Coord(850,100)), ChargeImage.couteau, 1, 1));
-        ciblesActives.add(new Cible(new Vecteur(new Coord(500,800), new Coord(700, 800)), ChargeImage.cible, 1, 0));
-        /*ciblesActives.add(new Cible(new Vecteur(new Coord(500,100), new Coord(500, 100)), ChargeImage.cible, 1, 0));
+        couteauxActifs.add(new Couteau(new Vecteur(new Coord(800, 700), new Coord(800,500)), ChargeImage.couteau, 10, 5));
+        couteauxActifs.add(new Couteau(new Vecteur(new Coord(800, 700), new Coord(800,500)), ChargeImage.couteau, 10, 5));
+        ciblesActives.add(new Cible(new Vecteur(new Coord(300,500), new Coord(300, 300)), ChargeImage.cible, 1, 0));
+        ciblesActives.add(new Cible(new Vecteur(new Coord(1000,100), new Coord(1000, 300)), ChargeImage.cible, 1, 0));
         ciblesActives.add(new Cible(new Vecteur(new Coord(600,100), new Coord(600, 100)), ChargeImage.cible, 1, 0));
         ciblesActives.add(new Cible(new Vecteur(new Coord(700,100), new Coord(700, 100)), ChargeImage.cible, 1, 0));
         ciblesActives.add(new Cible(new Vecteur(new Coord(800,100), new Coord(800, 100)), ChargeImage.cible, 1, 0));
         ciblesActives.add(new Cible(new Vecteur(new Coord(100,400), new Coord(400, 400)), ChargeImage.cible, 1, 0));
         ciblesActives.add(new Cible(new Vecteur(new Coord(100,700), new Coord(400, 700)), ChargeImage.cible, 1, 0));
-        */
+
     }
 
     /**

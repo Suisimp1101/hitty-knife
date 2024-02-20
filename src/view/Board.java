@@ -49,23 +49,23 @@ public class Board extends JPanel{
     public void drawCut(Graphics g){
         for(Couteau c : game.getCouteauActif()) {
             g.setColor(Color.BLACK);
-            ((Graphics2D)g).draw(c.getHitbox().getContenu());
+            //((Graphics2D)g).draw(c.getHitbox().getContenu());
             g.drawImage(ChargeImage.rotate(c.getImgChar().getSprite(), c.getActuelRotation()), c.getActualPos().getX(), c.getActualPos().getY(), null);
             g.setColor(Color.RED);
-            ((Graphics2D)g).drawLine(c.getVect().getOrigine().getX(), c.getVect().getOrigine().getY(), c.getVect().getArrive().getX(), c.getVect().getArrive().getY());
-            ((Graphics2D)g).fillOval(c.getVect().getArrive().getX(), c.getVect().getArrive().getY(), 10, 10);
+            //((Graphics2D)g).drawLine(c.getVect().getOrigine().getX(), c.getVect().getOrigine().getY(), c.getVect().getArrive().getX(), c.getVect().getArrive().getY());
+            //((Graphics2D)g).fillOval(c.getVect().getArrive().getX(), c.getVect().getArrive().getY(), 10, 10);
         }
     }
 
     public void drawTargets(Graphics g) {
         for(Cible c : game.getCiblesActives()) {
-            ((Graphics2D)g).draw(c.getHitbox().getContenu());
+            //((Graphics2D)g).draw(c.getHitbox().getContenu());
 
             g.drawImage(c.getImgChar().getSprite(), c.getActualPos().getX(), c.getActualPos().getY(), null);
             
             g.setColor(Color.RED);
-            ((Graphics2D)g).drawLine(c.getVect().getOrigine().getX(), c.getVect().getOrigine().getY(), c.getVect().getArrive().getX(), c.getVect().getArrive().getY());
-            ((Graphics2D)g).fillOval(c.getVect().getArrive().getX(), c.getVect().getArrive().getY(), 10, 10);
+            //((Graphics2D)g).drawLine(c.getVect().getOrigine().getX(), c.getVect().getOrigine().getY(), c.getVect().getArrive().getX(), c.getVect().getArrive().getY());
+            //((Graphics2D)g).fillOval(c.getVect().getArrive().getX(), c.getVect().getArrive().getY(), 10, 10);
         }
     }
 

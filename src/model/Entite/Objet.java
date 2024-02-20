@@ -86,14 +86,16 @@ public abstract class Objet {
             return;
         }
 
-        int x = vectDeplacement.getArrive().getX() - actualPos.getX();
-        int y = vectDeplacement.getArrive().getY() - actualPos.getY();
+        int xParcours = vectDeplacement.getArrive().getX() - actualPos.getX();
+        int yParcours = vectDeplacement.getArrive().getY() - actualPos.getY();
 
-        if (Math.abs(x) > Math.abs(y))
-            deplacementEnFonctionDeX();
-        else 
-            deplacementEnFonctionDeY();
+        if (Math.abs(xParcours) > Math.abs(yParcours)){
+            deplacementEnFonctionDeX(xParcours, yParcours);
+        } else if (Math.abs(xParcours) < Math.abs(yParcours)) {
+            deplacementEnFonctionDeY(xParcours, yParcours);
+        }
 
+        //System.out.println(actualPos);
         
         if (objectifAtteint()){
             Vecteur v =  vectDeplacement.getVecteurInverse();
@@ -107,33 +109,35 @@ public abstract class Objet {
         }
     }
 
-    public void deplacementEnFonctionDeX(){
+    public void deplacementEnFonctionDeX(int xParcours, int yParcours){
         int x;
         int y;
-        if (actualPos.getX() == vectDeplacement.getArrive().getX() && actualPos.getY() != vectDeplacement.getArrive().getY()){
+        if (xParcours==0 && yParcours!=0){
             x = 0;
-            y = (vectDeplacement.getArrive().getY() < actualPos.getY() ? -vitesseDeplacement : vitesseDeplacement);
+            y = (yParcours<0 ? -vitesseDeplacement : vitesseDeplacement);
         } else {
-            x = (vectDeplacement.getArrive().getX() < actualPos.getX() ? actualPos.getX() - 1 : actualPos.getX() + 1);
+            x = (xParcours < 0 ? actualPos.getX()-vitesseDeplacement : actualPos.getX()+vitesseDeplacement);
             y = vectDeplacement.calculY(x);
-            x = (x - actualPos.getX())*vitesseDeplacement;
-            y = (y - actualPos.getY())*vitesseDeplacement;
+            x = (x - actualPos.getX());
+            y = (y - actualPos.getY());
         }
         hitbox.getContenu().translate(x, y);
         actualPos.translate(x, y);
     }
 
-    public void deplacementEnFonctionDeY(){
+
+    
+    public void deplacementEnFonctionDeY(int xParcours, int yParcours){
         int x;
         int y;
-        if (actualPos.getY() == vectDeplacement.getArrive().getY() && actualPos.getX() != vectDeplacement.getArrive().getX()){
+        if (yParcours==0 && xParcours!=0){
             y = 0;
-            x = (vectDeplacement.getArrive().getX() < actualPos.getX() ? -vitesseDeplacement : vitesseDeplacement);
+            x = (xParcours<0 ? -vitesseDeplacement : vitesseDeplacement);
         } else {
-            y = (vectDeplacement.getArrive().getY() < actualPos.getY() ? actualPos.getY() - 1 : actualPos.getY() + 1);
+            y = (yParcours < 0 ? actualPos.getY()-vitesseDeplacement : actualPos.getY()+vitesseDeplacement);
             x = vectDeplacement.calculX(y);
-            y = (y - actualPos.getY())*vitesseDeplacement;
-            x = (x - actualPos.getX())*vitesseDeplacement;
+            x = (x - actualPos.getX());
+            y = (y - actualPos.getY());
         }
         hitbox.getContenu().translate(x, y);
         actualPos.translate(x, y);

@@ -3,13 +3,13 @@ package src.model;
 public class Vecteur {
     private Coord origine;
     private Coord arrive;
-    private float coefDirecteur;
-    private float ordonneAOrigine;
+    private double coefDirecteur;
+    private double ordonneAOrigine;
 
     public Vecteur(Coord or, Coord ar){
         origine = or;
         arrive = ar;
-        coefDirecteur = (ar.getY() - or.getY()) / (float) (ar.getX() - or.getX()); 
+        coefDirecteur = (ar.getX() != or.getX() ? (ar.getY() - or.getY()) / (double) (ar.getX() - or.getX()) : 0); 
         ordonneAOrigine = ar.getY() - (coefDirecteur*ar.getX());
     }
 
@@ -41,16 +41,20 @@ public class Vecteur {
      * Calcule la valeur y de telle sorte que si x appartient au vecteur alors le vecteur (x, y) appartient aux vecteur 
      */
     public int calculY(int x){        
-        return Math.round((coefDirecteur*x)+ordonneAOrigine);
+        return (int)Math.round((coefDirecteur*x)+ordonneAOrigine);
 
     }
 
     public int calculX(int y){
-        return Math.round((y-ordonneAOrigine)/coefDirecteur);
+        return (coefDirecteur!=0 ? (int)Math.round((y-ordonneAOrigine)/coefDirecteur) : origine.getX());
     }
 
     @Override
     public String toString(){
         return origine + " -> " + arrive;
+    }
+
+    public Vecteur clone(){
+        return new Vecteur(origine, arrive);
     }
 }
