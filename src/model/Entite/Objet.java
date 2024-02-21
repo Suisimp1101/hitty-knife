@@ -1,7 +1,5 @@
 package src.model.Entite;
 
-import java.awt.Rectangle;
-
 import src.model.Coord;
 import src.model.Hitbox;
 import src.model.Vecteur;

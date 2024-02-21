@@ -40,9 +40,10 @@ public class StartMenu extends JPanel{
                 s.setVisible(false);
                 Fenetre frame = (Fenetre) SwingUtilities.getWindowAncestor(s);
                 frame.getContentPane().remove(s);
-                Board board = new Board(); // Create an instance of Board
+                /*Board board = new Board(); // Create an instance of Board
                 frame.add(board);
-                board.requestFocusInWindow(); // Request focus for the Board component
+                board.requestFocusInWindow(); // Request focus for the Board component*/
+                frame.add(new SelectionMenu(width, height));
             }
 
             @Override

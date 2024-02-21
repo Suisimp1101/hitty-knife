@@ -10,6 +10,7 @@ import javax.swing.Timer;
 
 import src.controller.ControllerCouteau;
 import src.model.GameState;
+import src.model.ModeJeu;
 import src.model.Entite.Couteau;
 import src.model.Entite.Cible;
 
@@ -18,13 +19,40 @@ public class Board extends JPanel{
     public static Dimension tailleEcran = java.awt.Toolkit.getDefaultToolkit().getScreenSize();
     ControllerCouteau controller;
 
-    public Board(){
-        game = new GameState();
-        this.update();
-        controller = new ControllerCouteau(game);
-        this.addKeyListener(controller);
-        this.setFocusable(true); // Ensure the board is focusable
-        this.requestFocusInWindow(); // Request focus for the board to receive key events
+    public Board(ModeJeu mode){
+        switch(mode) {
+            case SOLO :
+                game = new GameState(mode);
+                this.update();
+                controller = new ControllerCouteau(game);
+                this.addKeyListener(controller);
+                this.setFocusable(true); // Ensure the board is focusable
+                this.requestFocusInWindow(); // Request focus for the board to receive key events
+                break;
+
+            case COOP :
+                //Pas encore implémenter
+                /*
+                 * Idées d'implémentations (seulement pour le Board) :
+                 * Doit contenir un nouveau controller, pouvant controler 2 couteaux
+                 */
+                break;
+
+            case VERSUS :
+                //Pas encore implémenter
+                /*
+                 * Idées d'implémentations (seulement pour le Board) :
+                 * Doit contenir un nouveau controller, pouvant controler 2 couteaux
+                 */
+                break;
+
+            case FOLLOWMODE :
+                //Pas encore implémenter
+                /*
+                 * Idées d'implémentations (seulement pour le Board) :
+                 */
+                break;
+        }
     }
 
     public void update(){

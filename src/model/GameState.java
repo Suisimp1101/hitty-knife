@@ -1,12 +1,10 @@
 package src.model;
 
 import java.util.ArrayList;
-import java.awt.Point;
 
 import src.model.Entite.Cible;
 import src.model.Entite.Couteau;
 import src.model.Entite.Objet;
-import src.model.Vecteur;
 import src.view.ChargeImage;
 
 public class GameState {
@@ -108,24 +106,57 @@ public class GameState {
         argent = n;
     }
 
-    public GameState () {
-        score = 0;
-        combo = 0;
-        argent = 0;
-        couteauxActifs = new ArrayList<Couteau>();
-        ciblesActives = new ArrayList<Cible>();
+    public GameState (ModeJeu mode) {
+        switch(mode) {
+            case SOLO :
+                score = 0;
+                combo = 0;
+                argent = 0;
+                couteauxActifs = new ArrayList<Couteau>();
+                ciblesActives = new ArrayList<Cible>();
 
-        //tests
-        couteauxActifs.add(new Couteau(new Vecteur(new Coord(800, 700), new Coord(800,500)), ChargeImage.couteau, 10, 5));
-        couteauxActifs.add(new Couteau(new Vecteur(new Coord(800, 700), new Coord(800,500)), ChargeImage.couteau, 10, 5));
-        ciblesActives.add(new Cible(new Vecteur(new Coord(300,500), new Coord(300, 300)), ChargeImage.cible, 1, 0));
-        ciblesActives.add(new Cible(new Vecteur(new Coord(1000,100), new Coord(1000, 300)), ChargeImage.cible, 1, 0));
-        ciblesActives.add(new Cible(new Vecteur(new Coord(600,100), new Coord(600, 100)), ChargeImage.cible, 1, 0));
-        ciblesActives.add(new Cible(new Vecteur(new Coord(700,100), new Coord(700, 100)), ChargeImage.cible, 1, 0));
-        ciblesActives.add(new Cible(new Vecteur(new Coord(800,100), new Coord(800, 100)), ChargeImage.cible, 1, 0));
-        ciblesActives.add(new Cible(new Vecteur(new Coord(100,400), new Coord(400, 400)), ChargeImage.cible, 1, 0));
-        ciblesActives.add(new Cible(new Vecteur(new Coord(100,700), new Coord(400, 700)), ChargeImage.cible, 1, 0));
+                //Ajout de couteaux dans la liste en fonction des vies
+                //Les vies ne sont pas encore implémentées        
+                Coord knifeSpawn = new Coord(800, 700);
+                Coord knifeSpawnPeak = new Coord(800, 500);
+                for(int i = 0; i < 3; i++) {
+                    /* Il faut implémenter les vies, ici 3 est arbitraire pour le nombre de vies */
+                    couteauxActifs.add(new Couteau(new Vecteur(knifeSpawn, knifeSpawnPeak), ChargeImage.couteau, 5, 5));
+                }
 
+                for(int i = 0; i < 10; i++) {
+                    /* Place des cibles immobiles aléatoirement
+                     * Problèmes : - peut être placé sur le spawn de couteaux
+                     *             - peut être superpositionné à d'autres cibles
+                     */
+                    ciblesActives.add(Cible.randomMotionlessTarget());
+                }
+                break;
+
+            case COOP :
+                //Pas encore implémenter
+                /*
+                 * Idées d'implémentations (seulement pour le GameState) :
+                 * Doit pouvoir contenir 2 listes de couteaux et 2 listes de cibles (respectives aux joueurs)
+                 */
+                break;
+
+            case VERSUS :
+                //Pas encore implémenter
+                /*
+                 * Idées d'implémentations (seulement pour le GameState) :
+                 * Doit pouvoir contenir 2 listes de couteaux et 2 listes de cibles (respectives aux joueurs)
+                 * Système de points différent du jeu solo
+                 */
+                break;
+
+            case FOLLOWMODE :
+                //Pas encore implémenter
+                /*
+                 * Idées d'implémentations (seulement pour le GameState) :
+                 */
+                break;
+        }
     }
 
     /**
@@ -152,5 +183,9 @@ public class GameState {
             //déplace les cibles
             ciblesActives.get(i).deplacementEnVecteur(this);
         }
+    }
+
+    public static int getRandomNumber(int min, int max) {
+        return (int) ((Math.random() * (max - min)) + min);
     }
 }

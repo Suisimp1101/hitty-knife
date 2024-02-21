@@ -1,10 +1,7 @@
 package src.model;
-import java.awt.Point;
 import java.awt.Polygon;
-import java.awt.image.BufferedImage;
 
 import src.model.Entite.Objet;
-import src.view.Board;
 import src.view.ChargeImage;
 
 
