@@ -14,6 +14,10 @@ public class GameState {
     private static ArrayList<Couteau> couteauxActifs;
     private static ArrayList<Cible> ciblesActives;
 
+    public Vecteur getVecteurSpawn1(){
+        return vecteurSpawn1;
+    }
+
     public static ArrayList<Couteau> getCouteauActif() {
         return couteauxActifs;
     }
@@ -60,6 +64,23 @@ public class GameState {
 
     /**
      * 
+     * @return player's i remaining lives
+     */
+    public int getLives(int i){
+        return lives[i];
+    }
+
+    /**
+     * 
+     * @param i player's number
+     * @param n new number of lives
+     */
+    public void setLives(int i , int n){
+        lives[i] = n;
+    }
+
+    /**
+     * 
      * @return the actual score
      */
     public int[] getScore() {
@@ -92,17 +113,17 @@ public class GameState {
 
     /**
      * 
-     * @return the actual argent
+     * @return the actual money
      */
-    public int[] getArgent() {
+    public int getMoney() {
         return money;
     }
 
     /**
      * 
-     * sets argent to @param n
+     * sets money to @param n
      */
-    public void setArgent(int[] n, int indice){
+    public void setMoney(int n){
         money = n;
     }
 

@@ -6,34 +6,50 @@ import src.model.Vecteur;
 import src.view.ChargeImage;
 
 public class Couteau extends Objet{
-    private int vitesseRotation;
-    private int actuelRotation;
+    private int rotationSpeed;
+    private int actualRotation;
     private boolean isRotating;
-    public int numberKnife;
+    private final int playerNumber;
+    private boolean touched;
 
-    public Couteau(Vecteur vect, ChargeImage imgChar, int vitesseRota, int vitesseDep){
-        super(vect, imgChar, vitesseDep, Objet.deplacementDroit);
-        vitesseRotation = vitesseRota;
-        actuelRotation = 0;
+
+    public Couteau(Vecteur vect, ChargeImage imgChar, int vitesseRota, int vitesseDep , int numplayer){
+        super(vect, imgChar, vitesseDep, Objet.straightDeplacement);
+        rotationSpeed = vitesseRota;
+        actualRotation = 0;
         isRotating=true;
+        playerNumber = numplayer;
+        touched = false;
     }
 
-    public int getVitesseRotation() {
-        return vitesseRotation;
+    public boolean getTouched(){
+        return touched;
     }
 
-    public void setVitesseRotation(int vitesseRotation) {
-        this.vitesseRotation = vitesseRotation;
+    public void setTouched(boolean touch){
+        touched = touch;
     }
 
-    public int getActuelRotation() {
-        return actuelRotation;
+    public int getPlayerNumber(){
+        return playerNumber;
+    }
+
+    public int getRotationSpeed() {
+        return rotationSpeed;
+    }
+
+    public void setRotationSpeed(int rotationSpeed) {
+        this.rotationSpeed = rotationSpeed;
+    }
+
+    public int getActualRotation() {
+        return actualRotation;
     }
 
     public void addRotation() {
         if (isRotating()){
-            actuelRotation+=vitesseRotation;
-            actuelRotation = actuelRotation%360;
+            actualRotation+=rotationSpeed;
+            actualRotation = actualRotation%360;
         }
     }
 
@@ -67,7 +83,7 @@ public class Couteau extends Objet{
         this.stopRotation();
         int x = (int)Math.round( this.getActualPos().getX()+(this.getHitbox().getContenu().getBounds2D().getWidth()/2) );
         int y = (int)Math.round( this.getActualPos().getY() + (this.getHitbox().getContenu().getBounds2D().getHeight()/2) );
-        Coord pointe=new Coord(this.getCos(this.actuelRotation)+x,this.getSin(this.actuelRotation)+y);
+        Coord pointe=new Coord(this.getCos(this.actualRotation)+x,this.getSin(this.actualRotation)+y);
         this.vectDeplacement.setOrigine(this.getActualPos().clone());
         this.vectDeplacement.setArrive(pointe.clone());
         vectDeplacement = new Vecteur(this.getActualPos(), pointe);

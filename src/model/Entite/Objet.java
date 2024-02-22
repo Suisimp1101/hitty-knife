@@ -11,17 +11,17 @@ import src.view.ChargeImage;
 public abstract class Objet {
     protected Vecteur vectDeplacement;
     protected ChargeImage imgChar;
-    protected int vitesseDeplacement;
+    protected int deplacementSpeed;
     protected int typeDeplacement;
     protected Hitbox hitbox;
     protected Coord actualPos;
-    public static final int deplacementDroit = 0;
-    public static final int deplacementCourbe = 1;
+    public static final int straightDeplacement = 0;
+    public static final int curvedDeplacement = 1;
     
     public Objet(Vecteur v, ChargeImage img, int vitesse, int typeDeplacement){
         vectDeplacement=v;
         imgChar=img;
-        vitesseDeplacement=vitesse;
+        deplacementSpeed=vitesse;
         this.typeDeplacement = typeDeplacement;
         actualPos = vectDeplacement.getOrigine().clone();
         hitbox = new Hitbox(this);
@@ -43,12 +43,12 @@ public abstract class Objet {
         this.imgChar = imgChar;
     }
 
-    public int getVitesseDeplacement() {
-        return vitesseDeplacement;
+    public int getDeplacementSpeed() {
+        return deplacementSpeed;
     }
 
-    public void setVitesseDeplacement(int vitesseDeplacement) {
-        this.vitesseDeplacement = vitesseDeplacement;
+    public void setDeplacementSpeed(int deplacementSpeed) {
+        this.deplacementSpeed = deplacementSpeed;
     }
 
     public int getTypeDeplacement() {
@@ -104,13 +104,38 @@ public abstract class Objet {
             Vecteur v =  vectDeplacement.getVecteurInverse();
             this.vectDeplacement = v;
         } else if (actualPos.getX() > Board.tailleEcran.getWidth() || actualPos.getY() > Board.tailleEcran.getHeight()){
-            destroy();
-            if (this instanceof Couteau){
-                //game.setCombo(0);
+            if(this instanceof Couteau){
+                game.setCombo(0);
+                Couteau knife = (Couteau) this;
+                if(!(knife.getTouched())){
+                    game.setLives(knife.getPlayerNumber(),game.getLives(knife.getPlayerNumber())-1);
+                }
+                knife.setTouched(false);
+                System.out.println(game.getVecteurSpawn1().clone());
+                if(game.getLives(knife.getPlayerNumber())>0){
+                    knife.startRotation();
+                    knife.vectDeplacement = game.getVecteurSpawn1().clone();
+                }
+            }
+            else{
+                destroy();
             }
         } else if (actualPos.getX() < 0 || actualPos.getY() < 0){
-            destroy();
-            //game.setCombo(0);
+            if(this instanceof Couteau){
+                Couteau knife = (Couteau)this;
+                game.setCombo(0);
+                if(!(knife.getTouched())){
+                    game.setLives(knife.getPlayerNumber(),game.getLives(knife.getPlayerNumber())-1);
+                }
+                knife.setTouched(false);
+                if(game.getLives(knife.getPlayerNumber())>0){
+                    knife.startRotation();
+                    knife.vectDeplacement = game.getVecteurSpawn1().clone();
+                }
+            }
+            else{
+                destroy();
+            }
         }
     }
 
@@ -119,9 +144,9 @@ public abstract class Objet {
         int y;
         if (xParcours==0 && yParcours!=0){
             x = 0;
-            y = (yParcours<0 ? -vitesseDeplacement : vitesseDeplacement);
+            y = (yParcours<0 ? -deplacementSpeed : deplacementSpeed);
         } else {
-            x = (xParcours < 0 ? actualPos.getX()-vitesseDeplacement : actualPos.getX()+vitesseDeplacement);
+            x = (xParcours < 0 ? actualPos.getX()-deplacementSpeed : actualPos.getX()+deplacementSpeed);
             y = vectDeplacement.calculY(x);
             x = (x - actualPos.getX());
             y = (y - actualPos.getY());
@@ -137,9 +162,9 @@ public abstract class Objet {
         int y;
         if (yParcours==0 && xParcours!=0){
             y = 0;
-            x = (xParcours<0 ? -vitesseDeplacement : vitesseDeplacement);
+            x = (xParcours<0 ? -deplacementSpeed : deplacementSpeed);
         } else {
-            y = (yParcours < 0 ? actualPos.getY()-vitesseDeplacement : actualPos.getY()+vitesseDeplacement);
+            y = (yParcours < 0 ? actualPos.getY()-deplacementSpeed : actualPos.getY()+deplacementSpeed);
             x = vectDeplacement.calculX(y);
             x = (x - actualPos.getX());
             y = (y - actualPos.getY());
@@ -151,12 +176,17 @@ public abstract class Objet {
     public static boolean collision(Couteau c,Cible d,GameState game){
         if(c.getHitbox().getContenu().intersects(d.getHitbox().getContenu().getBounds2D())){
             d.destroy();
-            /*if(game.getCombo()<3){
-                c.destroy();
+            if(game.getCombo()<3){
+                c.startRotation();
+                c.actualPos = game.getVecteurSpawn1().getOrigine().clone();
+                c.vectDeplacement = game.getVecteurSpawn1().clone();
+            }
+            else{
+                c.setTouched(true);
             }
             game.setCombo(game.getCombo()+1);
             game.setScore(game.getCombo()>3 ? game.getScore()+2+game.getCombo()*2 : game.getScore()+game.getCombo());
-            game.setArgent(game.getArgent()+10);*/
+            game.setMoney(game.getMoney()+10);
             return true;
         }
         return false;
