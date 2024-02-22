@@ -66,6 +66,7 @@ public class Board extends JPanel{
     public void paintComponent(Graphics g){
         g.setColor(Color.WHITE);
         ((Graphics2D)g).fill(getBounds());
+        g.drawImage(LoadImage.background1.getSprite(), 0, 0, null);
         drawTargets(g);
         drawCut(g);
     }

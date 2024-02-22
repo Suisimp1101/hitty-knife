@@ -1,5 +1,6 @@
 package src.view;
 
+import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Graphics;
 import java.awt.event.MouseAdapter;
@@ -24,11 +25,11 @@ public class StartMenu extends JPanel{
         setPreferredSize(new Dimension(width, height));
         setVisible(true);
 
-        start.setBounds(width/2-100, height/2 + 20, 74, 23);
+        start.setBounds(width/2-100, height/2 + 100, 74, 23);
         start.setVisible(true);
         add(start);
 
-        exit.setBounds(width/2-100, height/2 + 100, 69, 25);
+        exit.setBounds(width/2-100, height/2 + 140, 69, 25);
         exit.setVisible(true);
         add(exit);
 
@@ -78,6 +79,8 @@ public class StartMenu extends JPanel{
     @Override
     public void paintComponent(Graphics g) {
         super.paintComponent(g);
+        setBackground(new Color(22, 34, 201));
+        g.drawImage(LoadImage.menuPrincipal.getSprite(), (int)Board.tailleEcran.getWidth() / 5, 0, null);
     }
 }
 

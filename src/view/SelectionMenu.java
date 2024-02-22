@@ -18,6 +18,12 @@ import src.model.GameMode;
 public class SelectionMenu extends JPanel {
     private JLabel retour,solo,coop,versus,followMode,selectionText;
 
+    BufferedImage imageErreur = LoadImage.erreur.getSprite(); //contient l'image d'erreur pour initialiser les images de sélection de mode de jeu
+    private ImageIcon soloIcon = new ImageIcon(LoadImage.soloButton.getSprite());
+    private ImageIcon coopIcon = new ImageIcon(LoadImage.coopButton.getSprite());
+    private ImageIcon versusIcon = new ImageIcon(LoadImage.versusButton.getSprite());
+    private ImageIcon followModeIcon = new ImageIcon(imageErreur);
+
     public SelectionMenu(int width, int height) {
         setLayout(null);
         setPreferredSize(new Dimension(width, height));
@@ -47,8 +53,7 @@ public class SelectionMenu extends JPanel {
             }
         });
 
-        BufferedImage imageErreur = LoadImage.erreur.getSprite(); //à changer, contient l'image d'erreur pour initialiser les images de sélection de mode de jeu
-        solo = new JLabel(new ImageIcon(LoadImage.erreur.getSprite()));
+        solo = new JLabel(soloIcon);
         solo.setVisible(true);
         solo.addMouseListener(new MouseAdapter() {
             public void mouseClicked(MouseEvent e) {
@@ -56,7 +61,7 @@ public class SelectionMenu extends JPanel {
             }
         });
 
-        coop = new JLabel(new ImageIcon(imageErreur));
+        coop = new JLabel(coopIcon);
         coop.setVisible(true);
         coop.addMouseListener(new MouseAdapter() {
             public void mouseClicked(MouseEvent e) {
@@ -65,7 +70,7 @@ public class SelectionMenu extends JPanel {
             }
         });
 
-        versus = new JLabel(new ImageIcon(imageErreur));
+        versus = new JLabel(versusIcon);
         versus.setVisible(true);
         versus.addMouseListener(new MouseAdapter() {
             public void mouseClicked(MouseEvent e) {
@@ -74,7 +79,7 @@ public class SelectionMenu extends JPanel {
             }
         });
 
-        followMode = new JLabel(new ImageIcon(imageErreur));
+        followMode = new JLabel(followModeIcon);
         followMode.setVisible(true);
         followMode.addMouseListener(new MouseAdapter() {
             public void mouseClicked(MouseEvent e) {
@@ -84,23 +89,24 @@ public class SelectionMenu extends JPanel {
         });
 
 
-        retour.setBounds(50, height - 100, 100, 100);
+        retour.setBounds(50, height - 150, 100, 100);
         add(retour);
 
-        solo.setBounds(width/4, height/2, 200, 200);
+        solo.setBounds(width/10, height/2 - 125, 350, 250);
         add(solo);
 
-        coop.setBounds(width/4 + 300, height/2, 200, 200);
+        coop.setBounds(width/10 + 400, height/2 - 125, 350, 250);
         add(coop);
 
-        versus.setBounds(width/4 + 600, height/2, 200, 200);
+        versus.setBounds(width/10 + 800, height/2 - 125, 350, 250);
         add(versus);
 
-        followMode.setBounds(width/4 + 900, height/2, 200, 200);
+        followMode.setBounds(width/10 + 1200, height/2 - 125, 350, 250);
         add(followMode);
 
-        selectionText = new JLabel("Choisissez le mode de jeu");
-        selectionText.setBounds(width/2 - 350, 100, 1000, 40);
+        selectionText = new JLabel("Choisissez le mode de jeu (Seul le solo est actuellement disponible)");
+        selectionText.setForeground(Color.WHITE);
+        selectionText.setBounds(400, 100, 2000, 40);
         selectionText.setFont(font.deriveFont(Font.PLAIN, 30f));
         add(selectionText);
     }
@@ -117,5 +123,6 @@ public class SelectionMenu extends JPanel {
     @Override
     public void paintComponent(Graphics g) {
         super.paintComponent(g);
+        setBackground(new Color(22, 34, 201));
     } 
 }

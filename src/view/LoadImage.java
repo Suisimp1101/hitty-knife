@@ -53,5 +53,10 @@ public class LoadImage {
     public static LoadImage erreur = new LoadImage("src/ressources/erreur.png", 300, 300);
     public static LoadImage couteau = new LoadImage("src/ressources/DefaultKnife.png", 117, 34);
     public static LoadImage cible = new LoadImage("src/ressources/Target.png", 175, 125);
+    public static LoadImage background1 = new LoadImage("src/ressources/background1.png", 1920, 1080);
+    public static LoadImage menuPrincipal = new LoadImage("src/ressources/menu_principal.png", 1000, 1000);
+    public static LoadImage soloButton = new LoadImage("src/ressources/Buttons/SoloButton.png", 350, 250);
+    public static LoadImage coopButton = new LoadImage("src/ressources/Buttons/CoopButton.png", 350, 250);
+    public static LoadImage versusButton = new LoadImage("src/ressources/Buttons/VSButton.png", 350, 250);
 
 }
