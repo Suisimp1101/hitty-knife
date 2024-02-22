@@ -52,6 +52,6 @@ public class ChargeImage {
     
 
     public static ChargeImage erreur = new ChargeImage("src/ressources/erreur.png", 300, 300);
-    public static ChargeImage couteau = new ChargeImage("src/ressources/couteau2.png", 100, 100);
-    public static ChargeImage cible = new ChargeImage("src/ressources/TargetPlaceHolder.png", 100, 100);
+    public static ChargeImage couteau = new ChargeImage("src/ressources/DefaultKnife.png", 100, 100);
+    public static ChargeImage cible = new ChargeImage("src/ressources/Target.png", 100, 100);
 }
