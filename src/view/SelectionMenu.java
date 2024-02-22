@@ -48,7 +48,7 @@ public class SelectionMenu extends JPanel {
         });
 
         BufferedImage imageErreur = LoadImage.erreur.getSprite(); //à changer, contient l'image d'erreur pour initialiser les images de sélection de mode de jeu
-        solo = new JLabel(new ImageIcon(imageErreur));
+        solo = new JLabel(new ImageIcon(LoadImage.erreur.getSprite()));
         solo.setVisible(true);
         solo.addMouseListener(new MouseAdapter() {
             public void mouseClicked(MouseEvent e) {

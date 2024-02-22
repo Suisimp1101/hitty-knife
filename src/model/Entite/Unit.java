@@ -94,7 +94,7 @@ public abstract class Unit {
         } else {
             int xVitesse = (xParcours > 0 ? deplacementSpeed : -deplacementSpeed);
             int yVitesse = (yParcours > 0 ? deplacementSpeed : -deplacementSpeed);
-            hitbox.getContenu().translate(xVitesse, yVitesse);
+            hitbox.translate(xVitesse, yVitesse, (this instanceof Knife ? ((Knife)this).getActualRotation() : 0 ));
             actualPos.translate(xVitesse, yVitesse);
         }
 
@@ -152,7 +152,7 @@ public abstract class Unit {
             x = (x - actualPos.getX());
             y = (y - actualPos.getY());
         }
-        hitbox.getContenu().translate(x, y);
+        hitbox.translate(x, y, (this instanceof Knife ? ((Knife)this).getActualRotation() : 0 ));
         actualPos.translate(x, y);
     }
 
@@ -170,7 +170,7 @@ public abstract class Unit {
             x = (x - actualPos.getX());
             y = (y - actualPos.getY());
         }
-        hitbox.getContenu().translate(x, y);
+        hitbox.translate(x, y, (this instanceof Knife ? ((Knife)this).getActualRotation() : 0 ));
         actualPos.translate(x, y);
     }
 

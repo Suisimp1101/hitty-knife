@@ -51,7 +51,7 @@ public class LoadImage {
     }
     
     public static LoadImage erreur = new LoadImage("src/ressources/erreur.png", 300, 300);
-    public static LoadImage couteau = new LoadImage("src/ressources/DefaultKnife.png", 100, 100);
-    public static LoadImage cible = new LoadImage("src/ressources/Target.png", 100, 100);
+    public static LoadImage couteau = new LoadImage("src/ressources/DefaultKnife.png", 117, 34);
+    public static LoadImage cible = new LoadImage("src/ressources/Target.png", 175, 125);
 
 }

@@ -14,7 +14,7 @@ public class Knife extends Unit{
 
 
     public Knife(Vector vect, LoadImage imgChar, int vitesseRota, int vitesseDep , int numplayer){
-        super(vect, imgChar, vitesseDep, Unit.straightDeplacement);
+        super(vect, imgChar, vitesseDep, Unit.straightDeplacement); 
         rotationSpeed = vitesseRota;
         actualRotation = 0;
         isRotating=true;
