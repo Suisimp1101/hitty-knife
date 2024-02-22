@@ -91,6 +91,11 @@ public abstract class Objet {
             deplacementEnFonctionDeX(xParcours, yParcours);
         } else if (Math.abs(xParcours) < Math.abs(yParcours)) {
             deplacementEnFonctionDeY(xParcours, yParcours);
+        } else {
+            int xVitesse = (xParcours > 0 ? vitesseDeplacement : -vitesseDeplacement);
+            int yVitesse = (yParcours > 0 ? vitesseDeplacement : -vitesseDeplacement);
+            hitbox.getContenu().translate(xVitesse, yVitesse);
+            actualPos.translate(xVitesse, yVitesse);
         }
 
         //System.out.println(actualPos);
