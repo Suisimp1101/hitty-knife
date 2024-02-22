@@ -8,9 +8,9 @@ import src.model.Entite.Objet;
 import src.view.ChargeImage;
 
 public class GameState {
-    private int score;
-    private int combo;
-    private int argent;
+    private int[] score;
+    private int[] combo;
+    private int[] money;
     private static ArrayList<Couteau> couteauxActifs;
     private static ArrayList<Cible> ciblesActives;
 
@@ -62,7 +62,7 @@ public class GameState {
      * 
      * @return the actual score
      */
-    public int getScore() {
+    public int[] getScore() {
         return score;
     }
 
@@ -70,7 +70,7 @@ public class GameState {
      * 
      * sets score to @param n
      */
-    public void setScore(int n){
+    public void setScore(int[] n, int indice){
         score = n;
     }
 
@@ -78,7 +78,7 @@ public class GameState {
      * 
      * @return the actual combo
      */
-    public int getCombo() {
+    public int[] getCombo() {
         return combo;
     }
 
@@ -86,7 +86,7 @@ public class GameState {
      * 
      * sets combo to @param n
      */
-    public void setCombo(int n){
+    public void setCombo(int[] n, int indice){
         combo = n;
     }
 
@@ -94,37 +94,30 @@ public class GameState {
      * 
      * @return the actual argent
      */
-    public int getArgent() {
-        return argent;
+    public int[] getArgent() {
+        return money;
     }
 
     /**
      * 
      * sets argent to @param n
      */
-    public void setArgent(int n){
-        argent = n;
+    public void setArgent(int[] n, int indice){
+        money = n;
     }
 
     public GameState (ModeJeu mode) {
-        switch(mode) {
+        score = new int[mode.nbKnife];
+        combo = new int[mode.nbKnife];
+        money = new int[mode.nbKnife];
+        couteauxActifs = new ArrayList<Couteau>();
+        ciblesActives = new ArrayList<Cible>();
+        for (Vecteur v : mode.OriginVect){
+            couteauxActifs.add(new Couteau(v, ChargeImage.couteau, 5, 5));
+        }
+        switch(mode) { // permet de définir les cibles
             case SOLO :
-                score = 0;
-                combo = 0;
-                argent = 0;
-                couteauxActifs = new ArrayList<Couteau>();
-                ciblesActives = new ArrayList<Cible>();
-
-                //Ajout de couteaux dans la liste en fonction des vies
-                //Les vies ne sont pas encore implémentées        
-                Coord knifeSpawn = new Coord(800, 700);
-                Coord knifeSpawnPeak = new Coord(800, 500);
-                for(int i = 0; i < 3; i++) {
-                    /* Il faut implémenter les vies, ici 3 est arbitraire pour le nombre de vies */
-                    couteauxActifs.add(new Couteau(new Vecteur(knifeSpawn, knifeSpawnPeak), ChargeImage.couteau, 5, 5));
-                }
-
-                for(int i = 0; i < 10; i++) {
+                for(int i = 0; i < 5; i++) {
                     /* Place des cibles immobiles aléatoirement
                      * Problèmes : - peut être placé sur le spawn de couteaux
                      *             - peut être superpositionné à d'autres cibles

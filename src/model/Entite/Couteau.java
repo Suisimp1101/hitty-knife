@@ -9,7 +9,7 @@ public class Couteau extends Objet{
     private int vitesseRotation;
     private int actuelRotation;
     private boolean isRotating;
-
+    public int numberKnife;
 
     public Couteau(Vecteur vect, ChargeImage imgChar, int vitesseRota, int vitesseDep){
         super(vect, imgChar, vitesseDep, Objet.deplacementDroit);

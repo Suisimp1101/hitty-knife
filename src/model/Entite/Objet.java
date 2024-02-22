@@ -91,6 +91,11 @@ public abstract class Objet {
             deplacementEnFonctionDeX(xParcours, yParcours);
         } else if (Math.abs(xParcours) < Math.abs(yParcours)) {
             deplacementEnFonctionDeY(xParcours, yParcours);
+        } else {
+            int xVitesse = (xParcours > 0 ? vitesseDeplacement : -vitesseDeplacement);
+            int yVitesse = (yParcours > 0 ? vitesseDeplacement : -vitesseDeplacement);
+            hitbox.getContenu().translate(xVitesse, yVitesse);
+            actualPos.translate(xVitesse, yVitesse);
         }
 
         //System.out.println(actualPos);
@@ -100,10 +105,12 @@ public abstract class Objet {
             this.vectDeplacement = v;
         } else if (actualPos.getX() > Board.tailleEcran.getWidth() || actualPos.getY() > Board.tailleEcran.getHeight()){
             destroy();
-            game.setCombo(0);
+            if (this instanceof Couteau){
+                //game.setCombo(0);
+            }
         } else if (actualPos.getX() < 0 || actualPos.getY() < 0){
             destroy();
-            game.setCombo(0);
+            //game.setCombo(0);
         }
     }
 
@@ -144,12 +151,12 @@ public abstract class Objet {
     public static boolean collision(Couteau c,Cible d,GameState game){
         if(c.getHitbox().getContenu().intersects(d.getHitbox().getContenu().getBounds2D())){
             d.destroy();
-            if(game.getCombo()<3){
+            /*if(game.getCombo()<3){
                 c.destroy();
             }
             game.setCombo(game.getCombo()+1);
             game.setScore(game.getCombo()>3 ? game.getScore()+2+game.getCombo()*2 : game.getScore()+game.getCombo());
-            game.setArgent(game.getArgent()+10);
+            game.setArgent(game.getArgent()+10);*/
             return true;
         }
         return false;
