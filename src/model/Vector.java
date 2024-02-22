@@ -1,12 +1,12 @@
 package src.model;
 
-public class Vecteur {
+public class Vector {
     private Coord origine;
     private Coord arrive;
     private double coefDirecteur;
     private double ordonneAOrigine;
 
-    public Vecteur(Coord or, Coord ar){
+    public Vector(Coord or, Coord ar){
         origine = or;
         arrive = ar;
         coefDirecteur = (ar.getX() != or.getX() ? (ar.getY() - or.getY()) / (double) (ar.getX() - or.getX()) : 0); 
@@ -29,8 +29,8 @@ public class Vecteur {
         this.arrive = arrive;
     }
 
-    public Vecteur getVecteurInverse(){
-        return new Vecteur(arrive, origine);
+    public Vector getVecteurInverse(){
+        return new Vector(arrive, origine);
     }
 
     public int distance(){
@@ -54,7 +54,7 @@ public class Vecteur {
         return origine + " -> " + arrive;
     }
 
-    public Vecteur clone(){
-        return new Vecteur(origine, arrive);
+    public Vector clone(){
+        return new Vector(origine, arrive);
     }
 }

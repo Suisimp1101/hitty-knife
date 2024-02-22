@@ -10,16 +10,16 @@ import javax.swing.Timer;
 
 import src.controller.ControllerCouteau;
 import src.model.GameState;
-import src.model.ModeJeu;
-import src.model.Entite.Couteau;
-import src.model.Entite.Cible;
+import src.model.GameMode;
+import src.model.Entite.Knife;
+import src.model.Entite.Target;
 
 public class Board extends JPanel{
     GameState game;
     public static Dimension tailleEcran = java.awt.Toolkit.getDefaultToolkit().getScreenSize();
     ControllerCouteau controller;
 
-    public Board(ModeJeu mode){
+    public Board(GameMode mode){
         switch(mode) {
             case SOLO :
                 game = new GameState(mode);
@@ -75,10 +75,10 @@ public class Board extends JPanel{
      * fonction s'occupant de draw le couteau 
      */
     public void drawCut(Graphics g){
-        for(Couteau c : game.getCouteauActif()) {
+        for(Knife c : game.getCouteauActif()) {
             g.setColor(Color.BLACK);
             //((Graphics2D)g).draw(c.getHitbox().getContenu());
-            g.drawImage(ChargeImage.rotate(c.getImgChar().getSprite(), c.getActualRotation()), c.getActualPos().getX(), c.getActualPos().getY(), null);
+            g.drawImage(LoadImage.rotate(c.getImgChar().getSprite(), c.getActualRotation()), c.getActualPos().getX(), c.getActualPos().getY(), null);
             g.setColor(Color.RED);
             //((Graphics2D)g).drawLine(c.getVect().getOrigine().getX(), c.getVect().getOrigine().getY(), c.getVect().getArrive().getX(), c.getVect().getArrive().getY());
             //((Graphics2D)g).fillOval(c.getVect().getArrive().getX(), c.getVect().getArrive().getY(), 10, 10);
@@ -86,7 +86,7 @@ public class Board extends JPanel{
     }
 
     public void drawTargets(Graphics g) {
-        for(Cible c : game.getCiblesActives()) {
+        for(Target c : game.getCiblesActives()) {
             //((Graphics2D)g).draw(c.getHitbox().getContenu());
 
             g.drawImage(c.getImgChar().getSprite(), c.getActualPos().getX(), c.getActualPos().getY(), null);

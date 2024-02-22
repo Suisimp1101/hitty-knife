@@ -2,10 +2,10 @@ package src.model.Entite;
 
 import src.model.Coord;
 import src.model.GameState;
-import src.model.Vecteur;
-import src.view.ChargeImage;
+import src.model.Vector;
+import src.view.LoadImage;
 
-public class Couteau extends Objet{
+public class Knife extends Unit{
     private int rotationSpeed;
     private int actualRotation;
     private boolean isRotating;
@@ -13,8 +13,8 @@ public class Couteau extends Objet{
     private boolean touched;
 
 
-    public Couteau(Vecteur vect, ChargeImage imgChar, int vitesseRota, int vitesseDep , int numplayer){
-        super(vect, imgChar, vitesseDep, Objet.straightDeplacement);
+    public Knife(Vector vect, LoadImage imgChar, int vitesseRota, int vitesseDep , int numplayer){
+        super(vect, imgChar, vitesseDep, Unit.straightDeplacement);
         rotationSpeed = vitesseRota;
         actualRotation = 0;
         isRotating=true;
@@ -86,6 +86,6 @@ public class Couteau extends Objet{
         Coord pointe=new Coord(this.getCos(this.actualRotation)+x,this.getSin(this.actualRotation)+y);
         this.vectDeplacement.setOrigine(this.getActualPos().clone());
         this.vectDeplacement.setArrive(pointe.clone());
-        vectDeplacement = new Vecteur(this.getActualPos(), pointe);
+        vectDeplacement = new Vector(this.getActualPos(), pointe);
     } 
 }

@@ -2,31 +2,33 @@ package src.model;
 
 import java.util.ArrayList;
 
-import src.model.Entite.Cible;
-import src.model.Entite.Couteau;
-import src.model.Entite.Objet;
-import src.view.ChargeImage;
+import src.model.Entite.Target;
+import src.model.Entite.Knife;
+import src.model.Entite.Unit;
+import src.view.LoadImage;
 
 public class GameState {
     private int[] score;
     private int[] combo;
     private int[] money;
-    private static ArrayList<Couteau> couteauxActifs;
-    private static ArrayList<Cible> ciblesActives;
+    private int[] lives;
+    private GameMode gameMode;
+    private static ArrayList<Knife> couteauxActifs;
+    private static ArrayList<Target> ciblesActives;
 
-    public Vecteur getVecteurSpawn1(){
-        return vecteurSpawn1;
+    public static ArrayList<Knife> getCouteauActif() {
+        return couteauxActifs;
     }
 
-    public static ArrayList<Couteau> getCouteauActif() {
-        return couteauxActifs;
+    public GameMode getGameMode(){
+        return gameMode;
     }
 
     /**
      * Adds knives in hand
      * @param c : an array of Knives to add in-game
      */
-    public static void addKnives(Couteau... c) {
+    public static void addKnives(Knife... c) {
         for(int i = 0; i < c.length; i++) {
             couteauxActifs.add(c[i]);
         }
@@ -36,11 +38,11 @@ public class GameState {
      * Removes a knife from the list
      * @param c : the removed knife
      */
-    public static void removeKnife(Couteau c) {
+    public static void removeKnife(Knife c) {
         couteauxActifs.remove(c);
     }
 
-    public static ArrayList<Cible> getCiblesActives() {
+    public static ArrayList<Target> getCiblesActives() {
         return ciblesActives;
     }
 
@@ -48,7 +50,7 @@ public class GameState {
      * Adds targets in game
      * @param c : an array of Targets to add in-game
      */
-    public void addTargets(Cible... c) {
+    public void addTargets(Target... c) {
         for(int i = 0; i < c.length; i++) {
             ciblesActives.add(c[i]);
         }
@@ -58,7 +60,7 @@ public class GameState {
      * Removes a target from the list
      * @param c : the destroyed target
      */
-    public static void removeTarget(Cible c) {
+    public static void removeTarget(Target c) {
         ciblesActives.remove(c);
     }
 
@@ -91,8 +93,8 @@ public class GameState {
      * 
      * sets score to @param n
      */
-    public void setScore(int[] n, int indice){
-        score = n;
+    public void setScore(int n, int i){
+        score[i] = n;
     }
 
     /**
@@ -107,15 +109,15 @@ public class GameState {
      * 
      * sets combo to @param n
      */
-    public void setCombo(int[] n, int indice){
-        combo = n;
+    public void setCombo(int n, int i){
+        combo[i] = n;
     }
 
     /**
      * 
      * @return the actual money
      */
-    public int getMoney() {
+    public int[] getMoney() {
         return money;
     }
 
@@ -123,18 +125,23 @@ public class GameState {
      * 
      * sets money to @param n
      */
-    public void setMoney(int n){
-        money = n;
+    public void setMoney(int n, int i){
+        money[i] = n;
     }
 
-    public GameState (ModeJeu mode) {
-        score = new int[mode.nbKnife];
-        combo = new int[mode.nbKnife];
-        money = new int[mode.nbKnife];
-        couteauxActifs = new ArrayList<Couteau>();
-        ciblesActives = new ArrayList<Cible>();
-        for (Vecteur v : mode.OriginVect){
-            couteauxActifs.add(new Couteau(v, ChargeImage.couteau, 5, 5));
+    public GameState (GameMode mode) {
+        gameMode = mode;
+        score = new int[mode.getNbKnife()];
+        combo = new int[mode.getNbKnife()];
+        money = new int[mode.getNbKnife()];
+        lives = new int[mode.getNbKnife()];
+        for (int i = 0; i<lives.length; i++){
+            lives[i] = mode.getLives();
+        }
+        couteauxActifs = new ArrayList<Knife>();
+        ciblesActives = new ArrayList<Target>();
+        for (int i=0; i<mode.getNbKnife(); i++){
+            couteauxActifs.add(new Knife(mode.getOriginsVect()[i].clone(), LoadImage.couteau, 5, 5, i));
         }
         switch(mode) { // permet de définir les cibles
             case SOLO :
@@ -143,7 +150,7 @@ public class GameState {
                      * Problèmes : - peut être placé sur le spawn de couteaux
                      *             - peut être superpositionné à d'autres cibles
                      */
-                    ciblesActives.add(Cible.randomMotionlessTarget());
+                    ciblesActives.add(Target.randomMotionlessTarget());
                 }
                 break;
 
@@ -187,7 +194,7 @@ public class GameState {
             couteauxActifs.get(i).deplacementEnVecteur(this);
             for(int j = 0; j < ciblesActives.size(); j++) {
                 //vérifie les collisions couteau/cible
-                if(couteauxActifs.size()>i && Objet.collision(couteauxActifs.get(i), ciblesActives.get(j), this)){
+                if(couteauxActifs.size()>i && Unit.collision(couteauxActifs.get(i), ciblesActives.get(j), this)){
                     i--;
                     break;
                 }

@@ -13,7 +13,7 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
 
-import src.model.ModeJeu;
+import src.model.GameMode;
 
 public class SelectionMenu extends JPanel {
     private JLabel retour,solo,coop,versus,followMode,selectionText;
@@ -33,7 +33,7 @@ public class SelectionMenu extends JPanel {
         retour.addMouseListener(new MouseAdapter() {
             public void mouseClicked(MouseEvent e) {
                 s.setVisible(false);
-                Fenetre frame = (Fenetre) SwingUtilities.getWindowAncestor(s);
+                Window frame = (Window) SwingUtilities.getWindowAncestor(s);
                 frame.getContentPane().remove(s);
                 frame.add(new StartMenu(width, height));
             }
@@ -47,12 +47,12 @@ public class SelectionMenu extends JPanel {
             }
         });
 
-        BufferedImage imageErreur = ChargeImage.erreur.getSprite(); //à changer, contient l'image d'erreur pour initialiser les images de sélection de mode de jeu
+        BufferedImage imageErreur = LoadImage.erreur.getSprite(); //à changer, contient l'image d'erreur pour initialiser les images de sélection de mode de jeu
         solo = new JLabel(new ImageIcon(imageErreur));
         solo.setVisible(true);
         solo.addMouseListener(new MouseAdapter() {
             public void mouseClicked(MouseEvent e) {
-                initialiazeGame(ModeJeu.SOLO);
+                initialiazeGame(GameMode.SOLO);
             }
         });
 
@@ -61,7 +61,7 @@ public class SelectionMenu extends JPanel {
         coop.addMouseListener(new MouseAdapter() {
             public void mouseClicked(MouseEvent e) {
                 System.exit(0); //pour le moment ferme le jeu étant donnée que le mode n'est pas implémenté
-                initialiazeGame(ModeJeu.COOP);
+                initialiazeGame(GameMode.COOP);
             }
         });
 
@@ -70,7 +70,7 @@ public class SelectionMenu extends JPanel {
         versus.addMouseListener(new MouseAdapter() {
             public void mouseClicked(MouseEvent e) {
                 System.exit(0); //pour le moment ferme le jeu étant donnée que le mode n'est pas implémenté
-                initialiazeGame(ModeJeu.VERSUS);
+                initialiazeGame(GameMode.VERSUS);
             }
         });
 
@@ -79,7 +79,7 @@ public class SelectionMenu extends JPanel {
         followMode.addMouseListener(new MouseAdapter() {
             public void mouseClicked(MouseEvent e) {
                 System.exit(0); //pour le moment ferme le jeu étant donnée que le mode n'est pas implémenté
-                initialiazeGame(ModeJeu.FOLLOWMODE);
+                initialiazeGame(GameMode.FOLLOWMODE);
             }
         });
 
@@ -105,9 +105,9 @@ public class SelectionMenu extends JPanel {
         add(selectionText);
     }
 
-    public void initialiazeGame(ModeJeu mode) {
+    public void initialiazeGame(GameMode mode) {
         setVisible(false);
-        Fenetre frame = (Fenetre) SwingUtilities.getWindowAncestor(this);
+        Window frame = (Window) SwingUtilities.getWindowAncestor(this);
         frame.getContentPane().remove(this);
         Board board = new Board(mode); // Create an instance of Board
         frame.add(board);
