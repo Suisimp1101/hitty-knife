@@ -68,7 +68,7 @@ public class GameState {
      * 
      * @return player's i remaining lives
      */
-    public int[] getLives(int i){
+    public int getLives(int i){
         return lives[i];
     }
 
@@ -135,13 +135,14 @@ public class GameState {
                 score = 0;
                 combo = 0;
                 money = 0;
+                lives[0] = 3;
                 couteauxActifs = new ArrayList<Couteau>();
                 ciblesActives = new ArrayList<Cible>();
 
                 //Ajout de couteaux dans la liste en fonction des vies
                 //Les vies ne sont pas encore implémentées        
 
-                couteauxActifs.add(new Couteau(vecteurSpawn1, ChargeImage.couteau, 5, 5,0));
+                couteauxActifs.add(new Couteau(vecteurSpawn1.clone(), ChargeImage.couteau, 5, 5,0));
 
                 for(int i = 0; i < 10; i++) {
                     /* Place des cibles immobiles aléatoirement

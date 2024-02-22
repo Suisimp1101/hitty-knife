@@ -99,30 +99,33 @@ public abstract class Objet {
             Vecteur v =  vectDeplacement.getVecteurInverse();
             this.vectDeplacement = v;
         } else if (actualPos.getX() > Board.tailleEcran.getWidth() || actualPos.getY() > Board.tailleEcran.getHeight()){
-            if(this.getType() == Couteau){
+            if(this instanceof Couteau){
                 game.setCombo(0);
-                if(!(this.getTouched())){
-                    game.setLives(this.getPlayerNumber(),game.getLives(this.getPlayerNumber())-1);
+                Couteau knife = (Couteau) this;
+                if(!(knife.getTouched())){
+                    game.setLives(knife.getPlayerNumber(),game.getLives(knife.getPlayerNumber())-1);
                 }
-                this.setTouched(false);
-                if(game.getLives(this.getPlayerNumber())>0){
-                    c.startRotation();
-                    c.vectDeplacement = game.getVecteurSpawn1();
+                knife.setTouched(false);
+                System.out.println(game.getVecteurSpawn1().clone());
+                if(game.getLives(knife.getPlayerNumber())>0){
+                    knife.startRotation();
+                    knife.vectDeplacement = game.getVecteurSpawn1().clone();
                 }
             }
             else{
                 destroy();
             }
         } else if (actualPos.getX() < 0 || actualPos.getY() < 0){
-            if(this.getType() == Couteau){
+            if(this instanceof Couteau){
+                Couteau knife = (Couteau)this;
                 game.setCombo(0);
-                if(!(this.getTouched())){
-                    game.setLives(this.getPlayerNumber(),game.getLives(this.getPlayerNumber())-1);
+                if(!(knife.getTouched())){
+                    game.setLives(knife.getPlayerNumber(),game.getLives(knife.getPlayerNumber())-1);
                 }
-                this.setTouched(false);
-                if(game.getLives(this.getPlayerNumber())>0){
-                    c.startRotation();
-                    c.vectDeplacement = game.getVecteurSpawn1();
+                knife.setTouched(false);
+                if(game.getLives(knife.getPlayerNumber())>0){
+                    knife.startRotation();
+                    knife.vectDeplacement = game.getVecteurSpawn1().clone();
                 }
             }
             else{
@@ -170,7 +173,8 @@ public abstract class Objet {
             d.destroy();
             if(game.getCombo()<3){
                 c.startRotation();
-                c.vectDeplacement = game.getVecteurSpawn1();
+                c.actualPos = game.getVecteurSpawn1().getOrigine().clone();
+                c.vectDeplacement = game.getVecteurSpawn1().clone();
             }
             else{
                 c.setTouched(true);

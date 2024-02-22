@@ -29,6 +29,6 @@ public class Cible extends Objet {
         int x = GameState.getRandomNumber(100, (int) Board.tailleEcran.getWidth() - 100);
         int y = GameState.getRandomNumber(100, (int) Board.tailleEcran.getHeight() - 100);
         Coord pos = new Coord(x,y);
-        return new Cible(new Vecteur(pos.clone(), pos.clone()), ChargeImage.cible, straightDeplacement, deplacementCourbe);
+        return new Cible(new Vecteur(pos.clone(), pos.clone()), ChargeImage.cible, straightDeplacement, curvedDeplacement);
     }
 }

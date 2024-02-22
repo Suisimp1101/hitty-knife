@@ -22,15 +22,15 @@ public class Couteau extends Objet{
         touched = false;
     }
 
-    public getTouched(){
+    public boolean getTouched(){
         return touched;
     }
 
-    public setTouched(boolean touch){
+    public void setTouched(boolean touch){
         touched = touch;
     }
 
-    public getPlayerNumber(){
+    public int getPlayerNumber(){
         return playerNumber;
     }
 
