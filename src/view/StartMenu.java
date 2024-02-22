@@ -38,7 +38,7 @@ public class StartMenu extends JPanel{
             @Override
             public void mouseClicked(MouseEvent e) {
                 s.setVisible(false);
-                Fenetre frame = (Fenetre) SwingUtilities.getWindowAncestor(s);
+                Window frame = (Window) SwingUtilities.getWindowAncestor(s);
                 frame.getContentPane().remove(s);
                 /*Board board = new Board(); // Create an instance of Board
                 frame.add(board);

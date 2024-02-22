@@ -2,8 +2,8 @@ package src.view;
 
 import javax.swing.JFrame;
 
-public class Fenetre extends JFrame{
-    public Fenetre(){
+public class Window extends JFrame{
+    public Window(){
         this.setExtendedState(JFrame.MAXIMIZED_BOTH); 
         this.setUndecorated(true);
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -15,7 +15,7 @@ public class Fenetre extends JFrame{
     
 
     public static void main(String[] args) {
-        Fenetre frame = new Fenetre();
+        Window frame = new Window();
         frame.setVisible(true);
     }
 }

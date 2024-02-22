@@ -2,15 +2,15 @@ package src.model.Entite;
 
 import src.model.Coord;
 import src.model.Hitbox;
-import src.model.Vecteur;
+import src.model.Vector;
 import src.model.GameState;
 import src.view.Board;
-import src.view.ChargeImage;
+import src.view.LoadImage;
 
 
-public abstract class Objet {
-    protected Vecteur vectDeplacement;
-    protected ChargeImage imgChar;
+public abstract class Unit {
+    protected Vector vectDeplacement;
+    protected LoadImage imgChar;
     protected int deplacementSpeed;
     protected int typeDeplacement;
     protected Hitbox hitbox;
@@ -18,7 +18,7 @@ public abstract class Objet {
     public static final int straightDeplacement = 0;
     public static final int curvedDeplacement = 1;
     
-    public Objet(Vecteur v, ChargeImage img, int vitesse, int typeDeplacement){
+    public Unit(Vector v, LoadImage img, int vitesse, int typeDeplacement){
         vectDeplacement=v;
         imgChar=img;
         deplacementSpeed=vitesse;
@@ -27,19 +27,19 @@ public abstract class Objet {
         hitbox = new Hitbox(this);
     }
 
-    public Vecteur getVect() {
+    public Vector getVect() {
         return vectDeplacement;
     }
 
-    public void setVect(Vecteur vectDeplacement) {
+    public void setVect(Vector vectDeplacement) {
         this.vectDeplacement = vectDeplacement;
     }
 
-    public ChargeImage getImgChar() {
+    public LoadImage getImgChar() {
         return imgChar;
     }
 
-    public void setImgChar(ChargeImage imgChar) {
+    public void setImgChar(LoadImage imgChar) {
         this.imgChar = imgChar;
     }
 
@@ -92,8 +92,8 @@ public abstract class Objet {
         } else if (Math.abs(xParcours) < Math.abs(yParcours)) {
             deplacementEnFonctionDeY(xParcours, yParcours);
         } else {
-            int xVitesse = (xParcours > 0 ? vitesseDeplacement : -vitesseDeplacement);
-            int yVitesse = (yParcours > 0 ? vitesseDeplacement : -vitesseDeplacement);
+            int xVitesse = (xParcours > 0 ? deplacementSpeed : -deplacementSpeed);
+            int yVitesse = (yParcours > 0 ? deplacementSpeed : -deplacementSpeed);
             hitbox.getContenu().translate(xVitesse, yVitesse);
             actualPos.translate(xVitesse, yVitesse);
         }
@@ -101,36 +101,37 @@ public abstract class Objet {
         //System.out.println(actualPos);
         
         if (objectifAtteint()){
-            Vecteur v =  vectDeplacement.getVecteurInverse();
+            Vector v =  vectDeplacement.getVecteurInverse();
             this.vectDeplacement = v;
         } else if (actualPos.getX() > Board.tailleEcran.getWidth() || actualPos.getY() > Board.tailleEcran.getHeight()){
-            if(this instanceof Couteau){
-                game.setCombo(0);
-                Couteau knife = (Couteau) this;
+            if(this instanceof Knife){
+                Knife knife = (Knife) this;
+                game.setCombo(0, knife.getPlayerNumber());
                 if(!(knife.getTouched())){
                     game.setLives(knife.getPlayerNumber(),game.getLives(knife.getPlayerNumber())-1);
                 }
                 knife.setTouched(false);
-                System.out.println(game.getVecteurSpawn1().clone());
                 if(game.getLives(knife.getPlayerNumber())>0){
                     knife.startRotation();
-                    knife.vectDeplacement = game.getVecteurSpawn1().clone();
+                    knife.vectDeplacement = game.getGameMode().getOriginsVect()[knife.getPlayerNumber()].clone();
+                    knife.updatePos(game);
                 }
             }
             else{
                 destroy();
             }
         } else if (actualPos.getX() < 0 || actualPos.getY() < 0){
-            if(this instanceof Couteau){
-                Couteau knife = (Couteau)this;
-                game.setCombo(0);
+            if(this instanceof Knife){
+                Knife knife = (Knife)this;
+                game.setCombo(0, knife.getPlayerNumber());
                 if(!(knife.getTouched())){
                     game.setLives(knife.getPlayerNumber(),game.getLives(knife.getPlayerNumber())-1);
                 }
                 knife.setTouched(false);
                 if(game.getLives(knife.getPlayerNumber())>0){
                     knife.startRotation();
-                    knife.vectDeplacement = game.getVecteurSpawn1().clone();
+                    knife.vectDeplacement = game.getGameMode().getOriginsVect()[knife.getPlayerNumber()].clone();
+                    knife.updatePos(game);
                 }
             }
             else{
@@ -173,23 +174,31 @@ public abstract class Objet {
         actualPos.translate(x, y);
     }
 
-    public static boolean collision(Couteau c,Cible d,GameState game){
+    public static boolean collision(Knife c,Target d,GameState game){
         if(c.getHitbox().getContenu().intersects(d.getHitbox().getContenu().getBounds2D())){
             d.destroy();
-            if(game.getCombo()<3){
+            if(game.getCombo()[c.getPlayerNumber()]<3){
                 c.startRotation();
-                c.actualPos = game.getVecteurSpawn1().getOrigine().clone();
-                c.vectDeplacement = game.getVecteurSpawn1().clone();
+                c.vectDeplacement = game.getGameMode().getOriginsVect()[c.getPlayerNumber()].clone();
+                c.updatePos(game);                
             }
             else{
                 c.setTouched(true);
             }
-            game.setCombo(game.getCombo()+1);
-            game.setScore(game.getCombo()>3 ? game.getScore()+2+game.getCombo()*2 : game.getScore()+game.getCombo());
-            game.setMoney(game.getMoney()+10);
+            game.setCombo(game.getCombo()[c.getPlayerNumber()]+1, c.getPlayerNumber());
+            game.setScore(game.getCombo()[c.getPlayerNumber()]>3 ? game.getScore()[c.getPlayerNumber()]+2+game.getCombo()[c.getPlayerNumber()]*2 : game.getScore()[c.getPlayerNumber()]+game.getCombo()[c.getPlayerNumber()], c.getPlayerNumber());
+            game.setMoney(game.getMoney()[c.getPlayerNumber()]+10, c.getPlayerNumber());
             return true;
         }
         return false;
+    }
+
+    public void updatePos(GameState game){
+        this.hitbox = new Hitbox(this);
+        if (this instanceof Knife){
+            Knife c = (Knife) this;
+            c.actualPos = game.getGameMode().getOriginsVect()[c.getPlayerNumber()].getOrigine().clone();
+        }
     }
 
     public abstract void destroy();

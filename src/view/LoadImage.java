@@ -9,10 +9,10 @@ import java.io.File;
 
 import javax.imageio.ImageIO;
 
-public class ChargeImage {
+public class LoadImage {
     private final BufferedImage sprite;
 
-    public ChargeImage(String path, int width, int height) {
+    public LoadImage(String path, int width, int height) {
         BufferedImage temp;
         try {
             temp=ImageIO.read(new File(path));
@@ -51,7 +51,7 @@ public class ChargeImage {
     }
     
 
-    public static ChargeImage erreur = new ChargeImage("src/ressources/erreur.png", 300, 300);
-    public static ChargeImage couteau = new ChargeImage("src/ressources/couteau2.png", 100, 100);
-    public static ChargeImage cible = new ChargeImage("src/ressources/TargetPlaceHolder.png", 100, 100);
+    public static LoadImage erreur = new LoadImage("src/ressources/erreur.png", 300, 300);
+    public static LoadImage couteau = new LoadImage("src/ressources/couteau2.png", 100, 100);
+    public static LoadImage cible = new LoadImage("src/ressources/TargetPlaceHolder.png", 100, 100);
 }
