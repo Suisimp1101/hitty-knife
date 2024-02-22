@@ -10,9 +10,15 @@ import src.view.ChargeImage;
 public class GameState {
     private int score;
     private int combo;
-    private int argent;
+    private int money;
+    int[] lives = new int[2];
+    private final Vecteur vecteurSpawn1 = new Vecteur(new Coord(800, 700),new Coord(800, 500));
     private static ArrayList<Couteau> couteauxActifs;
     private static ArrayList<Cible> ciblesActives;
+
+    public Vecteur getVecteurSpawn1(){
+        return vecteurSpawn1;
+    }
 
     public static ArrayList<Couteau> getCouteauActif() {
         return couteauxActifs;
@@ -60,6 +66,23 @@ public class GameState {
 
     /**
      * 
+     * @return player's i remaining lives
+     */
+    public int[] getLives(int i){
+        return lives[i];
+    }
+
+    /**
+     * 
+     * @param i player's number
+     * @param n new number of lives
+     */
+    public void setLives(int i , int n){
+        lives[i] = n;
+    }
+
+    /**
+     * 
      * @return the actual score
      */
     public int getScore() {
@@ -92,18 +115,18 @@ public class GameState {
 
     /**
      * 
-     * @return the actual argent
+     * @return the actual money
      */
-    public int getArgent() {
-        return argent;
+    public int getMoney() {
+        return money;
     }
 
     /**
      * 
-     * sets argent to @param n
+     * sets money to @param n
      */
-    public void setArgent(int n){
-        argent = n;
+    public void setMoney(int n){
+        money = n;
     }
 
     public GameState (ModeJeu mode) {
@@ -111,18 +134,14 @@ public class GameState {
             case SOLO :
                 score = 0;
                 combo = 0;
-                argent = 0;
+                money = 0;
                 couteauxActifs = new ArrayList<Couteau>();
                 ciblesActives = new ArrayList<Cible>();
 
                 //Ajout de couteaux dans la liste en fonction des vies
                 //Les vies ne sont pas encore implémentées        
-                Coord knifeSpawn = new Coord(800, 700);
-                Coord knifeSpawnPeak = new Coord(800, 500);
-                for(int i = 0; i < 3; i++) {
-                    /* Il faut implémenter les vies, ici 3 est arbitraire pour le nombre de vies */
-                    couteauxActifs.add(new Couteau(new Vecteur(knifeSpawn, knifeSpawnPeak), ChargeImage.couteau, 5, 5));
-                }
+
+                couteauxActifs.add(new Couteau(vecteurSpawn1, ChargeImage.couteau, 5, 5,0));
 
                 for(int i = 0; i < 10; i++) {
                     /* Place des cibles immobiles aléatoirement
