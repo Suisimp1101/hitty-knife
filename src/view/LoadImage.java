@@ -40,6 +40,9 @@ public class LoadImage {
         if (img == null){
             try {img= ImageIO.read(new File("src/asset/imageTest.png"));} catch (Exception e) {return null;}
         }
+        if (width == -1){width = img.getWidth();} 
+        if (height == -1){height = img.getHeight();}
+
         Image tmp = img.getScaledInstance(width, height, Image.SCALE_SMOOTH);
         BufferedImage dimg = new BufferedImage(width, height, BufferedImage.TYPE_INT_ARGB);
         Graphics2D g2d = dimg.createGraphics();
@@ -47,11 +50,10 @@ public class LoadImage {
         g2d.dispose();
 
         return dimg;
-
     }
     
     public static LoadImage erreur = new LoadImage("src/ressources/erreur.png", 300, 300);
-    public static LoadImage couteau = new LoadImage("src/ressources/DefaultKnife.png", 117, 34);
+    public static LoadImage couteau = new LoadImage("src/ressources/DefaultKnife.png", 128, 128);
     public static LoadImage cible = new LoadImage("src/ressources/Target.png", 175, 125);
     public static LoadImage background1 = new LoadImage("src/ressources/background1.png", 1920, 1080);
     public static LoadImage menuPrincipal = new LoadImage("src/ressources/menu_principal.png", 1000, 1000);

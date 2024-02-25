@@ -1,6 +1,7 @@
 package src.model;
 import java.awt.Point;
 import java.awt.Polygon;
+import java.awt.image.BufferedImage;
 import java.util.ArrayList;
 
 import src.model.Entite.Unit;
@@ -12,11 +13,30 @@ public class Hitbox {
     ArrayList<Coord> listPoint = new ArrayList<>();
 
     public Hitbox(Unit obj){
+        BufferedImage img = obj.getImgChar().getSprite();
+        int minX = Integer.MAX_VALUE;
+        int maxX = Integer.MIN_VALUE;
+        int minY = Integer.MAX_VALUE;
+        int maxY = Integer.MIN_VALUE;
+        for (int x = 0; x < img.getWidth(); x++) {
+            for (int y = 0; y < img.getHeight(); y++) {
+                int color = img.getRGB(x, y);
+                int alpha = (color >> 24) & 0xFF;
+                if (alpha != 0) {
+                    // This sets the edges to the current coordinate
+                    // if this pixel lies outside the current boundaries
+                    minX = Math.min(x, minX);
+                    maxX = Math.max(x, maxX);
+                    minY = Math.min(y, minY);
+                    maxY = Math.max(y, maxY);
+                }
+            }
+        }
         // !!!!!!!!!!!!!!!!!!! A MODIFIER REFAIRE LES CONTOURS DE LA HITBOX POUR QUELLE SADAPTE A UNE IMAGE CARRE 
-        listPoint.add(new Coord(obj.getVect().getOrigine().getX(), obj.getVect().getOrigine().getY()));
-        listPoint.add(new Coord(obj.getVect().getOrigine().getX()+obj.getImgChar().getSprite().getWidth(), obj.getVect().getOrigine().getY()));
-        listPoint.add(new Coord(obj.getVect().getOrigine().getX()+obj.getImgChar().getSprite().getWidth(), obj.getVect().getOrigine().getY() + obj.getImgChar().getSprite().getHeight()));
-        listPoint.add(new Coord(obj.getVect().getOrigine().getX(), obj.getVect().getOrigine().getY() + obj.getImgChar().getSprite().getHeight()));
+        listPoint.add(new Coord(obj.getVect().getOrigine().getX()+minX, obj.getVect().getOrigine().getY()+minY));
+        listPoint.add(new Coord(obj.getVect().getOrigine().getX()+minX+maxX, obj.getVect().getOrigine().getY()+minY));
+        listPoint.add(new Coord(obj.getVect().getOrigine().getX()+minX+maxX, obj.getVect().getOrigine().getY() + maxY));
+        listPoint.add(new Coord(obj.getVect().getOrigine().getX()+minX, obj.getVect().getOrigine().getY() + maxY));
         for (Coord p : listPoint){
             contenu.addPoint(p.getX(), p.getY());
         }
