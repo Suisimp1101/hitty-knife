@@ -110,7 +110,7 @@ public class Knife extends Unit{
             actualPos.translate(xVitesse, yVitesse);
         }
 
-        if (objectifAtteint()){
+        if (super.objectifAtteint()){
             Vector v =  vectDeplacement.getVecteurInverse();
             this.vectDeplacement = v;
         } else if (actualPos.getX() > Board.tailleEcran.getWidth() || actualPos.getY() > Board.tailleEcran.getHeight() || actualPos.getX() < 0 || actualPos.getY() < 0){

@@ -76,7 +76,7 @@ public abstract class Unit {
     }
 
     public boolean objectifAtteint(){
-        return (Coord.egale(actualPos, vectDeplacement.getArrive()));
+        return (Coord.nextTo(actualPos, vectDeplacement.getArrive(), deplacementSpeed));
     }
     
     public void deplacementEnVecteur(GameState game){

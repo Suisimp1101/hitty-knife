@@ -30,6 +30,10 @@ public class Coord {
         return (x.getX() == y.getX() && x.getY() == y.getY());
     }
 
+    public static boolean nextTo(Coord x, Coord y, int step){
+        return (x.getX() >= y.getX()-step && x.getX() <= y.getX() + step) && (x.getY() >= y.getY()-step && x.getY() <= y.getY()+step);
+    }
+
     public void translate(int x, int y){
         this.x+=x;
         this.y+=y;
