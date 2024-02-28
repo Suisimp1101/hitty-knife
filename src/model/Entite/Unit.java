@@ -142,23 +142,8 @@ public abstract class Unit {
         actualPos.translate(x, y);
     }
 
-    public static boolean collision(Knife c,Target d,GameState game){
-        if(c.getHitbox().getContenu().intersects(d.getHitbox().getContenu().getBounds2D())){
-            d.destroy();
-            if(game.getCombo()[c.getPlayerNumber()]<3){
-                c.startRotation();
-                c.vectDeplacement = game.getGameMode().getOriginsVect()[c.getPlayerNumber()].clone();
-                c.updatePos(game);                
-            }
-            else{
-                c.setTouched(true);
-            }
-            game.setCombo(game.getCombo()[c.getPlayerNumber()]+1, c.getPlayerNumber());
-            game.setScore(game.getCombo()[c.getPlayerNumber()]>3 ? game.getScore()[c.getPlayerNumber()]+2+game.getCombo()[c.getPlayerNumber()]*2 : game.getScore()[c.getPlayerNumber()]+game.getCombo()[c.getPlayerNumber()], c.getPlayerNumber());
-            game.setMoney(game.getMoney()[c.getPlayerNumber()]+10, c.getPlayerNumber());
-            return true;
-        }
-        return false;
+    public static boolean collision(Unit c,Unit d,GameState game){
+        return(c.getHitbox().getContenu().intersects(d.getHitbox().getContenu().getBounds2D()));
     }
 
     public void updatePos(GameState game){
