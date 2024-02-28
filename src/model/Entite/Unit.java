@@ -94,7 +94,7 @@ public abstract class Unit {
         } else {
             int xVitesse = (xParcours > 0 ? deplacementSpeed : -deplacementSpeed);
             int yVitesse = (yParcours > 0 ? deplacementSpeed : -deplacementSpeed);
-            hitbox.translate(xVitesse, yVitesse, (this instanceof Knife ? ((Knife)this).getActualRotation() : 0 ));
+            hitbox.translate(xVitesse, yVitesse, 0);
             actualPos.translate(xVitesse, yVitesse);
         }
 
@@ -104,39 +104,7 @@ public abstract class Unit {
             Vector v =  vectDeplacement.getVecteurInverse();
             this.vectDeplacement = v;
         } else if (actualPos.getX() > Board.tailleEcran.getWidth() || actualPos.getY() > Board.tailleEcran.getHeight()){
-            if(this instanceof Knife){
-                Knife knife = (Knife) this;
-                game.setCombo(0, knife.getPlayerNumber());
-                if(!(knife.getTouched())){
-                    game.setLives(knife.getPlayerNumber(),game.getLives(knife.getPlayerNumber())-1);
-                }
-                knife.setTouched(false);
-                if(game.getLives(knife.getPlayerNumber())>0){
-                    knife.startRotation();
-                    knife.vectDeplacement = game.getGameMode().getOriginsVect()[knife.getPlayerNumber()].clone();
-                    knife.updatePos(game);
-                }
-            }
-            else{
-                destroy();
-            }
-        } else if (actualPos.getX() < 0 || actualPos.getY() < 0){
-            if(this instanceof Knife){
-                Knife knife = (Knife)this;
-                game.setCombo(0, knife.getPlayerNumber());
-                if(!(knife.getTouched())){
-                    game.setLives(knife.getPlayerNumber(),game.getLives(knife.getPlayerNumber())-1);
-                }
-                knife.setTouched(false);
-                if(game.getLives(knife.getPlayerNumber())>0){
-                    knife.startRotation();
-                    knife.vectDeplacement = game.getGameMode().getOriginsVect()[knife.getPlayerNumber()].clone();
-                    knife.updatePos(game);
-                }
-            }
-            else{
-                destroy();
-            }
+            destroy();
         }
     }
 
@@ -152,7 +120,7 @@ public abstract class Unit {
             x = (x - actualPos.getX());
             y = (y - actualPos.getY());
         }
-        hitbox.translate(x, y, (this instanceof Knife ? ((Knife)this).getActualRotation() : 0 ));
+        hitbox.translate(x, y, 0);
         actualPos.translate(x, y);
     }
 
@@ -170,7 +138,7 @@ public abstract class Unit {
             x = (x - actualPos.getX());
             y = (y - actualPos.getY());
         }
-        hitbox.translate(x, y, (this instanceof Knife ? ((Knife)this).getActualRotation() : 0 ));
+        hitbox.translate(x, y, 0);
         actualPos.translate(x, y);
     }
 
