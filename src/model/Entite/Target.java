@@ -5,6 +5,7 @@ import src.model.GameState;
 import src.model.Vector;
 import src.view.Board;
 import src.view.LoadImage;
+import src.view.Sounds;
 
 public class Target extends Unit {
     private int pv; //les pv d'une cible, si une cible est plus solide qu'une autre par exemple
@@ -22,6 +23,7 @@ public class Target extends Unit {
     }
 
     public void destroy(){
+        Sounds.playTargetHitSound();
         GameState.removeTarget(this);
     }
 

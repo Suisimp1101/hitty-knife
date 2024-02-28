@@ -5,6 +5,7 @@ import src.model.GameState;
 import src.model.Vector;
 import src.view.Board;
 import src.view.LoadImage;
+import src.view.Sounds;
 
 public class Knife extends Unit{
     private int rotationSpeed;
@@ -81,6 +82,7 @@ public class Knife extends Unit{
     }
 
     public void launchKnife(){
+        Sounds.playKnifeThrowSound();
         this.stopRotation();
         int x = (int)Math.round( this.getActualPos().getX()+(this.getHitbox().getContenu().getBounds2D().getWidth()/2) );
         int y = (int)Math.round( this.getActualPos().getY() + (this.getHitbox().getContenu().getBounds2D().getHeight()/2) );
