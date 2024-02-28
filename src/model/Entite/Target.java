@@ -5,6 +5,7 @@ import src.model.GameState;
 import src.model.Vector;
 import src.view.Board;
 import src.view.LoadImage;
+import src.view.Sounds;
 
 public class Target extends Unit {
     private int pv; //les pv d'une cible, si une cible est plus solide qu'une autre par exemple
@@ -17,12 +18,17 @@ public class Target extends Unit {
         this.pv = pv;
     }
 
-    public Target(Vector vect, LoadImage imgChar, int vitesseDep, int typeDeplacement) {
+    public Target(Vector vect, LoadImage imgChar, int vitesseDep, int typeDeplacement, int pv) {
         super(vect, imgChar, vitesseDep, typeDeplacement);
+        this.pv = pv;
     }
 
     public void destroy(){
-        GameState.removeTarget(this);
+        pv--;
+        Sounds.playTargetHitSound();
+        if(this.pv==0){
+            GameState.removeTarget(this);
+        }
     }
 
     public void targetCollision(){
@@ -64,4 +70,8 @@ public class Target extends Unit {
             spawnTarget((int) Board.tailleEcran.getWidth()/2,(int) Board.tailleEcran.getWidth()/5,(int) Board.tailleEcran.getWidth()/2,(int) Board.tailleEcran.getWidth()/5,game);
         }
     }
+
+    public static Target Boss1 = new Target(new Vector(new Coord(200, 200), new Coord(1200, 800)),LoadImage.imgBOSS1,2,Unit.curvedDeplacement , 3);
+//  public static Target Boss2 = new Target(null,LoadImage.imgBOSS1,3,Unit.curvedDeplacement);
+//  public static Target Boss3 = new Target(null,LoadImage.imgBOSS1,2,Unit.curvedDeplacement);
 }

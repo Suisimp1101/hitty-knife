@@ -42,6 +42,7 @@ public class SelectionMenu extends JPanel {
                 Window frame = (Window) SwingUtilities.getWindowAncestor(s);
                 frame.getContentPane().remove(s);
                 frame.add(new StartMenu(width, height));
+                Sounds.stopSelectSound();
             }
 
             public void mouseEntered(MouseEvent e) {
@@ -58,6 +59,8 @@ public class SelectionMenu extends JPanel {
         solo.addMouseListener(new MouseAdapter() {
             public void mouseClicked(MouseEvent e) {
                 initialiazeGame(GameMode.SOLO);
+                Sounds.stopSelectSound();
+                Sounds.playLevel1Sound();
             }
         });
 

@@ -148,7 +148,7 @@ public class GameState {
         couteauxActifs = new ArrayList<Knife>();
         ciblesActives = new ArrayList<Target>();
         for (int i=0; i<mode.getNbKnife(); i++){
-            couteauxActifs.add(new Knife(mode.getOriginsVect()[i].clone(), LoadImage.couteau, 3, 3, i));
+            couteauxActifs.add(new Knife(mode.getOriginsVect()[i].clone(), LoadImage.couteau, 5, 2, i));
         }
         switch(mode) { // permet de définir les cibles
             case SOLO :

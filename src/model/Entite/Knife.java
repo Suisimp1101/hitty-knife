@@ -5,6 +5,7 @@ import src.model.GameState;
 import src.model.Vector;
 import src.view.Board;
 import src.view.LoadImage;
+import src.view.Sounds;
 
 public class Knife extends Unit{
     private int rotationSpeed;
@@ -12,6 +13,7 @@ public class Knife extends Unit{
     private boolean isRotating;
     private final int playerNumber;
     private boolean touched;
+    private int originalSpeed;
 
 
     public Knife(Vector vect, LoadImage imgChar, int vitesseRota, int vitesseDep , int numplayer){
@@ -21,6 +23,7 @@ public class Knife extends Unit{
         isRotating=true;
         playerNumber = numplayer;
         touched = false;
+        originalSpeed = vitesseDep;
     }
 
     public boolean getTouched(){
@@ -56,16 +59,22 @@ public class Knife extends Unit{
 
     public void stopRotation(){
         isRotating=false;
+        super.deplacementSpeed += 6;
     }
+
     public void startRotation(){
         isRotating=true;
+        super.deplacementSpeed=originalSpeed;
     }
+
     public void negateRotation(){
         isRotating=!isRotating;
     }
+
     public boolean isRotating(){
         return isRotating;
     }
+
     public void destroy(){
         GameState.removeKnife(this);
     }
@@ -81,6 +90,7 @@ public class Knife extends Unit{
     }
 
     public void launchKnife(){
+        Sounds.playKnifeThrowSound();
         this.stopRotation();
         int x = (int)Math.round( this.getActualPos().getX()+(this.getHitbox().getContenu().getBounds2D().getWidth()/2) );
         int y = (int)Math.round( this.getActualPos().getY() + (this.getHitbox().getContenu().getBounds2D().getHeight()/2) );

@@ -27,6 +27,7 @@ public class StartMenu extends JPanel{
 
         start.setBounds(width/2-100, height/2 + 100, 74, 23);
         start.setVisible(true);
+        Sounds.playStartSound();
         add(start);
 
         exit.setBounds(width/2-100, height/2 + 140, 69, 25);
@@ -45,6 +46,8 @@ public class StartMenu extends JPanel{
                 frame.add(board);
                 board.requestFocusInWindow(); // Request focus for the Board component*/
                 frame.add(new SelectionMenu(width, height));
+                Sounds.stopStartSound();
+                Sounds.playSelectSound();
             }
 
             @Override
