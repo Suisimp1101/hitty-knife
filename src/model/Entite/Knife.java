@@ -173,4 +173,18 @@ public class Knife extends Unit{
         hitbox.translate(x, y, (this instanceof Knife ? ((Knife)this).getActualRotation() : 0 ));
         actualPos.translate(x, y);
     }
+
+    public void knifeCollision(GameState game){
+        if(game.getCombo()[this.getPlayerNumber()]<3){
+            this.startRotation();
+            this.vectDeplacement = game.getGameMode().getOriginsVect()[this.getPlayerNumber()].clone();
+            this.updatePos(game);
+        }
+        else{
+            this.setTouched(true);
+        }
+        game.setCombo(game.getCombo()[this.getPlayerNumber()]+1, this.getPlayerNumber());
+        game.setScore(game.getCombo()[this.getPlayerNumber()]>3 ? game.getScore()[this.getPlayerNumber()]+2+game.getCombo()[this.getPlayerNumber()]*2 : game.getScore()[this.getPlayerNumber()]+game.getCombo()[this.getPlayerNumber()], this.getPlayerNumber());
+        game.setMoney(game.getMoney()[this.getPlayerNumber()]+10, this.getPlayerNumber());
+    }
 }

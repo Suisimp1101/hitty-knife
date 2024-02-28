@@ -12,6 +12,7 @@ public class GameState {
     private int[] combo;
     private int[] money;
     private int[] lives;
+    private int level;
     private GameMode gameMode;
     private static ArrayList<Knife> couteauxActifs;
     private static ArrayList<Target> ciblesActives;
@@ -122,6 +123,12 @@ public class GameState {
     }
 
     /**
+     *
+     * @return the actual level
+     */
+    public int getLevel() { return level; }
+
+    /**
      * 
      * sets money to @param n
      */
@@ -145,13 +152,7 @@ public class GameState {
         }
         switch(mode) { // permet de définir les cibles
             case SOLO :
-                for(int i = 0; i < 5; i++) {
-                    /* Place des cibles immobiles aléatoirement
-                     * Problèmes : - peut être placé sur le spawn de couteaux
-                     *             - peut être superpositionné à d'autres cibles
-                     */
-                    ciblesActives.add(Target.randomMotionlessTarget());
-                }
+                level = 0;
                 break;
 
             case COOP :
@@ -195,7 +196,8 @@ public class GameState {
             for(int j = 0; j < ciblesActives.size(); j++) {
                 //vérifie les collisions couteau/cible
                 if(couteauxActifs.size()>i && Unit.collision(couteauxActifs.get(i), ciblesActives.get(j), this)){
-                    i--;
+                    ciblesActives.get(j).targetCollision();
+                    couteauxActifs.get(i).knifeCollision(this);
                     break;
                 }
             }
@@ -203,6 +205,16 @@ public class GameState {
         for(int i = 0; i < ciblesActives.size(); i++) {
             //déplace les cibles
             ciblesActives.get(i).deplacementEnVecteur(this);
+        }
+        if(ciblesActives.isEmpty()){
+            //Permet de passer au prochain niveau
+            level++;
+            if(level%3==1){
+                for(int i = 0; i < couteauxActifs.size(); i++) {
+                    this.setLives(i,3);
+                }
+            }
+            Target.newTargets(this);
         }
     }
 
