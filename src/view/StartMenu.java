@@ -79,8 +79,7 @@ public class StartMenu extends JPanel{
     @Override
     public void paintComponent(Graphics g) {
         super.paintComponent(g);
-        setBackground(new Color(22, 34, 201));
-        g.drawImage(LoadImage.menuPrincipal.getSprite(), (int)Board.tailleEcran.getWidth() / 5, 0, null);
+        g.drawImage(LoadImage.menuPrincipal.getSprite(), 0, 0, null);
     }
 }
 
