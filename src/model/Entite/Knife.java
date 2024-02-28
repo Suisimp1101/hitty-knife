@@ -12,6 +12,7 @@ public class Knife extends Unit{
     private boolean isRotating;
     private final int playerNumber;
     private boolean touched;
+    private int originalSpeed;
 
 
     public Knife(Vector vect, LoadImage imgChar, int vitesseRota, int vitesseDep , int numplayer){
@@ -21,6 +22,7 @@ public class Knife extends Unit{
         isRotating=true;
         playerNumber = numplayer;
         touched = false;
+        originalSpeed = vitesseDep;
     }
 
     public boolean getTouched(){
@@ -56,16 +58,22 @@ public class Knife extends Unit{
 
     public void stopRotation(){
         isRotating=false;
+        super.deplacementSpeed += 6;
     }
+
     public void startRotation(){
         isRotating=true;
+        super.deplacementSpeed=originalSpeed;
     }
+
     public void negateRotation(){
         isRotating=!isRotating;
     }
+
     public boolean isRotating(){
         return isRotating;
     }
+
     public void destroy(){
         GameState.removeKnife(this);
     }
