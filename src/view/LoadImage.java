@@ -56,7 +56,7 @@ public class LoadImage {
     public static LoadImage couteau = new LoadImage("src/ressources/DefaultKnife.png", 128, 128);
     public static LoadImage cible = new LoadImage("src/ressources/Target.png", 175, 125);
     public static LoadImage background1 = new LoadImage("src/ressources/background1.png", 1920, 1080);
-    public static LoadImage menuPrincipal = new LoadImage("src/ressources/menu_principal.png", -1, -1);
+    public static LoadImage menuPrincipal = new LoadImage("src/ressources/menu_principal.png", 1920, 1080);
     public static LoadImage soloButton = new LoadImage("src/ressources/Buttons/SoloButton.png", 350, 250);
     public static LoadImage coopButton = new LoadImage("src/ressources/Buttons/CoopButton.png", 350, 250);
     public static LoadImage versusButton = new LoadImage("src/ressources/Buttons/VSButton.png", 350, 250);
