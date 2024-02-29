@@ -86,7 +86,7 @@ public abstract class Unit {
     protected double progression;
     protected ArrayList<Coord> direction;
     protected boolean initialiazed = false;
-    //public static Coord point = new Coord(0, 0); //debug
+    public static Coord point = new Coord(0, 0); //debug
 
     /**
      * Calculates and return the euclidian distance between 2 points of real coordinates.
@@ -148,7 +148,7 @@ public abstract class Unit {
                     }
                 }
 
-                //point = controlPoint; //debug
+                point = controlPoint; //debug
 
                 for(int i = 0; i < numberOfPoints; i++) {
                     progression = (double) i / (double) numberOfPoints;

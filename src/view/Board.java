@@ -57,7 +57,7 @@ public class Board extends JPanel{
     }
 
     public void update(){
-        new Timer(1, (a) -> {
+        new Timer(10, (a) -> {
             repaint();
             game.update();
         }).start();
@@ -71,7 +71,7 @@ public class Board extends JPanel{
         drawTargets(g);
         drawCut(g);
 
-        //g.drawOval(Unit.point.getX()-10, Unit.point.getY()-10, 20, 20); //debug Bezier
+        g.drawOval(Unit.point.getX()-10, Unit.point.getY()-10, 20, 20); //debug Bezier
         g.drawOval(Knife.point.getX()-10, Knife.point.getY()-10, 20, 20); //debug Bezier Knife
     }
 
