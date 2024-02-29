@@ -9,7 +9,7 @@ import src.view.Sounds;
 
 public class Target extends Unit {
     private int pv; //les pv d'une cible, si une cible est plus solide qu'une autre par exemple
-
+    private int basePv;
     public int getPv() {
         return pv;
     }
@@ -21,6 +21,7 @@ public class Target extends Unit {
     public Target(Vector vect, LoadImage imgChar, int vitesseDep, int typeDeplacement, int pv) {
         super(vect, imgChar, vitesseDep, typeDeplacement);
         this.pv = pv;
+        this.basePv = pv;
     }
 
     public void destroy(){
@@ -33,6 +34,10 @@ public class Target extends Unit {
 
     public void targetCollision(){
         this.destroy();
+    }
+
+    public Target clone(){
+        return new Target (this.vectDeplacement.clone(), this.imgChar, this.deplacementSpeed, this.typeDeplacement, this.basePv);
     }
 
     public static Target randomMotionlessTarget() {
@@ -53,7 +58,7 @@ public class Target extends Unit {
     }
 
     public static void newTargets(GameState game){
-        if(game.getLevel()%3==1 || game.getLevel()%3==2){
+        if(game.getLevel()%3!=0){
             for(int i = 0 ; i<3 ; i++){
                 spawnTarget(100+i*((int) Board.tailleEcran.getWidth()/3),(i+1)*((int) Board.tailleEcran.getWidth()/3) - 100,100, (int) Board.tailleEcran.getHeight()/2-100,game);
             }
@@ -65,13 +70,13 @@ public class Target extends Unit {
                 }
             }
         }
-        if(game.getLevel()%3==0){
+        else{
             //Changer par le boss
-            game.addTargets(Boss1);
+            game.addTargets(Boss1.clone());
         }
     }
 
-    public static Target Boss1 = new Target(new Vector(new Coord(200, 200), new Coord(1200, 200)),LoadImage.imgBOSS1,2,Unit.upperCurvedDeplacement , 3);
+    public static Target Boss1 = new Target(new Vector(new Coord(200, 200), new Coord(1300, 400)),LoadImage.imgBOSS1,8,Unit.upperCurvedDeplacement , 3);
 //  public static Target Boss2 = new Target(null,LoadImage.imgBOSS1,3,Unit.curvedDeplacement);
 //  public static Target Boss3 = new Target(null,LoadImage.imgBOSS1,2,Unit.curvedDeplacement);
 }
