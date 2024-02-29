@@ -192,7 +192,7 @@ public class GameState {
         for(int i = 0; i < couteauxActifs.size(); i++) {
             //déplace les couteaux (mise à jour des coord)
             couteauxActifs.get(i).addRotation();
-            couteauxActifs.get(i).deplacementEnVecteur(this);
+            couteauxActifs.get(i).deplacementBezier(this);
             //couteauxActifs.get(i).deplacementBezier(this);
             for(int j = 0; j < ciblesActives.size(); j++) {
                 //vérifie les collisions couteau/cible

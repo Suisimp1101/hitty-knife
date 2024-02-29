@@ -82,73 +82,10 @@ public abstract class Unit {
         return (Coord.nextTo(actualPos, vectDeplacement.getArrive(), deplacementSpeed));
     }
     
-    public void deplacementEnVecteur(GameState game){
-        if (vectDeplacement == null){
-            return;
-        }
-
-        int xParcours = vectDeplacement.getArrive().getX() - actualPos.getX();
-        int yParcours = vectDeplacement.getArrive().getY() - actualPos.getY();
-
-        if (Math.abs(xParcours) > Math.abs(yParcours)){
-            deplacementEnFonctionDeX(xParcours, yParcours);
-        } else if (Math.abs(xParcours) < Math.abs(yParcours)) {
-            deplacementEnFonctionDeY(xParcours, yParcours);
-        } else {
-            int xVitesse = (xParcours > 0 ? deplacementSpeed : -deplacementSpeed);
-            int yVitesse = (yParcours > 0 ? deplacementSpeed : -deplacementSpeed);
-            hitbox.translate(xVitesse, yVitesse, 0);
-            actualPos.translate(xVitesse, yVitesse);
-        }
-
-        //System.out.println(actualPos);
-        
-        if (objectifAtteint()){
-            Vector v =  vectDeplacement.getVecteurInverse();
-            this.vectDeplacement = v;
-        } else if (actualPos.getX() > Board.tailleEcran.getWidth() || actualPos.getY() > Board.tailleEcran.getHeight()){
-            destroy();
-        }
-    }
-
-    public void deplacementEnFonctionDeX(int xParcours, int yParcours){
-        int x;
-        int y;
-        if (xParcours==0 && yParcours!=0){
-            x = 0;
-            y = (yParcours<0 ? -deplacementSpeed : deplacementSpeed);
-        } else {
-            x = (xParcours < 0 ? actualPos.getX()-deplacementSpeed : actualPos.getX()+deplacementSpeed);
-            y = vectDeplacement.calculY(x);
-            x = (x - actualPos.getX());
-            y = (y - actualPos.getY());
-        }
-        hitbox.translate(x, y, 0);
-        actualPos.translate(x, y);
-    }
-
-
-    
-    public void deplacementEnFonctionDeY(int xParcours, int yParcours){
-        int x;
-        int y;
-        if (yParcours==0 && xParcours!=0){
-            y = 0;
-            x = (xParcours<0 ? -deplacementSpeed : deplacementSpeed);
-        } else {
-            y = (yParcours < 0 ? actualPos.getY()-deplacementSpeed : actualPos.getY()+deplacementSpeed);
-            x = vectDeplacement.calculX(y);
-            x = (x - actualPos.getX());
-            y = (y - actualPos.getY());
-        }
-        hitbox.translate(x, y, 0);
-        actualPos.translate(x, y);
-    }
-
-    private int numberOfPoints;
-    private double progression;
-    private ArrayList<Coord> direction;
-    private boolean initialiazed = false;
+    protected int numberOfPoints;
+    protected double progression;
+    protected ArrayList<Coord> direction;
+    protected boolean initialiazed = false;
     //public static Coord point = new Coord(0, 0); //debug
 
     /**

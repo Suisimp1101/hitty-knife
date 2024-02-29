@@ -1,5 +1,7 @@
 package src.model.Entite;
 
+import java.util.ArrayList;
+
 import src.model.Coord;
 import src.model.GameState;
 import src.model.Vector;
@@ -98,87 +100,110 @@ public class Knife extends Unit{
         this.vectDeplacement.setOrigine(this.getActualPos().clone());
         this.vectDeplacement.setArrive(pointe.clone());
         vectDeplacement = new Vector(this.getActualPos(), pointe);
+        initialiazed = false;
     } 
-
-    @Override
-    public void deplacementEnVecteur(GameState game){
-        if (vectDeplacement == null){
-            return;
-        }
-
-        int xParcours = vectDeplacement.getArrive().getX() - actualPos.getX();
-        int yParcours = vectDeplacement.getArrive().getY() - actualPos.getY();
-
-        if (Math.abs(xParcours) > Math.abs(yParcours)){
-            deplacementEnFonctionDeX(xParcours, yParcours);
-        } else if (Math.abs(xParcours) < Math.abs(yParcours)) {
-            deplacementEnFonctionDeY(xParcours, yParcours);
-        } else {
-            int xVitesse = (xParcours > 0 ? deplacementSpeed : -deplacementSpeed);
-            int yVitesse = (yParcours > 0 ? deplacementSpeed : -deplacementSpeed);
-            hitbox.translate(xVitesse, yVitesse, this.getActualRotation());
-            actualPos.translate(xVitesse, yVitesse);
-        }
-
-        if (super.objectifAtteint()){
-            Vector v =  vectDeplacement.getVecteurInverse();
-            this.vectDeplacement = v;
-        } else if (actualPos.getX() > Board.tailleEcran.getWidth() || actualPos.getY() > Board.tailleEcran.getHeight() || actualPos.getX() < 0 || actualPos.getY() < 0){
-            game.setCombo(0, this.getPlayerNumber());
-            if(!(this.getTouched())){
-                game.setLives(this.getPlayerNumber(),game.getLives(this.getPlayerNumber())-1);
-            }
-
-            this.setTouched(false);
-
-            if(game.getLives(this.getPlayerNumber())>0){
-                this.startRotation();
-                this.vectDeplacement = game.getGameMode().getOriginsVect()[this.getPlayerNumber()].clone();
-                this.updatePos(game);
-            }
-        }
-    }
-
-
-    public void deplacementEnFonctionDeX(int xParcours, int yParcours){
-        int x;
-        int y;
-        if (xParcours==0 && yParcours!=0){
-            x = 0;
-            y = (yParcours<0 ? -deplacementSpeed : deplacementSpeed);
-        } else {
-            x = (xParcours < 0 ? actualPos.getX()-deplacementSpeed : actualPos.getX()+deplacementSpeed);
-            y = vectDeplacement.calculY(x);
-            x = (x - actualPos.getX());
-            y = (y - actualPos.getY());
-        }
-        hitbox.translate(x, y, this.getActualRotation());
-        actualPos.translate(x, y);
-    }
-
-
     
-    public void deplacementEnFonctionDeY(int xParcours, int yParcours){
-        int x;
-        int y;
-        if (yParcours==0 && xParcours!=0){
-            y = 0;
-            x = (xParcours<0 ? -deplacementSpeed : deplacementSpeed);
-        } else {
-            y = (yParcours < 0 ? actualPos.getY()-deplacementSpeed : actualPos.getY()+deplacementSpeed);
-            x = vectDeplacement.calculX(y);
-            x = (x - actualPos.getX());
-            y = (y - actualPos.getY());
+    public static Coord point = new Coord(0,0); //debug
+    @Override
+    public void deplacementBezier(GameState game) {
+        if (vectDeplacement != null && deplacementSpeed > 0) {
+            if(!initialiazed) {
+                progression = 0;
+                int distanceBetweenOriginEnd = (int) euclidianDistance(vectDeplacement.getOrigine(), vectDeplacement.getArrive());
+                numberOfPoints = distanceBetweenOriginEnd / deplacementSpeed;
+                direction = new ArrayList<>();
+                Coord controlPoint = vectDeplacement.getOrigine().clone();
+                
+                int x1 = vectDeplacement.getOrigine().getX();
+                int x2 = vectDeplacement.getArrive().getX();
+                int y1 = vectDeplacement.getOrigine().getY();
+                int y2 = vectDeplacement.getArrive().getY();
+                
+                if(typeDeplacement == straightDeplacement) {
+                    if(x1 == x2) {
+                        //je suppose que y1 != y2
+                        controlPoint.setY(Math.min(y1, y2) + distanceBetweenOriginEnd/2);
+                    } else if(y1 == y2) {
+                        //je suppose que x1 != x2
+                        controlPoint.setX(Math.min(x1, x2) + distanceBetweenOriginEnd/2);
+                    } else {
+                        //je suppose que x1 != x2 et y1 != y2
+                        controlPoint.setX(Math.min(x1, x2) + Math.abs(x1-x2)/2);
+                        controlPoint.setY(Math.min(y1, y2) + Math.abs(y1-y2)/2);
+                    }
+                } else if(typeDeplacement == upperCurvedDeplacement) {
+                    if(x1 == x2) {
+                        //je suppose que y1 != y2
+                        controlPoint = new Coord(x1 + distanceBetweenOriginEnd, Math.min(y1,y2) + distanceBetweenOriginEnd/2);
+                    } else if(y1 == y2) {
+                        //je suppose que x1 != x2
+                        controlPoint = new Coord(Math.min(x1,x2) + distanceBetweenOriginEnd/2, y1 - distanceBetweenOriginEnd);
+                    } else {
+                        //je suppose que x1 != x2 et y1 != y2
+                        controlPoint = new Coord(Math.max(x1, x2), Math.min(y1,y2));
+                    }
+                } else if (typeDeplacement == lowerCurvedDeplacement) {
+                    if(x1 == x2) {
+                        //je suppose que y1 != y2
+                        controlPoint = new Coord(x1 - distanceBetweenOriginEnd, Math.min(y1,y2) + distanceBetweenOriginEnd/2);
+                    } else if(y1 == y2) {
+                        //je suppose que x1 != x2
+                        controlPoint = new Coord(Math.min(x1,x2) + distanceBetweenOriginEnd/2, y1 + distanceBetweenOriginEnd);
+                    } else {
+                        //je suppose que x1 != x2 et y1 != y2
+                        controlPoint = new Coord(Math.min(x1, x2), Math.max(y1,y2));
+                    }
+                }
+
+                point = controlPoint; //debug
+
+                for(int i = 0; i < numberOfPoints; i++) {
+                    progression = (double) i / (double) numberOfPoints;
+                    int x = (int) Math.round(Math.pow((1-progression),2) * x1 + 2 * (1-progression) * progression * controlPoint.getX() + 
+                        Math.pow(progression, 2) * x2);
+
+                    int y = (int) Math.round(Math.pow((1-progression),2) * y1 + 2 * (1-progression) * progression * controlPoint.getY() + 
+                        Math.pow(progression, 2) * y2);
+
+                    direction.add(new Coord(x, y));
+                    initialiazed = true;
+                }
+            }
+            if(initialiazed) {
+                hitbox.translate(direction.get(0).getX()-actualPos.getX(), direction.get(0).getY() - actualPos.getY(), this.getActualRotation());
+                actualPos.translate(direction.get(0).getX()-actualPos.getX(), direction.get(0).getY() - actualPos.getY());;
+                direction.remove(0);
+                System.out.println(this.typeDeplacement);
+                if(objectifAtteint() || direction.size() == 0) {
+                    vectDeplacement = vectDeplacement.getVecteurInverse();
+                    initialiazed = false;
+                    return;
+                } else if (actualPos.getX() > Board.tailleEcran.getWidth() || actualPos.getY() > Board.tailleEcran.getHeight() || actualPos.getX() < 0 || actualPos.getY() < 0){
+                    game.setCombo(0, this.getPlayerNumber());
+                    if(!(this.getTouched())){
+                        game.setLives(this.getPlayerNumber(),game.getLives(this.getPlayerNumber())-1);
+                    }
+        
+                    this.setTouched(false);
+        
+                    if(game.getLives(this.getPlayerNumber())>0){
+                        this.startRotation();
+                        this.vectDeplacement = game.getGameMode().getOriginsVect()[this.getPlayerNumber()].clone();
+                        this.updatePos(game);
+                        initialiazed = false;
+
+                    }
+                }
+            }
         }
-        hitbox.translate(x, y, (this instanceof Knife ? ((Knife)this).getActualRotation() : 0 ));
-        actualPos.translate(x, y);
     }
 
     public void knifeCollision(GameState game){
         if(game.getCombo()[this.getPlayerNumber()]<3){
-            this.startRotation();
             this.vectDeplacement = game.getGameMode().getOriginsVect()[this.getPlayerNumber()].clone();
             this.updatePos(game);
+            this.startRotation();
+            initialiazed = false;
         }
         else{
             this.setTouched(true);

@@ -54,7 +54,7 @@ public class Target extends Unit {
         int ybis = GameState.getRandomNumber(y1,y2);
         Coord pos1 = new Coord(x,y);
         Coord pos2 = new Coord(xbis,ybis);
-        game.addTargets(new Target(new Vector(pos1.clone(), pos2.clone()), LoadImage.cible, 1, upperCurvedDeplacement,1));
+        game.addTargets(new Target(new Vector(pos1.clone(), pos2.clone()), LoadImage.cible, 1, straightDeplacement,1));
     }
 
     public static void newTargets(GameState game){
