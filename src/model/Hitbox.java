@@ -32,7 +32,6 @@ public class Hitbox {
                 }
             }
         }
-        // !!!!!!!!!!!!!!!!!!! A MODIFIER REFAIRE LES CONTOURS DE LA HITBOX POUR QUELLE SADAPTE A UNE IMAGE CARRE 
         listPoint.add(new Coord(obj.getVect().getOrigine().getX()+minX, obj.getVect().getOrigine().getY()+minY));
         listPoint.add(new Coord(obj.getVect().getOrigine().getX()+minX+maxX, obj.getVect().getOrigine().getY()+minY));
         listPoint.add(new Coord(obj.getVect().getOrigine().getX()+minX+maxX, obj.getVect().getOrigine().getY() + maxY));

@@ -64,4 +64,5 @@ public class LoadImage {
     public static LoadImage coopButton = new LoadImage("src/ressources/Buttons/CoopButton.png", 350, 250);
     public static LoadImage versusButton = new LoadImage("src/ressources/Buttons/VSButton.png", 350, 250);
     public static LoadImage imgBOSS1 = new LoadImage("src/ressources/boss1.png", 200, 200);
+    public static LoadImage imgHeart = new LoadImage("src/ressources/coeur.png", -1, -1);
 }

@@ -173,7 +173,6 @@ public class Knife extends Unit{
                 hitbox.translate(direction.get(0).getX()-actualPos.getX(), direction.get(0).getY() - actualPos.getY(), this.getActualRotation());
                 actualPos.translate(direction.get(0).getX()-actualPos.getX(), direction.get(0).getY() - actualPos.getY());;
                 direction.remove(0);
-                System.out.println(this.typeDeplacement);
                 if(objectifAtteint() || direction.size() == 0) {
                     vectDeplacement = vectDeplacement.getVecteurInverse();
                     initialiazed = false;
