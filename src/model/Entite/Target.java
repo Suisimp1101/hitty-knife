@@ -39,7 +39,7 @@ public class Target extends Unit {
         int x = GameState.getRandomNumber(100, (int) Board.tailleEcran.getWidth() - 100);
         int y = GameState.getRandomNumber(100, (int) Board.tailleEcran.getHeight() - 100);
         Coord pos = new Coord(x,y);
-        return new Target(new Vector(pos.clone(), pos.clone()), LoadImage.cible, 1, curvedDeplacement,1);
+        return new Target(new Vector(pos.clone(), pos.clone()), LoadImage.cible, 1, upperCurvedDeplacement,1);
     }
 
     public static void spawnTarget(int x1 , int x2 , int y1 , int y2 ,GameState game){

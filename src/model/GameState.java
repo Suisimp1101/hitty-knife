@@ -193,6 +193,7 @@ public class GameState {
             //déplace les couteaux (mise à jour des coord)
             couteauxActifs.get(i).addRotation();
             couteauxActifs.get(i).deplacementEnVecteur(this);
+            //couteauxActifs.get(i).deplacementBezier(this);
             for(int j = 0; j < ciblesActives.size(); j++) {
                 //vérifie les collisions couteau/cible
                 if(couteauxActifs.size()>i && Unit.collision(couteauxActifs.get(i), ciblesActives.get(j), this)){
@@ -204,7 +205,7 @@ public class GameState {
         }
         for(int i = 0; i < ciblesActives.size(); i++) {
             //déplace les cibles
-            ciblesActives.get(i).deplacementEnVecteur(this);
+            ciblesActives.get(i).deplacementBezier(this);
         }
         if(ciblesActives.isEmpty()){
             //Permet de passer au prochain niveau
