@@ -1,5 +1,7 @@
 package src.model.Entite;
 
+import java.util.ArrayList;
+
 import src.model.Coord;
 import src.model.Hitbox;
 import src.model.Vector;
@@ -16,7 +18,8 @@ public abstract class Unit {
     protected Hitbox hitbox;
     protected Coord actualPos;
     public static final int straightDeplacement = 0;
-    public static final int curvedDeplacement = 1;
+    public static final int upperCurvedDeplacement = 1;
+    public static final int lowerCurvedDeplacement = 2;
     
     public Unit(Vector v, LoadImage img, int vitesse, int typeDeplacement){
         vectDeplacement=v;
@@ -140,6 +143,99 @@ public abstract class Unit {
         }
         hitbox.translate(x, y, 0);
         actualPos.translate(x, y);
+    }
+
+    private int numberOfPoints;
+    private double progression;
+    private ArrayList<Coord> direction;
+    private boolean initialiazed = false;
+    //public static Coord point = new Coord(0, 0); //debug
+
+    /**
+     * Calculates and return the euclidian distance between 2 points of real coordinates.
+     * 
+     * {@a}{@b} two points of RealCoordinates.
+     * @return the distance (in double) between the points.
+    */
+    protected static double euclidianDistance(Coord a, Coord b){
+        return Math.sqrt(Math.pow((b.getX() - a.getX()), 2) + Math.pow((b.getY() - a.getY()), 2));
+    }
+
+    public void deplacementBezier(GameState game) {
+        if (vectDeplacement != null && deplacementSpeed > 0) {
+            if(!initialiazed) {
+                progression = 0;
+                int distanceBetweenOriginEnd = (int) euclidianDistance(vectDeplacement.getOrigine(), vectDeplacement.getArrive());
+                numberOfPoints = distanceBetweenOriginEnd / deplacementSpeed;
+                direction = new ArrayList<>();
+                Coord controlPoint = vectDeplacement.getOrigine().clone();
+                
+                int x1 = vectDeplacement.getOrigine().getX();
+                int x2 = vectDeplacement.getArrive().getX();
+                int y1 = vectDeplacement.getOrigine().getY();
+                int y2 = vectDeplacement.getArrive().getY();
+                
+                if(typeDeplacement == straightDeplacement) {
+                    if(x1 == x2) {
+                        //je suppose que y1 != y2
+                        controlPoint.setY(Math.min(y1, y2) + distanceBetweenOriginEnd/2);
+                    } else if(y1 == y2) {
+                        //je suppose que x1 != x2
+                        controlPoint.setX(Math.min(x1, x2) + distanceBetweenOriginEnd/2);
+                    } else {
+                        //je suppose que x1 != x2 et y1 != y2
+                        controlPoint.setX(Math.min(x1, x2) + Math.abs(x1-x2)/2);
+                        controlPoint.setY(Math.min(y1, y2) + Math.abs(y1-y2)/2);
+                    }
+                } else if(typeDeplacement == upperCurvedDeplacement) {
+                    if(x1 == x2) {
+                        //je suppose que y1 != y2
+                        controlPoint = new Coord(x1 + distanceBetweenOriginEnd, Math.min(y1,y2) + distanceBetweenOriginEnd/2);
+                    } else if(y1 == y2) {
+                        //je suppose que x1 != x2
+                        controlPoint = new Coord(Math.min(x1,x2) + distanceBetweenOriginEnd/2, y1 - distanceBetweenOriginEnd);
+                    } else {
+                        //je suppose que x1 != x2 et y1 != y2
+                        controlPoint = new Coord(Math.max(x1, x2), Math.min(y1,y2));
+                    }
+                } else if (typeDeplacement == lowerCurvedDeplacement) {
+                    if(x1 == x2) {
+                        //je suppose que y1 != y2
+                        controlPoint = new Coord(x1 - distanceBetweenOriginEnd, Math.min(y1,y2) + distanceBetweenOriginEnd/2);
+                    } else if(y1 == y2) {
+                        //je suppose que x1 != x2
+                        controlPoint = new Coord(Math.min(x1,x2) + distanceBetweenOriginEnd/2, y1 + distanceBetweenOriginEnd);
+                    } else {
+                        //je suppose que x1 != x2 et y1 != y2
+                        controlPoint = new Coord(Math.min(x1, x2), Math.max(y1,y2));
+                    }
+                }
+
+                //point = controlPoint; //debug
+
+                for(int i = 0; i < numberOfPoints; i++) {
+                    progression = (double) i / (double) numberOfPoints;
+                    int x = (int) Math.round(Math.pow((1-progression),2) * x1 + 2 * (1-progression) * progression * controlPoint.getX() + 
+                        Math.pow(progression, 2) * x2);
+
+                    int y = (int) Math.round(Math.pow((1-progression),2) * y1 + 2 * (1-progression) * progression * controlPoint.getY() + 
+                        Math.pow(progression, 2) * y2);
+
+                    direction.add(new Coord(x, y));
+                    initialiazed = true;
+                }
+            }
+            if(initialiazed) {
+                if(objectifAtteint() || direction.size() == 0) {
+                    vectDeplacement = vectDeplacement.getVecteurInverse();
+                    initialiazed = false;
+                    return;
+                }
+                hitbox.translate(direction.get(0).getX()-actualPos.getX(), direction.get(0).getY() - actualPos.getY(), 0);
+                actualPos = new Coord(direction.get(0).getX(), direction.get(0).getY());
+                direction.remove(0);
+            }
+        }
     }
 
     public static boolean collision(Knife c,Target d,GameState game){

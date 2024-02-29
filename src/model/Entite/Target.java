@@ -29,6 +29,6 @@ public class Target extends Unit {
         int x = GameState.getRandomNumber(100, (int) Board.tailleEcran.getWidth() - 100);
         int y = GameState.getRandomNumber(100, (int) Board.tailleEcran.getHeight() - 100);
         Coord pos = new Coord(x,y);
-        return new Target(new Vector(pos.clone(), pos.clone()), LoadImage.cible, straightDeplacement, curvedDeplacement);
+        return new Target(new Vector(pos.clone(), new Coord(pos.getX()+500, pos.getY())), LoadImage.cible, 2, lowerCurvedDeplacement);
     }
 }

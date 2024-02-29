@@ -13,6 +13,7 @@ import src.model.GameState;
 import src.model.GameMode;
 import src.model.Entite.Knife;
 import src.model.Entite.Target;
+import src.model.Entite.Unit;
 
 public class Board extends JPanel{
     GameState game;
@@ -69,6 +70,8 @@ public class Board extends JPanel{
         g.drawImage(LoadImage.background1.getSprite(), 0, 0, null);
         drawTargets(g);
         drawCut(g);
+
+        //g.drawOval(Unit.point.getX()-10, Unit.point.getY()-10, 20, 20); //debug Bezier
     }
 
 
