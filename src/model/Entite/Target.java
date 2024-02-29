@@ -39,7 +39,7 @@ public class Target extends Unit {
         int x = GameState.getRandomNumber(100, (int) Board.tailleEcran.getWidth() - 100);
         int y = GameState.getRandomNumber(100, (int) Board.tailleEcran.getHeight() - 100);
         Coord pos = new Coord(x,y);
-        return new Target(new Vector(pos.clone(), pos.clone()), LoadImage.cible, 1, upperCurvedDeplacement,1);
+        return new Target(new Vector(pos.clone(), pos.clone()), LoadImage.cible, 1, straightDeplacement,1);
     }
 
     public static void spawnTarget(int x1 , int x2 , int y1 , int y2 ,GameState game){
@@ -49,7 +49,7 @@ public class Target extends Unit {
         int ybis = GameState.getRandomNumber(y1,y2);
         Coord pos1 = new Coord(x,y);
         Coord pos2 = new Coord(xbis,ybis);
-        game.addTargets(new Target(new Vector(pos1.clone(), pos2.clone()), LoadImage.cible, 1, curvedDeplacement,1));
+        game.addTargets(new Target(new Vector(pos1.clone(), pos2.clone()), LoadImage.cible, 1, straightDeplacement,1));
     }
 
     public static void newTargets(GameState game){
@@ -71,7 +71,7 @@ public class Target extends Unit {
         }
     }
 
-    public static Target Boss1 = new Target(new Vector(new Coord(200, 200), new Coord(1200, 200)),LoadImage.imgBOSS1,2,Unit.curvedDeplacement , 3);
+    public static Target Boss1 = new Target(new Vector(new Coord(200, 200), new Coord(1200, 200)),LoadImage.imgBOSS1,2,Unit.straightDeplacement , 3);
 //  public static Target Boss2 = new Target(null,LoadImage.imgBOSS1,3,Unit.curvedDeplacement);
 //  public static Target Boss3 = new Target(null,LoadImage.imgBOSS1,2,Unit.curvedDeplacement);
 }
