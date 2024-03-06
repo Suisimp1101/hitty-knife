@@ -3,10 +3,10 @@ import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import src.model.GameState;
 
-public class ControllerCouteau implements KeyListener{
+public class SoloController implements KeyListener{
     GameState game;
 
-    public ControllerCouteau(GameState g){
+    public SoloController(GameState g){
         game = g;
     }
 
@@ -15,9 +15,9 @@ public class ControllerCouteau implements KeyListener{
 
     @Override
     public void keyPressed(KeyEvent e) {
-        if(e.getKeyCode() == KeyEvent.VK_SPACE && game.getCouteauActif().get(0).isRotating()){
-            if (game.getCouteauActif().size()>0){
-                game.getCouteauActif().get(0).launchKnife();
+        if(e.getKeyCode() == KeyEvent.VK_SPACE && GameState.getCouteauActif().get(0).isRotating()){
+            if (GameState.getCouteauActif().size()>0){
+                GameState.getCouteauActif().get(0).launchKnife();
             }
 
         }

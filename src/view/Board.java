@@ -5,12 +5,14 @@ import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
+import java.awt.event.KeyListener;
 import java.awt.GraphicsConfigTemplate;
 
 import javax.swing.JPanel;
 import javax.swing.Timer;
 
-import src.controller.ControllerCouteau;
+import src.controller.SoloController;
+import src.controller.TwoPlayerController;
 import src.model.GameState;
 import src.model.GameMode;
 import src.model.Entite.Knife;
@@ -20,13 +22,12 @@ import src.model.Entite.Unit;
 public class Board extends JPanel{
     GameState game;
     public static Dimension tailleEcran = java.awt.Toolkit.getDefaultToolkit().getScreenSize();
-    ControllerCouteau controller;
     Font font;
-
+    KeyListener controller;
 
     public Board(GameMode mode){
         try{
-            font = Font.createFont(Font.TRUETYPE_FONT, Thread.currentThread().getContextClassLoader().getResourceAsStream("src/ressources/Fonts/upheavtt.ttf")); 
+            font = Font.createFont(Font.TRUETYPE_FONT, Thread.currentThread().getContextClassLoader().getResourceAsStream("src/ressources/Fonts/upheavtt.ttf"));
             font = font.deriveFont(30.0f);
         } catch (Exception e){
             System.out.println(e.getMessage());
@@ -35,7 +36,7 @@ public class Board extends JPanel{
             case SOLO :
                 game = new GameState(mode);
                 this.update();
-                controller = new ControllerCouteau(game);
+                controller = new SoloController(game);
                 this.addKeyListener(controller);
                 this.setFocusable(true); // Ensure the board is focusable
                 this.requestFocusInWindow(); // Request focus for the board to receive key events
@@ -55,6 +56,12 @@ public class Board extends JPanel{
                  * Idées d'implémentations (seulement pour le Board) :
                  * Doit contenir un nouveau controller, pouvant controler 2 couteaux
                  */
+                game = new GameState(mode);
+                this.update();
+                controller = new TwoPlayerController(game);
+                this.addKeyListener(controller);
+                this.setFocusable(true); // Ensure the board is focusable
+                this.requestFocusInWindow(); // Request focus for the board to receive key events
                 break;
 
             case FOLLOWMODE :
@@ -81,7 +88,7 @@ public class Board extends JPanel{
         drawTargets(g);
         drawCut(g);
         HUD(g);
-    
+
         g.drawOval(Unit.point.getX()-10, Unit.point.getY()-10, 20, 20); //debug Bezier
         g.drawOval(Knife.point.getX()-10, Knife.point.getY()-10, 20, 20); //debug Bezier Knife
     }
@@ -127,7 +134,7 @@ public class Board extends JPanel{
             }
             xCut = game.getGameMode().getOriginsVect()[i].getOrigine().getX();
 
-            
+
             // draw score
             g.setColor(Color.BLACK);
             g.setFont(font);
@@ -137,8 +144,8 @@ public class Board extends JPanel{
 
             // draw combo
             String combo = "Combo : "+game.getCombo()[i];
-            g.drawString(combo, xCut, yCombo);          
-            
+            g.drawString(combo, xCut, yCombo);
+
         }
 
 

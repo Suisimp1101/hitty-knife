@@ -13,17 +13,15 @@ public class Knife extends Unit{
     private int rotationSpeed;
     private int actualRotation;
     private boolean isRotating;
-    private final int playerNumber;
     private boolean touched;
     private int originalSpeed;
 
 
     public Knife(Vector vect, LoadImage imgChar, int vitesseRota, int vitesseDep , int numplayer){
-        super(vect, imgChar, vitesseDep, Unit.straightDeplacement); 
+        super(vect, imgChar, vitesseDep, Unit.straightDeplacement, numplayer);
         rotationSpeed = vitesseRota;
         actualRotation = 0;
         isRotating=true;
-        playerNumber = numplayer;
         touched = false;
         originalSpeed = vitesseDep;
     }
@@ -34,10 +32,6 @@ public class Knife extends Unit{
 
     public void setTouched(boolean touch){
         touched = touch;
-    }
-
-    public int getPlayerNumber(){
-        return playerNumber;
     }
 
     public int getRotationSpeed() {
