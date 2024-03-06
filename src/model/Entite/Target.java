@@ -58,7 +58,7 @@ public class Target extends Unit {
     }
 
     public static void newTargets(GameState game){
-        if(game.getLevel()%3!=1){
+        if(game.getLevel()%3!=0){
             for(int i = 0 ; i<3 ; i++){
                 spawnTarget(100+i*((int) Board.tailleEcran.getWidth()/3),(i+1)*((int) Board.tailleEcran.getWidth()/3) - 100,100, (int) Board.tailleEcran.getHeight()/2-100,game);
             }
