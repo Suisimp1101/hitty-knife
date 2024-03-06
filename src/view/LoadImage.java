@@ -57,6 +57,7 @@ public class LoadImage {
     
     public static LoadImage erreur = new LoadImage("src/ressources/erreur.png", 300, 300);
     public static LoadImage couteau = new LoadImage("src/ressources/DefaultKnife.png", 128, 128);
+    public static LoadImage lifeKnife = new LoadImage("src/ressources/LifeKnife.png", -1, -1);
     public static LoadImage cible = new LoadImage("src/ressources/Target.png", 125, 125);
     public static LoadImage background1 = new LoadImage("src/ressources/background1.png", 1920, 1080);
     public static LoadImage menuPrincipal = new LoadImage("src/ressources/menu_principal.png", 1920, 1080);

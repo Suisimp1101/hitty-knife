@@ -21,8 +21,16 @@ public class Board extends JPanel{
     GameState game;
     public static Dimension tailleEcran = java.awt.Toolkit.getDefaultToolkit().getScreenSize();
     ControllerCouteau controller;
+    Font font;
+
 
     public Board(GameMode mode){
+        try{
+            font = Font.createFont(Font.TRUETYPE_FONT, Thread.currentThread().getContextClassLoader().getResourceAsStream("src/ressources/Fonts/upheavtt.ttf")); 
+            font = font.deriveFont(30.0f);
+        } catch (Exception e){
+            System.out.println(e.getMessage());
+        }
         switch(mode) {
             case SOLO :
                 game = new GameState(mode);
@@ -106,28 +114,34 @@ public class Board extends JPanel{
     }
 
     public void HUD(Graphics g) {
-        int xLives = 1700;
-        int yLives = 1000;
-        int xScore = 1700;
-        int yScore = 100;
+        int xCut;
+        int yLives = 1010;
+        int yScore = 30;
+        int yCombo = 50;
         for (int i=0; i<game.getCouteauActif().size(); i++){
             // draw life (number of knife)
+            xCut = game.getGameMode().getOriginsVect()[i].getOrigine().getX();
             for (int j=0; j<game.getLives(i); j++){
-                g.drawImage(LoadImage.imgHeart.getSprite(), xLives, yLives, null);
-                xLives+=LoadImage.imgHeart.getSprite().getWidth();
+                g.drawImage(LoadImage.lifeKnife.getSprite(), xCut, yLives, null);
+                xCut+=LoadImage.imgHeart.getSprite().getWidth();
             }
-            xLives=1700;
-            yLives-=LoadImage.imgHeart.getSprite().getHeight();
+            xCut = game.getGameMode().getOriginsVect()[i].getOrigine().getX();
 
             
             // draw score
-            g.setColor(Color.black);
-            g.fillRect(xScore-5, yScore-18, 100, 30);
-            g.setColor(Color.white);
-            g.drawString("Joueur " +(i+1)+" : "+game.getScore()[i], xScore, yScore);
-            yScore += 100;
+            g.setColor(Color.BLACK);
+            g.setFont(font);
+            String score = "Score : "+game.getScore()[i];
+            g.drawString(score, xCut, yScore);
 
+
+            // draw combo
+            String combo = "Combo : "+game.getCombo()[i];
+            g.drawString(combo, xCut, yCombo);          
+            
         }
+
+
 
         // draw life of target
         for (int i=0; i<game.getCiblesActives().size(); i++){
@@ -141,3 +155,5 @@ public class Board extends JPanel{
     }
 
 }
+
+
