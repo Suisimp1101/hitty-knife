@@ -77,8 +77,9 @@ public class SelectionMenu extends JPanel {
         versus.setVisible(true);
         versus.addMouseListener(new MouseAdapter() {
             public void mouseClicked(MouseEvent e) {
-                System.exit(0); //pour le moment ferme le jeu étant donnée que le mode n'est pas implémenté
                 initialiazeGame(GameMode.VERSUS);
+                Sounds.stopSelectSound();
+                Sounds.playLevel1Sound(); //à changer peut-etre par un son de VS
             }
         });
 

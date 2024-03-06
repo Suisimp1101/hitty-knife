@@ -15,18 +15,20 @@ public abstract class Unit {
     protected LoadImage imgChar;
     protected int deplacementSpeed;
     protected int typeDeplacement;
+    private final int playerNumber;
     protected Hitbox hitbox;
     protected Coord actualPos;
     public static final int straightDeplacement = 0;
     public static final int upperCurvedDeplacement = 1;
     public static final int lowerCurvedDeplacement = 2;
     
-    public Unit(Vector v, LoadImage img, int vitesse, int typeDeplacement){
+    public Unit(Vector v, LoadImage img, int vitesse, int typeDeplacement, int player){
         vectDeplacement=v;
         imgChar=img;
         deplacementSpeed=vitesse;
+        playerNumber = player;
         this.typeDeplacement = typeDeplacement;
-        actualPos = vectDeplacement.getOrigine().clone();
+        actualPos = (vectDeplacement != null) ? vectDeplacement.getOrigine().clone() : null;
         hitbox = new Hitbox(this);
     }
 
@@ -60,6 +62,10 @@ public abstract class Unit {
 
     public void setTypeDeplacement(int typeDeplacement) {
         this.typeDeplacement = typeDeplacement;
+    }
+
+    public int getPlayerNumber(){
+        return playerNumber;
     }
 
     public Hitbox getHitbox() {

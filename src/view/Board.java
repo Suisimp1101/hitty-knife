@@ -4,11 +4,13 @@ import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
+import java.awt.event.KeyListener;
 
 import javax.swing.JPanel;
 import javax.swing.Timer;
 
-import src.controller.ControllerCouteau;
+import src.controller.SoloController;
+import src.controller.TwoPlayerController;
 import src.model.GameState;
 import src.model.GameMode;
 import src.model.Entite.Knife;
@@ -18,14 +20,14 @@ import src.model.Entite.Unit;
 public class Board extends JPanel{
     GameState game;
     public static Dimension tailleEcran = java.awt.Toolkit.getDefaultToolkit().getScreenSize();
-    ControllerCouteau controller;
+    KeyListener controller;
 
     public Board(GameMode mode){
         switch(mode) {
             case SOLO :
                 game = new GameState(mode);
                 this.update();
-                controller = new ControllerCouteau(game);
+                controller = new SoloController(game);
                 this.addKeyListener(controller);
                 this.setFocusable(true); // Ensure the board is focusable
                 this.requestFocusInWindow(); // Request focus for the board to receive key events
@@ -45,6 +47,12 @@ public class Board extends JPanel{
                  * Idées d'implémentations (seulement pour le Board) :
                  * Doit contenir un nouveau controller, pouvant controler 2 couteaux
                  */
+                game = new GameState(mode);
+                this.update();
+                controller = new TwoPlayerController(game);
+                this.addKeyListener(controller);
+                this.setFocusable(true); // Ensure the board is focusable
+                this.requestFocusInWindow(); // Request focus for the board to receive key events
                 break;
 
             case FOLLOWMODE :

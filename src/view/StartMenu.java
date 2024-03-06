@@ -1,6 +1,5 @@
 package src.view;
 
-import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Graphics;
 import java.awt.event.MouseAdapter;
@@ -12,13 +11,13 @@ import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
 
 public class StartMenu extends JPanel{
-    private ImageIcon startIcon = new ImageIcon("src/ressources/Buttons/play.png");
-    private ImageIcon startSelectedIcon = new ImageIcon("src/ressources/Buttons/selectedPlay.png");
-    private ImageIcon exitIcon = new ImageIcon("src/ressources/Buttons/exit.png");
-    private ImageIcon exitSelectedIcon = new ImageIcon("src/ressources/Buttons/selectedExit.png");
+    private final ImageIcon startIcon = new ImageIcon("src/ressources/Buttons/play.png");
+    private final ImageIcon startSelectedIcon = new ImageIcon("src/ressources/Buttons/selectedPlay.png");
+    private final ImageIcon exitIcon = new ImageIcon("src/ressources/Buttons/exit.png");
+    private final ImageIcon exitSelectedIcon = new ImageIcon("src/ressources/Buttons/selectedExit.png");
 
-    private JLabel start = new JLabel(startIcon);
-    private JLabel exit = new JLabel(exitIcon);
+    private final JLabel start = new JLabel(startIcon);
+    private final JLabel exit = new JLabel(exitIcon);
 
     public StartMenu(int width, int height) {
         setLayout(null);
