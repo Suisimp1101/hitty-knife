@@ -13,7 +13,6 @@ public class Knife extends Unit{
     private int rotationSpeed;
     private int actualRotation;
     private boolean isRotating;
-    private boolean touched;
     private int originalSpeed;
 
 
@@ -22,16 +21,7 @@ public class Knife extends Unit{
         rotationSpeed = vitesseRota;
         actualRotation = 0;
         isRotating=true;
-        touched = false;
         originalSpeed = vitesseDep;
-    }
-
-    public boolean getTouched(){
-        return touched;
-    }
-
-    public void setTouched(boolean touch){
-        touched = touch;
     }
 
     public int getRotationSpeed() {
@@ -171,12 +161,8 @@ public class Knife extends Unit{
                     initialiazed = false;
                     return;
                 } else if (actualPos.getX() > Board.tailleEcran.getWidth() || actualPos.getY() > Board.tailleEcran.getHeight() || actualPos.getX() < 0 || actualPos.getY() < 0){
+                    game.setLives(this.getPlayerNumber(),game.getLives(this.getPlayerNumber())-1);
                     game.setCombo(0, this.getPlayerNumber());
-                    if(!(this.getTouched())){
-                        game.setLives(this.getPlayerNumber(),game.getLives(this.getPlayerNumber())-1);
-                    }
-        
-                    this.setTouched(false);
         
                     if(game.getLives(this.getPlayerNumber())>0){
                         this.startRotation();
@@ -191,17 +177,9 @@ public class Knife extends Unit{
     }
 
     public void knifeCollision(GameState game){
-        if(game.getCombo()[this.getPlayerNumber()]<3){
-            this.vectDeplacement = game.getGameMode().getOriginsVect()[this.getPlayerNumber()].clone();
-            this.updatePos(game);
-            this.startRotation();
-            initialiazed = false;
-        }
-        else{
-            this.setTouched(true);
-        }
-        game.setCombo(game.getCombo()[this.getPlayerNumber()]+1, this.getPlayerNumber());
-        game.setScore(game.getCombo()[this.getPlayerNumber()]>3 ? game.getScore()[this.getPlayerNumber()]+2+game.getCombo()[this.getPlayerNumber()]*2 : game.getScore()[this.getPlayerNumber()]+game.getCombo()[this.getPlayerNumber()], this.getPlayerNumber());
-        game.setMoney(game.getMoney()[this.getPlayerNumber()]+10, this.getPlayerNumber());
+        this.vectDeplacement = game.getGameMode().getOriginsVect()[this.getPlayerNumber()].clone();
+        this.updatePos(game);
+        this.startRotation();
+        initialiazed = false;
     }
 }

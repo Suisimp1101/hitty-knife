@@ -129,6 +129,12 @@ public class GameState {
     public int getLevel() { return level; }
 
     /**
+     *
+     * sets level to @param lvl
+     */
+    public void setLevel(int lvl) { level = lvl; }
+
+    /**
      * 
      * sets money to @param n
      */
@@ -196,10 +202,21 @@ public class GameState {
             //couteauxActifs.get(i).deplacementBezier(this);
             for(int j = 0; j < ciblesActives.size(); j++) {
                 //vérifie les collisions couteau/cible
-                if(couteauxActifs.size()>i && Unit.collision(couteauxActifs.get(i), ciblesActives.get(j), this)){
+                if(Unit.collision(couteauxActifs.get(i), ciblesActives.get(j), this)){
+                    CollisionCouteauCible(couteauxActifs.get(i) , ciblesActives.get(j));
                     ciblesActives.get(j).targetCollision();
+                    j--;
                     couteauxActifs.get(i).knifeCollision(this);
-                    break;
+                }
+            }
+            for(int j = 0; j < couteauxActifs.size(); j++) {
+                //vérifie les collisions couteau/couteau
+                if(Unit.collision(couteauxActifs.get(i), couteauxActifs.get(j), this)
+                        && !(couteauxActifs.get(i).isRotating()) && !(couteauxActifs.get(j).isRotating())){
+                    if(i!=j){
+                        couteauxActifs.get(i).knifeCollision(this);
+                        couteauxActifs.get(j).knifeCollision(this);
+                    }
                 }
             }
         }
@@ -207,19 +224,29 @@ public class GameState {
             //déplace les cibles
             ciblesActives.get(i).deplacementBezier(this);
         }
-        if(ciblesActives.isEmpty()){
-            //Permet de passer au prochain niveau
-            level++;
-            if(level%3==1){
-                for(int i = 0; i < couteauxActifs.size(); i++) {
-                    this.setLives(i,3);
-                }
-            }
-            Target.newTargets(this);
-        }
+        Target.newTargets(this);
     }
 
     public static int getRandomNumber(int min, int max) {
         return (int) ((Math.random() * (max - min)) + min);
+    }
+
+    public void CollisionCouteauCible(Knife k , Target t) {
+        switch (getGameMode()) {
+            case SOLO : this.setCombo(this.getCombo()[k.getPlayerNumber()]+1, k.getPlayerNumber());
+                this.setScore(this.getCombo()[k.getPlayerNumber()]>3 ? this.getScore()[k.getPlayerNumber()]+2+this.getCombo()[k.getPlayerNumber()]*2 : this.getScore()[k.getPlayerNumber()]+this.getCombo()[k.getPlayerNumber()], k.getPlayerNumber());
+                this.setMoney(this.getMoney()[k.getPlayerNumber()]+10, k.getPlayerNumber());
+                break;
+            case VERSUS : if (k.getPlayerNumber() == t.getPlayerNumber()){
+                this.setCombo(this.getCombo()[k.getPlayerNumber()]+1, k.getPlayerNumber());
+                this.setScore(this.getCombo()[k.getPlayerNumber()]>3 ? this.getScore()[k.getPlayerNumber()]+2+this.getCombo()[k.getPlayerNumber()]*2 : this.getScore()[k.getPlayerNumber()]+this.getCombo()[k.getPlayerNumber()], k.getPlayerNumber());
+            } else if (t.getPlayerNumber() == -1){
+                this.setCombo(this.getCombo()[k.getPlayerNumber()]+1, k.getPlayerNumber());
+                this.setScore(this.getCombo()[k.getPlayerNumber()]*10 + this.getScore()[k.getPlayerNumber()], k.getPlayerNumber());
+            } else {
+                this.setCombo(0, k.getPlayerNumber());
+                this.setScore(this.getScore()[k.getPlayerNumber()] - 2, k.getPlayerNumber());
+            }
+        }
     }
 }
