@@ -86,7 +86,6 @@ public class Knife extends Unit{
     }
 
     public void launchKnife(){
-        Sounds.playKnifeThrowSound();
         this.stopRotation();
         int x = (int)Math.round( this.getActualPos().getX()+(this.getHitbox().getContenu().getBounds2D().getWidth()/2) );
         int y = (int)Math.round( this.getActualPos().getY() + (this.getHitbox().getContenu().getBounds2D().getHeight()/2) );

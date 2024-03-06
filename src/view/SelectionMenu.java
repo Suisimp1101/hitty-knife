@@ -38,11 +38,11 @@ public class SelectionMenu extends JPanel {
         retour.setVisible(true);
         retour.addMouseListener(new MouseAdapter() {
             public void mouseClicked(MouseEvent e) {
+                Sounds.stopModeSound();
                 s.setVisible(false);
                 Window frame = (Window) SwingUtilities.getWindowAncestor(s);
                 frame.getContentPane().remove(s);
                 frame.add(new StartMenu(width, height));
-                Sounds.stopSelectSound();
             }
 
             public void mouseEntered(MouseEvent e) {
@@ -59,8 +59,9 @@ public class SelectionMenu extends JPanel {
         solo.addMouseListener(new MouseAdapter() {
             public void mouseClicked(MouseEvent e) {
                 initialiazeGame(GameMode.SOLO);
-                Sounds.stopSelectSound();
-                Sounds.playLevel1Sound();
+                Sounds.stopModeSound();
+                Sounds.playSelectedSound();
+                Sounds.playLevelOneSound();
             }
         });
 
@@ -78,8 +79,9 @@ public class SelectionMenu extends JPanel {
         versus.addMouseListener(new MouseAdapter() {
             public void mouseClicked(MouseEvent e) {
                 initialiazeGame(GameMode.VERSUS);
-                Sounds.stopSelectSound();
-                Sounds.playLevel1Sound(); //à changer peut-etre par un son de VS
+                Sounds.stopModeSound();
+                Sounds.playSelectedSound();
+                Sounds.playTwoPlayersSound(); //à changer peut-etre par un son de VS
             }
         });
 

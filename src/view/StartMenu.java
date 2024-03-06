@@ -46,7 +46,7 @@ public class StartMenu extends JPanel{
                 board.requestFocusInWindow(); // Request focus for the Board component*/
                 frame.add(new SelectionMenu(width, height));
                 Sounds.stopStartSound();
-                Sounds.playSelectSound();
+                Sounds.playModeSound();
             }
 
             @Override

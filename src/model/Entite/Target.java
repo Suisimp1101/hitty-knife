@@ -57,9 +57,12 @@ public class Target extends Unit {
 
     public void destroy(){
         pv--;
-        Sounds.playTargetHitSound();
         if(this.pv==0){
+            Sounds.playTargetDestroyedSound();
             GameState.removeTarget(this);
+        }
+        else{
+            Sounds.playTargetHitSound();
         }
     }
 
