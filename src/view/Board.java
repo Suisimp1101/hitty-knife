@@ -6,10 +6,11 @@ import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.event.KeyListener;
-import java.awt.GraphicsConfigTemplate;
 
 import javax.swing.JPanel;
-import javax.swing.Timer;
+import javax.swing.SwingUtilities;
+import java.util.Timer;
+import java.util.TimerTask;
 
 import src.controller.SoloController;
 import src.controller.TwoPlayerController;
@@ -35,11 +36,11 @@ public class Board extends JPanel{
         switch(mode) {
             case SOLO :
                 game = new GameState(mode);
-                this.update();
                 controller = new SoloController(game);
                 this.addKeyListener(controller);
                 this.setFocusable(true); // Ensure the board is focusable
                 this.requestFocusInWindow(); // Request focus for the board to receive key events
+                this.update();
                 break;
 
             case COOP :
@@ -51,11 +52,6 @@ public class Board extends JPanel{
                 break;
 
             case VERSUS :
-                //Pas encore implémenter
-                /*
-                 * Idées d'implémentations (seulement pour le Board) :
-                 * Doit contenir un nouveau controller, pouvant controler 2 couteaux
-                 */
                 game = new GameState(mode);
                 this.update();
                 controller = new TwoPlayerController(game);
@@ -73,11 +69,29 @@ public class Board extends JPanel{
         }
     }
 
-    public void update(){
-        new Timer(10, (a) -> {
+    public void update() {
+        new Timer().schedule(new TimerTask() {
+          public void run() {
             repaint();
             game.update();
-        }).start();
+            if(game.getFinished()){
+                endgame();
+                this.cancel();
+            }
+          }
+         }, 0,10);
+      }
+
+    public void endgame(){
+        this.setVisible(false);
+        Window frame = (Window) SwingUtilities.windowForComponent(this);
+        frame.getContentPane().remove(this);
+        EndMenu end= new EndMenu((int) tailleEcran.getWidth(), (int) tailleEcran.getHeight(),game);
+        frame.add(end);
+        end.requestFocusInWindow();
+        end.setVisible(true);
+        frame.validate();
+        Sounds.stopLevel1Sound();
     }
 
     @Override

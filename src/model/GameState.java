@@ -249,4 +249,13 @@ public class GameState {
             }
         }
     }
+    
+    public boolean getFinished(){
+        for(int i=0;i<couteauxActifs.size();i++){
+            if(getLives(i)>0){
+                return false;
+            }
+        }
+        return true;
+    }
 }
