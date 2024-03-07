@@ -79,7 +79,7 @@ public class Board extends JPanel{
                 this.cancel();
             }
           }
-         }, 0,10);
+         }, 0,9 );
       }
 
     public void endgame(){
