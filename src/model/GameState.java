@@ -222,4 +222,14 @@ public class GameState {
     public static int getRandomNumber(int min, int max) {
         return (int) ((Math.random() * (max - min)) + min);
     }
+
+    public boolean getFinished(){
+        for(int i=0;i<couteauxActifs.size();i++){
+            if(getLives(i)>0){
+                return false;
+            }
+        }
+        return true;
+    }
+
 }

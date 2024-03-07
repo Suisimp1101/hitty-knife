@@ -58,7 +58,7 @@ public class SelectionMenu extends JPanel {
         solo.setVisible(true);
         solo.addMouseListener(new MouseAdapter() {
             public void mouseClicked(MouseEvent e) {
-                initialiazeGame(GameMode.SOLO);
+                initializeGame(GameMode.SOLO);
                 Sounds.stopSelectSound();
                 Sounds.playLevel1Sound();
             }
@@ -69,7 +69,7 @@ public class SelectionMenu extends JPanel {
         coop.addMouseListener(new MouseAdapter() {
             public void mouseClicked(MouseEvent e) {
                 System.exit(0); //pour le moment ferme le jeu étant donnée que le mode n'est pas implémenté
-                initialiazeGame(GameMode.COOP);
+                initializeGame(GameMode.COOP);
             }
         });
 
@@ -77,7 +77,7 @@ public class SelectionMenu extends JPanel {
         versus.setVisible(true);
         versus.addMouseListener(new MouseAdapter() {
             public void mouseClicked(MouseEvent e) {
-                initialiazeGame(GameMode.VERSUS);
+                initializeGame(GameMode.VERSUS);
                 Sounds.stopSelectSound();
                 Sounds.playLevel1Sound(); //à changer peut-etre par un son de VS
             }
@@ -88,7 +88,7 @@ public class SelectionMenu extends JPanel {
         followMode.addMouseListener(new MouseAdapter() {
             public void mouseClicked(MouseEvent e) {
                 System.exit(0); //pour le moment ferme le jeu étant donnée que le mode n'est pas implémenté
-                initialiazeGame(GameMode.FOLLOWMODE);
+                initializeGame(GameMode.FOLLOWMODE);
             }
         });
 
@@ -115,13 +115,13 @@ public class SelectionMenu extends JPanel {
         add(selectionText);
     }
 
-    public void initialiazeGame(GameMode mode) {
+    public void initializeGame(GameMode mode) {
         setVisible(false);
         Window frame = (Window) SwingUtilities.getWindowAncestor(this);
         frame.getContentPane().remove(this);
         Board board = new Board(mode); // Create an instance of Board
         frame.add(board);
-        board.requestFocusInWindow(); // Request focus for the Board component
+        board.requestFocusInWindow(); // Request focus for the Board component 
     }
 
     @Override
