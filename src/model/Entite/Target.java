@@ -143,8 +143,8 @@ public class Target extends Unit {
     }
 
     public static Target defaultTarget = new Target(new Vector(new Coord((int)Board.tailleEcran.getWidth(),0), new Coord(0,0)), LoadImage.cible, 1, straightDeplacement, 1, 0);
-    public static Target blueTarget = new Target(new Vector(new Coord((int)Board.tailleEcran.getWidth(),0), new Coord(0,0)), LoadImage.erreur, 1, straightDeplacement, 1, 1); //cible pour le second joueur
-    public static Target goldTarget = new Target(new Vector(new Coord((int)Board.tailleEcran.getWidth(),0), new Coord(0,0)), LoadImage.erreur, 1, straightDeplacement, 1, -1); //cible pour les deux joueurs
+    public static Target blueTarget = new Target(new Vector(new Coord((int)Board.tailleEcran.getWidth(),0), new Coord(0,0)), LoadImage.blueTarget, 1, straightDeplacement, 1, 1); //cible pour le second joueur
+    public static Target goldTarget = new Target(new Vector(new Coord((int)Board.tailleEcran.getWidth(),0), new Coord(0,0)), LoadImage.goldenTarget, 1, straightDeplacement, 1, -1); //cible pour les deux joueurs
     public static Target Boss1 = new Target(new Vector(new Coord(200, 200), new Coord(1300, 400)),LoadImage.imgBOSS1,8,Unit.upperCurvedDeplacement , 3, -1);
 //  public static Target Boss2 = new Target(null,LoadImage.imgBOSS1,3,Unit.curvedDeplacement);
 //  public static Target Boss3 = new Target(null,LoadImage.imgBOSS1,2,Unit.curvedDeplacement);
