@@ -111,6 +111,9 @@ public class Target extends Unit {
                 if(game.getCiblesActives().isEmpty()){
                     game.setLevel(game.getLevel()+1);
                     if(game.getLevel()%3!=0){
+                        if(game.getLevel()%3==1){
+                            game.setLives(0,3);
+                        }
                         for(int i = 0 ; i<3 ; i++){
                             spawnTarget(100+i*((int) Board.tailleEcran.getWidth()/3),(i+1)*((int) Board.tailleEcran.getWidth()/3) - 100,100, (int) Board.tailleEcran.getHeight()/2-100,game);
                         }
@@ -124,11 +127,6 @@ public class Target extends Unit {
                     }
                     else{
                         game.addTargets(Boss1.clone());
-                    }
-                }
-                if (game.getLevel()%3 == 1){
-                    for(int i = 0; i < game.getCouteauActif().size(); i++) {
-                        game.setLives(i,3);
                     }
                 }
                 break;
