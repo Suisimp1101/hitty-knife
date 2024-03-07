@@ -70,7 +70,8 @@ public class Sounds {
     }
 
     public static void stopLevel1Sound(){
-        LevelOne.stop();
+        if(LevelOne != null)
+            LevelOne.stop();
 
     }
 

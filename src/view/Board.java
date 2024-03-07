@@ -20,6 +20,7 @@ import src.model.Entite.Knife;
 import src.model.Entite.Target;
 import src.model.Entite.Unit;
 
+
 public class Board extends JPanel{
     GameState game;
     public static Dimension tailleEcran = java.awt.Toolkit.getDefaultToolkit().getScreenSize();
@@ -79,7 +80,7 @@ public class Board extends JPanel{
                 this.cancel();
             }
           }
-         }, 0,10);
+         }, 0,8);
       }
 
     public void endgame(){

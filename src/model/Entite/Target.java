@@ -6,6 +6,8 @@ import src.model.Vector;
 import src.view.Board;
 import src.view.LoadImage;
 import src.view.Sounds;
+import java.util.Timer;
+import java.util.TimerTask;
 
 public class Target extends Unit {
     private int pv; //les pv d'une cible, si une cible est plus solide qu'une autre par exemple
@@ -40,6 +42,14 @@ public class Target extends Unit {
                 newTarget.setVect(vect.clone());
                 return newTarget;
         }
+    }
+
+    public static void initialiseGoldenTarget(GameState game) {
+        new Timer().schedule(new TimerTask() {
+            public void run() {
+                game.addTargets(initialiseTarget(-1, new Vector(pos1.clone(), pos2.clone())));
+            }
+        }, GameState.getRandomNumber(20000, 30000));
     }
 
     public static int selectTargetTwoPlayer() {
