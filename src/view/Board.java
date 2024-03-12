@@ -86,14 +86,14 @@ public class Board extends JPanel{
         new Timer().schedule(new TimerTask() {
           public void run() {
             countdownFrameRate++;
-            if ((slow && countdownFrameRate%2 == 0) || !slow){
+            if ((slow && countdownFrameRate%3 == 0) || !slow){
                 repaint();
                 game.update();
                 if(game.getFinished()){
                     endgame();
                     this.cancel();
                 }
-            } else {
+            } else if ((slow && countdownFrameRate%2 == 0) || !slow){
                 repaint();
                 game.partielUpdate();
             }
