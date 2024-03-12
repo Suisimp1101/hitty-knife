@@ -5,8 +5,14 @@ import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
+import java.awt.Image;
+import java.awt.Toolkit;
 import java.awt.event.KeyListener;
+import java.awt.image.BufferedImage;
+import java.lang.reflect.Executable;
 
+import javax.swing.ImageIcon;
+import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
 import java.util.Timer;
@@ -25,6 +31,12 @@ public class Board extends JPanel{
     public static Dimension tailleEcran = java.awt.Toolkit.getDefaultToolkit().getScreenSize();
     Font font;
     KeyListener controller;
+    boolean threadAlive = false;
+    public static Target toDestroy;
+    private int frameRate = 5;
+    int countdownFrameRate = 0;
+    boolean slow = false;
+    Image animation = Toolkit.getDefaultToolkit().createImage("src/ressources/TargetDestroyed.gif");
 
     public Board(GameMode mode){
         try{
@@ -72,14 +84,20 @@ public class Board extends JPanel{
     public void update() {
         new Timer().schedule(new TimerTask() {
           public void run() {
-            repaint();
-            game.update();
-            if(game.getFinished()){
-                endgame();
-                this.cancel();
+            countdownFrameRate++;
+            if ((slow && countdownFrameRate%2 == 0) || !slow){
+                repaint();
+                game.update();
+                if(game.getFinished()){
+                    endgame();
+                    this.cancel();
+                }
+            } else {
+                repaint();
+                game.partielUpdate();
             }
           }
-         }, 0,9 );
+         }, 0, frameRate);
       }
 
     public void endgame(){
@@ -102,6 +120,7 @@ public class Board extends JPanel{
         drawTargets(g);
         drawCut(g);
         HUD(g);
+        animationDestruction(g);
 
         g.drawOval(Unit.point.getX()-10, Unit.point.getY()-10, 20, 20); //debug Bezier
         g.drawOval(Knife.point.getX()-10, Knife.point.getY()-10, 20, 20); //debug Bezier Knife
@@ -121,6 +140,30 @@ public class Board extends JPanel{
             //((Graphics2D)g).fillOval(c.getVect().getArrive().getX(), c.getVect().getArrive().getY(), 10, 10);
         }
     }
+
+    public void animationDestruction(Graphics g){
+        if (toDestroy != null){
+            g.drawImage(animation, toDestroy.getActualPos().getX(), toDestroy.getActualPos().getY(), null);
+            slow = true;
+            if (!threadAlive){
+                threadAlive = true;
+                new Thread(){
+                    public void run(){
+                        try{
+                            sleep(400);
+                        } catch (Exception e) {
+                            System.out.println(e.getMessage());
+                        } 
+                        toDestroy = null;
+                        threadAlive = false;
+                        try{sleep(1000);} catch (Exception e){}
+                        slow = false;
+                    }
+                }.start();
+            }
+        }
+    }
+
 
     public void drawTargets(Graphics g) {
         for(Target c : game.getCiblesActives()) {

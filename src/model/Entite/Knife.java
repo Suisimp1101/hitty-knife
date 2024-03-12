@@ -3,6 +3,7 @@ package src.model.Entite;
 import java.util.ArrayList;
 
 import src.model.Coord;
+import src.model.GameMode;
 import src.model.GameState;
 import src.model.Vector;
 import src.view.Board;
@@ -80,8 +81,6 @@ public class Knife extends Unit{
         int x = (int)Math.round( this.getActualPos().getX()+(this.getHitbox().getContenu().getBounds2D().getWidth()/2) );
         int y = (int)Math.round( this.getActualPos().getY() + (this.getHitbox().getContenu().getBounds2D().getHeight()/2) );
         Coord pointe=new Coord(this.getCos(this.actualRotation)+x,this.getSin(this.actualRotation)+y);
-        this.vectDeplacement.setOrigine(this.getActualPos().clone());
-        this.vectDeplacement.setArrive(pointe.clone());
         vectDeplacement = new Vector(this.getActualPos(), pointe);
         initialiazed = false;
     } 
@@ -177,9 +176,14 @@ public class Knife extends Unit{
     }
 
     public void knifeCollision(GameState game){
-        this.vectDeplacement = game.getGameMode().getOriginsVect()[this.getPlayerNumber()].clone();
-        this.updatePos(game);
-        this.startRotation();
-        initialiazed = false;
+        if (game.getGameMode() == GameMode.SOLO){
+                this.startRotation();
+                initialiazed = false;
+        } else {
+            this.vectDeplacement = game.getGameMode().getOriginsVect()[this.getPlayerNumber()].clone();
+            this.updatePos(game);
+            this.startRotation();
+            initialiazed = false;
+        }
     }
 }

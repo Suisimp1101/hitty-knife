@@ -155,11 +155,11 @@ public class GameState {
         ciblesActives = new ArrayList<Target>();
         switch(mode.getNbKnife()) {
             case 1 :
-                couteauxActifs.add(new Knife(mode.getOriginsVect()[0].clone(), LoadImage.couteau, 5, 2, 0));
+                couteauxActifs.add(new Knife(mode.getOriginsVect()[0].clone(), LoadImage.couteau, 2, 2, 0));
                 break;
             case 2 :
-                couteauxActifs.add(new Knife(mode.getOriginsVect()[0].clone(), LoadImage.redKnife, 5, 2, 0));
-                couteauxActifs.add(new Knife(mode.getOriginsVect()[1].clone(), LoadImage.blueKnife, 5, 2, 1));
+                couteauxActifs.add(new Knife(mode.getOriginsVect()[0].clone(), LoadImage.redKnife, 2, 2, 0));
+                couteauxActifs.add(new Knife(mode.getOriginsVect()[1].clone(), LoadImage.blueKnife, 2, 2, 1));
                 break;
         }
         switch(mode) { // permet de définir les cibles
@@ -232,6 +232,13 @@ public class GameState {
         }
         Target.newTargets(this);
     }
+    
+    public void partielUpdate(){
+        for (int i=0; i<couteauxActifs.size(); i++){
+            couteauxActifs.get(i).addRotation();
+        }
+    }
+
 
     public static int getRandomNumber(int min, int max) {
         return (int) ((Math.random() * (max - min)) + min);
