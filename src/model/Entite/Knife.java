@@ -17,8 +17,8 @@ public class Knife extends Unit{
     private int originalSpeed;
 
 
-    public Knife(Vector vect, LoadImage imgChar, int vitesseRota, int vitesseDep , int numplayer){
-        super(vect, imgChar, vitesseDep, Unit.straightDeplacement, numplayer);
+    public Knife(Vector vect, LoadImage imgChar, int vitesseRota, int vitesseDep , int numplayer, GameState game){
+        super(vect, imgChar, vitesseDep, Unit.straightDeplacement, numplayer, game);
         rotationSpeed = vitesseRota;
         actualRotation = 0;
         isRotating=true;
@@ -87,7 +87,7 @@ public class Knife extends Unit{
     
     public static Coord point = new Coord(0,0); //debug
     @Override
-    public void deplacementBezier(GameState game) {
+    public void deplacementBezier() {
         if (vectDeplacement != null && deplacementSpeed > 0) {
             if(!initialiazed) {
                 progression = 0;
@@ -175,7 +175,7 @@ public class Knife extends Unit{
         }
     }
 
-    public void knifeCollision(GameState game){
+    public void knifeCollision(){
         if (game.getGameMode() == GameMode.SOLO){
                 this.startRotation();
                 initialiazed = false;
@@ -185,5 +185,6 @@ public class Knife extends Unit{
             this.startRotation();
             initialiazed = false;
         }
+
     }
 }

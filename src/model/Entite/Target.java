@@ -6,6 +6,8 @@ import src.model.Vector;
 import src.view.Board;
 import src.view.LoadImage;
 import src.view.Sounds;
+import java.util.Timer;
+import java.util.TimerTask;
 
 public class Target extends Unit {
     private int pv; //les pv d'une cible, si une cible est plus solide qu'une autre par exemple
@@ -18,8 +20,8 @@ public class Target extends Unit {
         this.pv = pv;
     }
 
-    public Target(Vector vect, LoadImage imgChar, int vitesseDep, int typeDeplacement, int pv, int player) {
-        super(vect, imgChar, vitesseDep, typeDeplacement, player);
+    public Target(Vector vect, LoadImage imgChar, int vitesseDep, int typeDeplacement, int pv, int player, GameState game) {
+        super(vect, imgChar, vitesseDep, typeDeplacement, player, game);
         this.pv = pv;
         this.basePv = pv;
     }
@@ -42,17 +44,42 @@ public class Target extends Unit {
         }
     }
 
+    public static void initialiseGoldenTarget(GameState game) {
+        int x1 = (int) Board.tailleEcran.getWidth()/3;
+        int x2 = (2*(int) Board.tailleEcran.getWidth()/3)-200;
+        int y1 = 50;
+        int y2 = (int) Board.tailleEcran.getHeight()/2-300;
+        new Timer().schedule(new TimerTask() {
+            public void run() {
+                if (GameState.getCiblesActives().size() < 3) {
+                    int x = GameState.getRandomNumber(x1, x2);
+                    int y = GameState.getRandomNumber(y1, y2);
+                    int xbis = GameState.getRandomNumber(x1, x2);
+                    int ybis = GameState.getRandomNumber(y1, y2);
+                    Coord pos1 = new Coord(x, y);
+                    Coord pos2 = new Coord(xbis, ybis);
+                    Target goldenTarget = initialiseTarget(-1, new Vector(pos1.clone(), pos2.clone()));
+                    goldenTarget.setGameState(game);
+                    game.addTargets(goldenTarget);
+                }
+            }
+        }, GameState.getRandomNumber(3000, 7000));
+    }
+
     public static int selectTargetTwoPlayer() {
         int player1 = 0;
         int player2 = 0;
+        int golden = 0;
         for(Target t : GameState.getCiblesActives()) {
             if(t.getPlayerNumber() == 0) {
                 player1++;
             } else if(t.getPlayerNumber() == 1){
                 player2++;
+            } else if(t.getPlayerNumber() == -1){
+                golden++;
             }
         }
-        if (player1 > player2 || GameState.getCiblesActives().isEmpty()) {
+        if (player1 > player2 || GameState.getCiblesActives().isEmpty() || (player1 == player2 && player1 == 0)) {
             return 1;
         } if (player1 < player2) {
             return 0;
@@ -67,6 +94,9 @@ public class Target extends Unit {
             Sounds.playTargetDestroyedSound();
             Board.toDestroy = this;
             GameState.removeTarget(this);
+            if(this.getPlayerNumber() == -1) {
+                initialiseGoldenTarget(super.game);
+            }
         }
         else{
             Sounds.playTargetHitSound();
@@ -78,14 +108,7 @@ public class Target extends Unit {
     }
 
     public Target clone(){
-        return new Target (this.vectDeplacement.clone(), this.imgChar, this.deplacementSpeed, this.typeDeplacement, this.basePv, getPlayerNumber());
-    }
-
-    public static Target randomMotionlessTarget() {
-        int x = GameState.getRandomNumber(100, (int) Board.tailleEcran.getWidth() - 100);
-        int y = GameState.getRandomNumber(100, (int) Board.tailleEcran.getHeight() - 100);
-        Coord pos = new Coord(x,y);
-        return new Target(new Vector(pos.clone(), pos.clone()), LoadImage.cible, 1, straightDeplacement,1, 0);
+        return new Target (this.vectDeplacement.clone(), this.imgChar, this.deplacementSpeed, this.typeDeplacement, this.basePv, getPlayerNumber(), super.game);
     }
 
     public static void spawnTarget(int x1 , int x2 , int y1 , int y2 ,GameState game){
@@ -96,12 +119,17 @@ public class Target extends Unit {
         Coord pos1 = new Coord(x,y);
         Coord pos2 = new Coord(xbis,ybis);
         //game.addTargets(new Target(new Vector(pos1.clone(), pos2.clone()), LoadImage.cible, 1, straightDeplacement,1, 0));
+        Target newTarget;
         switch(game.getGameMode().getNbKnife()) {
             case 2 :
-                game.addTargets(initialiseTarget(selectTargetTwoPlayer(), new Vector(pos1.clone(), pos2.clone())));
+                newTarget = initialiseTarget(selectTargetTwoPlayer(), new Vector(pos1.clone(), pos2.clone()));
+                newTarget.setGameState(game);
+                game.addTargets(newTarget);
                 break;
             default :
-                game.addTargets(initialiseTarget(0, new Vector(pos1.clone(), pos2.clone())));
+                newTarget = initialiseTarget(0, new Vector(pos1.clone(), pos2.clone()));
+                newTarget.setGameState(game);
+                game.addTargets(newTarget);
                 break;
         }
     }
@@ -127,7 +155,9 @@ public class Target extends Unit {
                         }
                     }
                     else{
-                        game.addTargets(Boss1.clone());
+                        Target boss = Boss1.clone();
+                        boss.setGameState(game);
+                        game.addTargets(boss);
                     }
                 }
                 break;
@@ -136,17 +166,19 @@ public class Target extends Unit {
                     switch(selectTargetTwoPlayer()){
                         case 0 : spawnTarget(100,(int) Board.tailleEcran.getWidth()/3 - 100,50, (int) Board.tailleEcran.getHeight()/2-300,game);break;
                         case 1 : spawnTarget((2*(int) Board.tailleEcran.getWidth())/3 - 100,(int) Board.tailleEcran.getWidth() - 100,50, (int) Board.tailleEcran.getHeight()/2-300,game);break;
-                        case -1 : spawnTarget((int) Board.tailleEcran.getWidth()/3,(2*(int) Board.tailleEcran.getWidth()/3)-200,50, (int) Board.tailleEcran.getHeight()/2-300,game);break;
+                        case -1 : /*spawnTarget((int) Board.tailleEcran.getWidth()/3,(2*(int) Board.tailleEcran.getWidth()/3)-200,50, (int) Board.tailleEcran.getHeight()/2-300,game);*/
+                            //initialiseGoldenTarget(game);
+                            break;
                     }
                 }
                 break;
         }
     }
 
-    public static Target defaultTarget = new Target(new Vector(new Coord((int)Board.tailleEcran.getWidth(),0), new Coord(0,0)), LoadImage.cible, 1, straightDeplacement, 1, 0);
-    public static Target blueTarget = new Target(new Vector(new Coord((int)Board.tailleEcran.getWidth(),0), new Coord(0,0)), LoadImage.blueTarget, 1, straightDeplacement, 1, 1); //cible pour le second joueur
-    public static Target goldTarget = new Target(new Vector(new Coord((int)Board.tailleEcran.getWidth(),0), new Coord(0,0)), LoadImage.goldenTarget, 1, straightDeplacement, 1, -1); //cible pour les deux joueurs
-    public static Target Boss1 = new Target(new Vector(new Coord(200, 200), new Coord(1300, 400)),LoadImage.imgBOSS1,8,Unit.upperCurvedDeplacement , 3, -1);
+    public static Target defaultTarget = new Target(new Vector(new Coord((int)Board.tailleEcran.getWidth(),0), new Coord(0,0)), LoadImage.cible, 1, straightDeplacement, 1, 0, null);
+    public static Target blueTarget = new Target(new Vector(new Coord((int)Board.tailleEcran.getWidth(),0), new Coord(0,0)), LoadImage.blueTarget, 1, straightDeplacement, 1, 1, null); //cible pour le second joueur
+    public static Target goldTarget = new Target(new Vector(new Coord((int)Board.tailleEcran.getWidth(),0), new Coord(0,0)), LoadImage.goldenTarget, 1, straightDeplacement, 1, -1, null); //cible pour les deux joueurs
+    public static Target Boss1 = new Target(new Vector(new Coord(200, 200), new Coord(1300, 400)),LoadImage.imgBOSS1,8,Unit.upperCurvedDeplacement , 3, -1, null);
 //  public static Target Boss2 = new Target(null,LoadImage.imgBOSS1,3,Unit.curvedDeplacement);
 //  public static Target Boss3 = new Target(null,LoadImage.imgBOSS1,2,Unit.curvedDeplacement);
 }

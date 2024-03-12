@@ -155,11 +155,13 @@ public class GameState {
         ciblesActives = new ArrayList<Target>();
         switch(mode.getNbKnife()) {
             case 1 :
-                couteauxActifs.add(new Knife(mode.getOriginsVect()[0].clone(), LoadImage.couteau, 2, 2, 0));
+
+                couteauxActifs.add(new Knife(mode.getOriginsVect()[0].clone(), LoadImage.couteau, 2, 2, 0, this));
                 break;
             case 2 :
-                couteauxActifs.add(new Knife(mode.getOriginsVect()[0].clone(), LoadImage.redKnife, 2, 2, 0));
-                couteauxActifs.add(new Knife(mode.getOriginsVect()[1].clone(), LoadImage.blueKnife, 2, 2, 1));
+                couteauxActifs.add(new Knife(mode.getOriginsVect()[0].clone(), LoadImage.redKnife, 2, 2, 0, this));
+                couteauxActifs.add(new Knife(mode.getOriginsVect()[1].clone(), LoadImage.blueKnife, 2, 2, 1, this));
+                Target.initialiseGoldenTarget(this);
                 break;
         }
         switch(mode) { // permet de définir les cibles
@@ -204,7 +206,7 @@ public class GameState {
         for(int i = 0; i < couteauxActifs.size(); i++) {
             //déplace les couteaux (mise à jour des coord)
             couteauxActifs.get(i).addRotation();
-            couteauxActifs.get(i).deplacementBezier(this);
+            couteauxActifs.get(i).deplacementBezier();
             //couteauxActifs.get(i).deplacementBezier(this);
             for(int j = 0; j < ciblesActives.size(); j++) {
                 //vérifie les collisions couteau/cible
@@ -212,7 +214,7 @@ public class GameState {
                     CollisionCouteauCible(couteauxActifs.get(i) , ciblesActives.get(j));
                     ciblesActives.get(j).targetCollision();
                     j--;
-                    couteauxActifs.get(i).knifeCollision(this);
+                    couteauxActifs.get(i).knifeCollision();
                 }
             }
             for(int j = 0; j < couteauxActifs.size(); j++) {
@@ -220,15 +222,15 @@ public class GameState {
                 if(Unit.collision(couteauxActifs.get(i), couteauxActifs.get(j), this)
                         && !(couteauxActifs.get(i).isRotating()) && !(couteauxActifs.get(j).isRotating())){
                     if(i!=j){
-                        couteauxActifs.get(i).knifeCollision(this);
-                        couteauxActifs.get(j).knifeCollision(this);
+                        couteauxActifs.get(i).knifeCollision();
+                        couteauxActifs.get(j).knifeCollision();
                     }
                 }
             }
         }
         for(int i = 0; i < ciblesActives.size(); i++) {
             //déplace les cibles
-            ciblesActives.get(i).deplacementBezier(this);
+            ciblesActives.get(i).deplacementBezier();
         }
         Target.newTargets(this);
     }

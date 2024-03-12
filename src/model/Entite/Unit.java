@@ -18,15 +18,17 @@ public abstract class Unit {
     private final int playerNumber;
     protected Hitbox hitbox;
     protected Coord actualPos;
+    protected GameState game;
     public static final int straightDeplacement = 0;
     public static final int upperCurvedDeplacement = 1;
     public static final int lowerCurvedDeplacement = 2;
     
-    public Unit(Vector v, LoadImage img, int vitesse, int typeDeplacement, int player){
+    public Unit(Vector v, LoadImage img, int vitesse, int typeDeplacement, int player, GameState game){
         vectDeplacement=v;
         imgChar=img;
         deplacementSpeed=vitesse;
         playerNumber = player;
+        this.game = game;
         this.typeDeplacement = typeDeplacement;
         actualPos = (vectDeplacement != null) ? vectDeplacement.getOrigine().clone() : null;
         hitbox = new Hitbox(this);
@@ -67,6 +69,7 @@ public abstract class Unit {
     public int getPlayerNumber(){
         return playerNumber;
     }
+    public void setGameState(GameState game) { this.game = game; }
 
     public Hitbox getHitbox() {
         return hitbox;
@@ -104,7 +107,7 @@ public abstract class Unit {
         return Math.sqrt(Math.pow((b.getX() - a.getX()), 2) + Math.pow((b.getY() - a.getY()), 2));
     }
 
-    public void deplacementBezier(GameState game) {
+    public void deplacementBezier() {
         if (vectDeplacement != null && deplacementSpeed > 0) {
             if(!initialiazed) {
                 progression = 0;
