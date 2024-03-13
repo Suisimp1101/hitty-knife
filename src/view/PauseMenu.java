@@ -1,62 +1,102 @@
 package src.view;
 
 import javax.swing.*;
+
 import java.awt.*;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 
 public class PauseMenu extends JPanel {
     private Board board;
-    private JButton resumeButton;
-    private JButton menuButton;
-    private JButton exitButton;
+    private JLabel resumeLabel;
+    private JLabel menuLabel;
+    private JLabel exitLabel;
 
     public PauseMenu(Board board) {
         this.board = board;
 
-        // Load button icons
-        ImageIcon resumeIcon = new ImageIcon(LoadImage.erreur.getSprite());
-        ImageIcon menuIcon = new ImageIcon(LoadImage.erreur.getSprite());
-        ImageIcon exitIcon = new ImageIcon(LoadImage.erreur.getSprite());
+        ImageIcon resumeIcon = new ImageIcon(LoadImage.resumeButton.getSprite());
+        ImageIcon menuIcon = new ImageIcon(LoadImage.menuButton.getSprite());
+        ImageIcon exitIcon = new ImageIcon(LoadImage.exitButton.getSprite());
+        ImageIcon selectedResumeIcon = new ImageIcon(LoadImage.selectedResumeButton.getSprite());
+        ImageIcon selectedMenuIcon = new ImageIcon(LoadImage.selectedMenuButton.getSprite());
+        ImageIcon selectedExitIcon = new ImageIcon(LoadImage.selectedExitButton.getSprite());
 
-        // Create buttons with icons
-        resumeButton = new JButton(resumeIcon);
-        menuButton = new JButton(menuIcon);
-        exitButton = new JButton(exitIcon);
 
-        // Set fixed sizes for buttons
-        Dimension buttonSize = new Dimension(100, 100);
-        resumeButton.setPreferredSize(buttonSize);
-        menuButton.setPreferredSize(buttonSize);
-        exitButton.setPreferredSize(buttonSize);
+        resumeLabel = new JLabel(resumeIcon);
+        menuLabel = new JLabel(menuIcon);
+        exitLabel = new JLabel(exitIcon);
 
-        // Set layout to GridLayout to position buttons
-        setLayout(new GridLayout(3, 1, 10, 10)); // 2 rows, 1 column, with 10px spacing
+        int width = (int)Board.tailleEcran.getWidth();
+        int height = (int)Board.tailleEcran.getHeight();
 
-        add(resumeButton);
-        add(menuButton);
-        add(exitButton);
 
-        resumeButton.addActionListener(new ActionListener() {
+        setLayout(null);
+        setPreferredSize(new Dimension(width, height));
+        setOpaque(false);
+        setVisible(true);
+
+        resumeLabel.setBounds(width/2-100, height/2 + 25, 200, 46);
+        resumeLabel.setVisible(true);
+        menuLabel.setBounds(width/2-100, height/2 + 100, 200, 46);
+        menuLabel.setVisible(true);
+        exitLabel.setBounds(width/2-100, height/2 + 175, 200, 46);
+        exitLabel.setVisible(true);
+
+        add(resumeLabel);
+        add(menuLabel);
+        add(exitLabel);
+
+        resumeLabel.addMouseListener(new MouseAdapter() {
             @Override
-            public void actionPerformed(ActionEvent e) {
+            public void mouseClicked(MouseEvent e) {
                 resumeGame();
             }
-        });
 
-        menuButton.addActionListener(new ActionListener() {
             @Override
-            public void actionPerformed(ActionEvent e) {
+            public void mouseEntered(MouseEvent e) {
+                resumeLabel.setIcon(selectedResumeIcon);
+            }
+
+            @Override
+            public void mouseExited(MouseEvent e) {
+                resumeLabel.setIcon(resumeIcon);
+            }
+        });        
+
+        menuLabel.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent e) {
                 backToMenu();
             }
-        });
 
-        exitButton.addActionListener(new ActionListener() {
             @Override
-            public void actionPerformed(ActionEvent e) {
+            public void mouseEntered(MouseEvent e) {
+                menuLabel.setIcon(selectedMenuIcon);
+            }
+
+            @Override
+            public void mouseExited(MouseEvent e) {
+                menuLabel.setIcon(menuIcon);
+            }
+        });     
+
+        exitLabel.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent e) {
                 exitGame();
             }
-        });
+
+            @Override
+            public void mouseEntered(MouseEvent e) {
+                exitLabel.setIcon(selectedExitIcon);
+            }
+
+            @Override
+            public void mouseExited(MouseEvent e) {
+                exitLabel.setIcon(exitIcon);
+            }
+        });     
     }
 
     private void resumeGame() {
