@@ -71,4 +71,10 @@ public class LoadImage {
     public static LoadImage imgBOSS1 = new LoadImage("src/ressources/boss1.png", 200, 200);
     public static LoadImage imgHeart = new LoadImage("src/ressources/coeur.png", -1, -1);
     public static LoadImage endMenu = new LoadImage("src/ressources/endscreen.jpg", 1920, 1080);
+    public static LoadImage resumeButton = new LoadImage("src/ressources/Buttons/Resume.png", 188, 46);
+    public static LoadImage selectedResumeButton = new LoadImage("src/ressources/Buttons/selectedResume.png", 216, 46);
+    public static LoadImage menuButton = new LoadImage("src/ressources/Buttons/Menu.png", 120, 46);
+    public static LoadImage selectedMenuButton = new LoadImage("src/ressources/Buttons/selectedMenu.png", 148, 46);
+    public static LoadImage exitButton = new LoadImage("src/ressources/Buttons/Exit.png", 120, 46);
+    public static LoadImage selectedExitButton = new LoadImage("src/ressources/Buttons/selectedExit.png", 148, 46);
 }

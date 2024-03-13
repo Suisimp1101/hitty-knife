@@ -112,7 +112,7 @@ public class SelectionMenu extends JPanel {
         followMode.setBounds(width/10 + 1200, height/2 - 125, 350, 250);
         add(followMode);
 
-        selectionText = new JLabel("Ne pas choisir le dernier mode");
+        selectionText = new JLabel("Choisissez le mode de jeu (Seuls les modes solo et V.S sont actuellement disponibles)");
         selectionText.setForeground(Color.WHITE);
         selectionText.setBounds(400, 100, 2000, 40);
         selectionText.setFont(font.deriveFont(Font.PLAIN, 30f));

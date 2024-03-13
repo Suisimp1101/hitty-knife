@@ -7,6 +7,8 @@ import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.Image;
 import java.awt.Toolkit;
+import java.awt.event.KeyAdapter;
+import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import java.awt.image.BufferedImage;
 import java.lang.reflect.Executable;
@@ -37,7 +39,19 @@ public class Board extends JPanel{
     private int frameRate = 5;
     int countdownFrameRate = 0;
     boolean slow = false;
+    boolean stopped = false;
     Image animation = Toolkit.getDefaultToolkit().createImage("src/ressources/TargetDestroyed.gif");
+    private boolean paused = false;
+    private PauseMenu pauseMenu;
+
+    private KeyListener keyListener = new KeyAdapter() {
+        @Override
+        public void keyPressed(KeyEvent e) {
+            if (e.getKeyCode() == KeyEvent.VK_ESCAPE) {
+                togglePause();
+            }
+        }
+    };
 
     public Board(GameMode mode){
         try{
@@ -81,26 +95,69 @@ public class Board extends JPanel{
                  */
                 break;
         }
+
+        pauseMenu = new PauseMenu(this);
+        pauseMenu.setVisible(false);
+        addKeyListener(keyListener);
+        add(pauseMenu);
+
     }
 
     public void update() {
         new Timer().schedule(new TimerTask() {
           public void run() {
             countdownFrameRate++;
-            if ((slow && countdownFrameRate%3 == 0) || !slow){
+            if (!stopped && ((slow && countdownFrameRate % 3 == 0) || !slow)){
                 repaint();
                 game.update();
                 if(game.getFinished()){
                     endgame();
                     this.cancel();
                 }
-            } else if ((slow && countdownFrameRate%2 == 0) || !slow){
+            } else if (!stopped && ((slow && countdownFrameRate % 2 == 0) || !slow)){
                 repaint();
                 game.partielUpdate();
             }
           }
          }, 0, frameRate);
-      }
+    }
+
+    private void togglePause() {
+        if (paused) {
+            resumeGame();
+        } else {
+            pauseGame();
+        }
+    }
+
+    private void pauseGame() {
+        Sounds.playPauseSound();
+        paused = true;
+        pauseMenu.setVisible(true);
+        stopped = true;
+        repaint();
+    }
+
+    void resumeGame() {
+        paused = false;
+        pauseMenu.setVisible(false);
+        stopped = false;
+        repaint();
+    }
+    
+    void backToMenu() {
+        Sounds.stopLevel1Sound();
+        Window frame = (Window) SwingUtilities.windowForComponent(this);
+        frame.getContentPane().remove(this);
+        StartMenu startMenu = new StartMenu(frame.getWidth(), frame.getHeight());
+        frame.add(startMenu);
+        startMenu.requestFocusInWindow();
+        frame.validate();
+    }
+
+    public void exitGame() {
+        System.exit(0);
+    }
 
     public void endgame(){
         this.setVisible(false);
@@ -116,6 +173,7 @@ public class Board extends JPanel{
 
     @Override
     public void paintComponent(Graphics g){
+        super.paintComponent(g);
         g.setColor(Color.WHITE);
         ((Graphics2D)g).fill(getBounds());
         g.drawImage(LoadImage.background1.getSprite(), 0, 0, null);
@@ -126,6 +184,13 @@ public class Board extends JPanel{
 
         g.drawOval(Unit.point.getX()-10, Unit.point.getY()-10, 20, 20); //debug Bezier
         g.drawOval(Knife.point.getX()-10, Knife.point.getY()-10, 20, 20); //debug Bezier Knife
+
+        if (paused) {
+            Graphics2D g2d = (Graphics2D) g.create();
+            g2d.setColor(new Color(0, 0, 0, 128)); // Semi-transparent black
+            g2d.fillRect(0, 0, getWidth(), getHeight());
+            g2d.dispose();
+        }        
     }
 
 

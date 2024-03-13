@@ -14,10 +14,10 @@ import src.model.GameMode;
 import src.model.GameState;
 
 public class EndMenu extends JPanel{
-    private final ImageIcon retryIcon = new ImageIcon("src/ressources/retry.png");
-    private final ImageIcon retrySelectedIcon = new ImageIcon("src/ressources/retry.png");
-    private final ImageIcon menuIcon = new ImageIcon("src/ressources/erreur.png");
-    private final ImageIcon menuSelectedIcon = new ImageIcon("src/ressources/erreur.png");
+    private final ImageIcon retryIcon = new ImageIcon("src/ressources/Buttons/Retry.png");
+    private final ImageIcon retrySelectedIcon = new ImageIcon("src/ressources/Buttons/selectedRetry.png");
+    private final ImageIcon menuIcon = new ImageIcon("src/ressources/Buttons/Menu.png");
+    private final ImageIcon menuSelectedIcon = new ImageIcon("src/ressources/Buttons/selectedMenu.png");
     private final ImageIcon exitIcon = new ImageIcon("src/ressources/Buttons/exit.png");
     private final ImageIcon exitSelectedIcon = new ImageIcon("src/ressources/Buttons/selectedExit.png");
 
@@ -35,6 +35,8 @@ public class EndMenu extends JPanel{
         retry.addMouseListener(new MouseAdapter() {
             @Override
             public void mouseClicked(MouseEvent e) {
+                Sounds.playSelectedSound();
+                Sounds.playLevelOneSound();
                 initializeGame(game.getGameMode());
             }
 
@@ -90,7 +92,7 @@ public class EndMenu extends JPanel{
         });  
 
 
-        retry.setBounds(width/2-100, height/2 + 100, 74, 23);
+        retry.setBounds(width/2-100, height/2 + 100, 91, 23);
         retry.setVisible(true);
         add(retry);
 
