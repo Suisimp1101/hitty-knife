@@ -1,6 +1,7 @@
 package src.model.Entite;
 
 import src.model.Coord;
+import src.model.GameMode;
 import src.model.GameState;
 import src.model.Vector;
 import src.view.Board;
@@ -94,7 +95,7 @@ public class Target extends Unit {
             Sounds.playTargetDestroyedSound();
             Board.toDestroy = this;
             GameState.removeTarget(this);
-            if(this.getPlayerNumber() == -1) {
+            if(this.getPlayerNumber() == -1 && game.getGameMode()!= GameMode.COOP) {
                 initialiseGoldenTarget(super.game);
             }
         }
@@ -120,17 +121,23 @@ public class Target extends Unit {
         Coord pos2 = new Coord(xbis,ybis);
         //game.addTargets(new Target(new Vector(pos1.clone(), pos2.clone()), LoadImage.cible, 1, straightDeplacement,1, 0));
         Target newTarget;
-        switch(game.getGameMode().getNbKnife()) {
-            case 2 :
+        switch(game.getGameMode()) {
+            case VERSUS :
                 newTarget = initialiseTarget(selectTargetTwoPlayer(), new Vector(pos1.clone(), pos2.clone()));
                 newTarget.setGameState(game);
                 game.addTargets(newTarget);
                 break;
-            default :
+            case SOLO :
                 newTarget = initialiseTarget(0, new Vector(pos1.clone(), pos2.clone()));
                 newTarget.setGameState(game);
                 game.addTargets(newTarget);
                 break;
+            case COOP :
+                newTarget = initialiseTarget(-1, new Vector(pos1.clone(), pos2.clone()));
+                newTarget.setGameState(game);
+                game.addTargets(newTarget);
+                break;
+                //Rajouter le mode FOLLOW
         }
     }
 
@@ -172,6 +179,12 @@ public class Target extends Unit {
                     }
                 }
                 break;
+            case COOP :
+                if(game.getCiblesActives().size()<1){
+                    spawnTarget(100,(int) Board.tailleEcran.getWidth() - 100,50, (int) Board.tailleEcran.getHeight()/2-300,game);
+                }
+                break;
+                //Rajouter mode FOLLOW
         }
     }
 

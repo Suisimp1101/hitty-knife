@@ -153,37 +153,22 @@ public class GameState {
         }
         couteauxActifs = new ArrayList<Knife>();
         ciblesActives = new ArrayList<Target>();
-        switch(mode.getNbKnife()) {
-            case 1 :
-
-                couteauxActifs.add(new Knife(mode.getOriginsVect()[0].clone(), LoadImage.couteau, 2, 2, 0, this));
-                break;
-            case 2 :
-                couteauxActifs.add(new Knife(mode.getOriginsVect()[0].clone(), LoadImage.redKnife, 2, 2, 0, this));
-                couteauxActifs.add(new Knife(mode.getOriginsVect()[1].clone(), LoadImage.blueKnife, 2, 2, 1, this));
-                Target.initialiseGoldenTarget(this);
-                break;
-        }
         switch(mode) { // permet de définir les cibles
             case SOLO :
                 level = 0;
+                couteauxActifs.add(new Knife(mode.getOriginsVect()[0].clone(), LoadImage.couteau, 2, 2, 0, this));
                 break;
 
             case COOP :
-                //Pas encore implémenter
-                /*
-                 * Idées d'implémentations (seulement pour le GameState) :
-                 * Doit pouvoir contenir 2 listes de couteaux et 2 listes de cibles (respectives aux joueurs)
-                 */
+                level = 0;
+                couteauxActifs.add(new Knife(mode.getOriginsVect()[0].clone(), LoadImage.redKnife, 2, 2, 0, this));
+                couteauxActifs.add(new Knife(mode.getOriginsVect()[1].clone(), LoadImage.blueKnife, 2, 2, 1, this));
                 break;
 
             case VERSUS :
-                //Pas encore implémenter
-                /*
-                 * Idées d'implémentations (seulement pour le GameState) :
-                 * Doit pouvoir contenir 2 listes de couteaux et 2 listes de cibles (respectives aux joueurs)
-                 * Système de points différent du jeu solo
-                 */
+                couteauxActifs.add(new Knife(mode.getOriginsVect()[0].clone(), LoadImage.redKnife, 2, 2, 0, this));
+                couteauxActifs.add(new Knife(mode.getOriginsVect()[1].clone(), LoadImage.blueKnife, 2, 2, 1, this));
+                Target.initialiseGoldenTarget(this);
                 break;
 
             case FOLLOWMODE :
@@ -210,7 +195,7 @@ public class GameState {
             //couteauxActifs.get(i).deplacementBezier(this);
             for(int j = 0; j < ciblesActives.size(); j++) {
                 //vérifie les collisions couteau/cible
-                if(Unit.collision(couteauxActifs.get(i), ciblesActives.get(j), this)){
+                if(Unit.collision(couteauxActifs.get(i), ciblesActives.get(j))){
                     CollisionCouteauCible(couteauxActifs.get(i) , ciblesActives.get(j));
                     ciblesActives.get(j).targetCollision();
                     j--;
@@ -219,7 +204,7 @@ public class GameState {
             }
             for(int j = 0; j < couteauxActifs.size(); j++) {
                 //vérifie les collisions couteau/couteau
-                if(Unit.collision(couteauxActifs.get(i), couteauxActifs.get(j), this)
+                if(Unit.collision(couteauxActifs.get(i), couteauxActifs.get(j))
                         && !(couteauxActifs.get(i).isRotating()) && !(couteauxActifs.get(j).isRotating())){
                     if(i!=j){
                         couteauxActifs.get(i).knifeCollision();
@@ -262,6 +247,11 @@ public class GameState {
                 this.setCombo(0, k.getPlayerNumber());
                 this.setScore(this.getScore()[k.getPlayerNumber()] - 2, k.getPlayerNumber());
             }
+            break;
+            case COOP :
+                this.setCombo(this.getCombo()[k.getPlayerNumber()]+1, k.getPlayerNumber());
+                this.setScore(this.getCombo()[k.getPlayerNumber()]*10 + this.getScore()[k.getPlayerNumber()], k.getPlayerNumber());
+                break;
         }
     }
     

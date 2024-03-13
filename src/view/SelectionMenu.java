@@ -69,8 +69,10 @@ public class SelectionMenu extends JPanel {
         coop.setVisible(true);
         coop.addMouseListener(new MouseAdapter() {
             public void mouseClicked(MouseEvent e) {
-                System.exit(0); //pour le moment ferme le jeu étant donnée que le mode n'est pas implémenté
                 initializeGame(GameMode.COOP);
+                Sounds.stopModeSound();
+                Sounds.playSelectedSound();
+                Sounds.playTwoPlayersSound();
             }
         });
 
