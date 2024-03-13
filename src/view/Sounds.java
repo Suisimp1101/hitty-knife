@@ -5,7 +5,7 @@ import java.io.IOException;
 import javax.sound.sampled.*;
 
 public class Sounds {
-    private static Clip Start, Mode, LevelOne, TwoPlayers, Selected, KnifeThrow, KnifeThrow2, TargetHit, TargetDestroyed;
+    private static Clip Start, Mode, LevelOne, TwoPlayers, Selected, KnifeThrow, KnifeThrow2, TargetHit, TargetDestroyed, Pause;
     private Sounds() {}
 
     public static final Sounds SOUND = new Sounds();
@@ -174,6 +174,23 @@ public class Sounds {
             if(Selected.getMicrosecondLength() == Selected.getMicrosecondPosition()){
                 Selected.stop();
                 Selected.close();
+            }
+        } catch (LineUnavailableException | UnsupportedAudioFileException | IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public static void playPauseSound(){
+        try {
+            File file = new File("src/ressources/Sounds/Pause.wav");
+            AudioInputStream audioStream = AudioSystem.getAudioInputStream(file);
+            Pause = AudioSystem.getClip();
+
+            Pause.open(audioStream);
+            Pause.start();
+            if(Pause.getMicrosecondLength() == Pause.getMicrosecondPosition()){
+                Pause.stop();
+                Pause.close();
             }
         } catch (LineUnavailableException | UnsupportedAudioFileException | IOException e) {
             e.printStackTrace();
