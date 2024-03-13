@@ -57,11 +57,12 @@ public class Board extends JPanel{
                 break;
 
             case COOP :
-                //Pas encore implémenter
-                /*
-                 * Idées d'implémentations (seulement pour le Board) :
-                 * Doit contenir un nouveau controller, pouvant controler 2 couteaux
-                 */
+                game = new GameState(mode);
+                this.update();
+                controller = new TwoPlayerController(game);
+                this.addKeyListener(controller);
+                this.setFocusable(true); // Ensure the board is focusable
+                this.requestFocusInWindow(); // Request focus for the board to receive key events
                 break;
 
             case VERSUS :

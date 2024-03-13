@@ -69,8 +69,10 @@ public class SelectionMenu extends JPanel {
         coop.setVisible(true);
         coop.addMouseListener(new MouseAdapter() {
             public void mouseClicked(MouseEvent e) {
-                System.exit(0); //pour le moment ferme le jeu étant donnée que le mode n'est pas implémenté
                 initializeGame(GameMode.COOP);
+                Sounds.stopModeSound();
+                Sounds.playSelectedSound();
+                Sounds.playTwoPlayersSound();
             }
         });
 
@@ -110,7 +112,7 @@ public class SelectionMenu extends JPanel {
         followMode.setBounds(width/10 + 1200, height/2 - 125, 350, 250);
         add(followMode);
 
-        selectionText = new JLabel("Choisissez le mode de jeu (Seul le solo est actuellement disponible)");
+        selectionText = new JLabel("Ne pas choisir le dernier mode");
         selectionText.setForeground(Color.WHITE);
         selectionText.setBounds(400, 100, 2000, 40);
         selectionText.setFont(font.deriveFont(Font.PLAIN, 30f));

@@ -12,7 +12,7 @@ import src.view.Window;
  *      - FollowMode -> le couteau suit la souris
  */
 public enum GameMode {
-    SOLO(1, 3), COOP(2, 3), VERSUS(2, 3), FOLLOWMODE(1, 3);
+    SOLO(1, 3), COOP(2, 6), VERSUS(2, 3), FOLLOWMODE(1, 3);
     private int nbKnife;
     private int lives;
     private Vector[] OriginVect;

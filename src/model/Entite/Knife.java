@@ -185,6 +185,14 @@ public class Knife extends Unit{
                     return;
                 } else if (knifeOut()){
                     game.setLives(this.getPlayerNumber(),game.getLives(this.getPlayerNumber())-1);
+                    if(game.getGameMode()==GameMode.COOP){
+                        if(this.getPlayerNumber()==0){
+                            game.setLives(1,game.getLives(this.getPlayerNumber()));
+                        }
+                        else{
+                            game.setLives(0,game.getLives(this.getPlayerNumber()));
+                        }
+                    }
                     game.setCombo(0, this.getPlayerNumber());
         
                     if(game.getLives(this.getPlayerNumber())>0){
