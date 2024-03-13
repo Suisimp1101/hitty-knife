@@ -1,5 +1,7 @@
 package src.model.Entite;
 
+import java.awt.Rectangle;
+import java.awt.geom.Rectangle2D;
 import java.util.ArrayList;
 
 import src.model.Coord;
@@ -84,6 +86,28 @@ public class Knife extends Unit{
         vectDeplacement = new Vector(this.getActualPos(), pointe);
         initialiazed = false;
     } 
+
+    /*
+     * return true if all the image of the knife is out of the bounds of the screen 
+     */
+    public boolean knifeOut(){
+        Rectangle2D bordure = this.hitbox.getContenu().getBounds2D();
+        double x1 = bordure.getX();
+        double x2 = bordure.getX() + bordure.getWidth();
+        double y1 = bordure.getY();
+        double y2 = bordure.getY()+bordure.getHeight();
+        if (x1 > Board.tailleEcran.getWidth() && x2 > Board.tailleEcran.getWidth()){
+            return true;
+        } else if (y1 > Board.tailleEcran.getHeight() && y1 > Board.tailleEcran.getHeight()) {
+            return true;
+        } else if (x1 < 0 && x2 < 0){
+            return true;
+        } else if (y1<0 && y2<0){
+            return true;
+        } else {
+            return false;
+        }
+    }
     
     public static Coord point = new Coord(0,0); //debug
     @Override
@@ -159,7 +183,7 @@ public class Knife extends Unit{
                     vectDeplacement = vectDeplacement.getVecteurInverse();
                     initialiazed = false;
                     return;
-                } else if (actualPos.getX() > Board.tailleEcran.getWidth() || actualPos.getY() > Board.tailleEcran.getHeight() || actualPos.getX() < 0 || actualPos.getY() < 0){
+                } else if (knifeOut()){
                     game.setLives(this.getPlayerNumber(),game.getLives(this.getPlayerNumber())-1);
                     game.setCombo(0, this.getPlayerNumber());
         
