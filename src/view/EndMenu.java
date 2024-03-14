@@ -36,8 +36,24 @@ public class EndMenu extends JPanel{
             @Override
             public void mouseClicked(MouseEvent e) {
                 Sounds.playSelectedSound();
-                Sounds.playLevelOneSound();
                 initializeGame(game.getGameMode());
+                switch(game.getGameMode()){
+                    case SOLO:
+                        Sounds.playLevelOneSound();;
+                        break;
+        
+                    case COOP:
+                        Sounds.playTwoPlayersSound();
+                        break;
+                    
+                    case VERSUS:
+                        Sounds.playTwoPlayersSound();
+                        break;
+                    
+                    case FOLLOWMODE:
+                        Sounds.playLevelOneSound();
+                        break;
+                }
             }
 
             @Override
