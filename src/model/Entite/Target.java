@@ -96,7 +96,7 @@ public class Target extends Unit {
         if(this.pv==0){
             Sounds.playTargetDestroyedSound();
             Board.toDestroy = this;
-            GameState.removeTarget(this);
+            game.removeTarget(this);
             if(this.getPlayerNumber() == -1) {
                 initialiseGoldenTarget(super.game);
             }

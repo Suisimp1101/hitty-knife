@@ -161,7 +161,7 @@ public class Board extends JPanel{
                         } 
                         toDestroy = null;
                         threadAlive = false;
-                        try{sleep(1000);} catch (Exception e){}
+                        try{sleep(1000);} catch (Exception e){System.out.println(e.getMessage());}
                         slow = false;
                     }
                 }.start();

@@ -184,8 +184,8 @@ public abstract class Unit {
         }
     }
 
-    public static boolean collision(Unit c,Unit d){
-        return(c.getHitbox().getContenu().intersects(d.getHitbox().getContenu().getBounds2D()));
+    public boolean collision(Unit d){
+        return(this.getHitbox().getContenu().intersects(d.getHitbox().getContenu().getBounds2D()));
     }
 
     public void updatePos(GameState game){

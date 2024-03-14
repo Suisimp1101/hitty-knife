@@ -40,7 +40,7 @@ public class GameState {
      * Removes a target from the list
      * @param c : the destroyed target
      */
-    public static void removeTarget(Target c) {
+    public void removeTarget(Target c) {
         ciblesActives.remove(c);
     }
 
@@ -127,7 +127,7 @@ public class GameState {
             //couteauxActifs.get(i).deplacementBezier(this);
             for(int j = 0; j < ciblesActives.size(); j++) {
                 //vérifie les collisions couteau/cible
-                if(Unit.collision(actualPlayers[i].getKnife(), ciblesActives.get(j))){
+                if(actualPlayers[i].getKnife().collision(ciblesActives.get(j))){
                     CollisionCouteauCible(actualPlayers[i] , ciblesActives.get(j));
                     ciblesActives.get(j).targetCollision();
                     j--;
@@ -136,7 +136,7 @@ public class GameState {
             }
             for(int j = 0; j < actualPlayers.length; j++) {
                 //vérifie les collisions couteau/couteau
-                if(Unit.collision(actualPlayers[i].getKnife(), actualPlayers[j].getKnife())){
+                if(actualPlayers[i].getKnife().collision( actualPlayers[j].getKnife())){
                     if(i!=j){
                         actualPlayers[i].getKnife().knifeCollision();
                         actualPlayers[j].getKnife().knifeCollision();
