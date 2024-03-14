@@ -78,7 +78,6 @@ public class GameState {
                 Knife k2 = new Knife(mode.getOriginsVect()[1].clone(), LoadImage.blueKnife, 2, 2, 1, this);
                 actualPlayers[0].setKnife(k1);
                 actualPlayers[1].setKnife(k2);
-                Target.initialiseGoldenTarget(this);
                 break;
 
             case VERSUS :
