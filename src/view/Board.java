@@ -10,23 +10,20 @@ import java.awt.Toolkit;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
-import java.awt.image.BufferedImage;
-import java.lang.reflect.Executable;
+import java.awt.event.MouseListener;
 
-import javax.swing.ImageIcon;
-import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
 import java.util.Timer;
 import java.util.TimerTask;
 
+import src.controller.FollowModeController;
 import src.controller.SoloController;
 import src.controller.TwoPlayerController;
 import src.model.GameState;
 import src.model.GameMode;
 import src.model.Entite.Knife;
 import src.model.Entite.Target;
-import src.model.Entite.Unit;
 
 
 public class Board extends JPanel{
@@ -34,6 +31,7 @@ public class Board extends JPanel{
     public static Dimension tailleEcran = java.awt.Toolkit.getDefaultToolkit().getScreenSize();
     Font font;
     KeyListener controller;
+    MouseListener mouseController;
     boolean threadAlive = false;
     public static Target toDestroy;
     private int frameRate = 5;
@@ -89,10 +87,12 @@ public class Board extends JPanel{
                 break;
 
             case FOLLOWMODE :
-                //Pas encore implémenter
-                /*
-                 * Idées d'implémentations (seulement pour le Board) :
-                 */
+                game = new GameState(mode);
+                this.update();
+                mouseController = new FollowModeController(game);
+                this.addMouseListener(mouseController);
+                this.setFocusable(true); // Ensure the board is focusable
+                this.requestFocusInWindow(); // Request focus for the board to receive key events
                 break;
         }
 
@@ -182,8 +182,8 @@ public class Board extends JPanel{
         HUD(g);
         animationDestruction(g);
 
-        g.drawOval(Unit.point.getX()-10, Unit.point.getY()-10, 20, 20); //debug Bezier
-        g.drawOval(Knife.point.getX()-10, Knife.point.getY()-10, 20, 20); //debug Bezier Knife
+        //g.drawOval(AncestorEntity.debugPoint.getX()-10, AncestorEntity.debugPoint.getY()-10, 20, 20); //debug Bezier
+        //g.drawOval(Knife.point.getX()-10, Knife.point.getY()-10, 20, 20); //debug Bezier Knife
 
         if (paused) {
             Graphics2D g2d = (Graphics2D) g.create();

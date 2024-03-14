@@ -4,6 +4,9 @@ import java.awt.event.KeyListener;
 import src.model.GameState;
 import src.view.Sounds;
 
+/*
+ * Controller pour les mode Coop et Versus, permet de lancer les couteaux en une pression sur 'a' ou 'p'
+*/
 public class TwoPlayerController implements KeyListener{
     GameState game;
 
@@ -16,15 +19,15 @@ public class TwoPlayerController implements KeyListener{
 
     @Override
     public void keyPressed(KeyEvent e) {
-        if(e.getKeyCode() == KeyEvent.VK_A && GameState.getCouteauActif().get(0).isRotating()){
-            if (GameState.getCouteauActif().size()>0){
+        if(e.getKeyCode() == KeyEvent.VK_A && game.getCouteauActif().get(0).isRotating()){
+            if (!game.getCouteauActif().isEmpty()){
                 Sounds.playKnifeThrowSound();
-                GameState.getCouteauActif().get(0).launchKnife();
+                game.getCouteauActif().get(0).launchKnife();
             }
-        } else if(e.getKeyCode() == KeyEvent.VK_P && GameState.getCouteauActif().get(1).isRotating()){
-            if (GameState.getCouteauActif().size()>0){
+        } else if(e.getKeyCode() == KeyEvent.VK_P && game.getCouteauActif().get(1).isRotating()){
+            if (!game.getCouteauActif().isEmpty()){
                 Sounds.playKnifeThrow2Sound();
-                GameState.getCouteauActif().get(1).launchKnife();
+                game.getCouteauActif().get(1).launchKnife();
             }
         }
     }

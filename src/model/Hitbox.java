@@ -1,18 +1,16 @@
 package src.model;
-import java.awt.Point;
 import java.awt.Polygon;
 import java.awt.image.BufferedImage;
 import java.util.ArrayList;
 
-import src.model.Entite.Unit;
-import src.view.LoadImage;
+import src.model.Entite.AncestorEntity;
 
 
 public class Hitbox {
     Polygon contenu = new Polygon();
     ArrayList<Coord> listPoint = new ArrayList<>();
 
-    public Hitbox(Unit obj){
+    public Hitbox(AncestorEntity obj){
         BufferedImage img = obj.getImgChar().getSprite();
         int minX = Integer.MAX_VALUE;
         int maxX = Integer.MIN_VALUE;
