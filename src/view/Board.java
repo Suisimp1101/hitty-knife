@@ -15,12 +15,15 @@ import javax.swing.ImageIcon;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
+import javax.swing.text.PlainDocument;
+
 import java.util.Timer;
 import java.util.TimerTask;
 
 import src.controller.SoloController;
 import src.controller.TwoPlayerController;
 import src.model.GameState;
+import src.model.Players;
 import src.model.GameMode;
 import src.model.Entite.Knife;
 import src.model.Entite.Target;
@@ -132,7 +135,8 @@ public class Board extends JPanel{
      * fonction s'occupant de draw le couteau 
      */
     public void drawCut(Graphics g){
-        for(Knife c : game.getCouteauActif()) {
+        for(Players p : game.getPlayers()) {
+            Knife c = p.getKnife();
             g.setColor(Color.BLACK);
             //((Graphics2D)g).draw(c.getHitbox().getContenu());
             g.drawImage(LoadImage.rotate(c.getImgChar().getSprite(), c.getActualRotation()), c.getActualPos().getX(), c.getActualPos().getY(), null);
@@ -183,10 +187,10 @@ public class Board extends JPanel{
         int yLives = 1010;
         int yScore = 30;
         int yCombo = 50;
-        for (int i=0; i<game.getCouteauActif().size(); i++){
+        for (int i=0; i<game.getPlayers().length; i++){
             // draw life (number of knife)
             xCut = game.getGameMode().getOriginsVect()[i].getOrigine().getX();
-            for (int j=0; j<game.getLives(i); j++){
+            for (int j=0; j<game.getPlayers()[i].getLives(); j++){
                 g.drawImage(LoadImage.lifeKnife.getSprite(), xCut, yLives, null);
                 xCut+=LoadImage.imgHeart.getSprite().getWidth();
             }
@@ -196,12 +200,12 @@ public class Board extends JPanel{
             // draw score
             g.setColor(Color.BLACK);
             g.setFont(font);
-            String score = "Score : "+game.getScore()[i];
+            String score = "Score : "+ game.getPlayers()[i].getScore();
             g.drawString(score, xCut, yScore);
 
 
             // draw combo
-            String combo = "Combo : "+game.getCombo()[i];
+            String combo = "Combo : "+game.getPlayers()[i].getCombo();
             g.drawString(combo, xCut, yCombo);
 
         }

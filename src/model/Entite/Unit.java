@@ -4,14 +4,14 @@ import java.util.ArrayList;
 
 import src.model.Coord;
 import src.model.Hitbox;
-import src.model.Vector;
+import src.model.Straight;
 import src.model.GameState;
 import src.view.Board;
 import src.view.LoadImage;
 
 
 public abstract class Unit {
-    protected Vector vectDeplacement;
+    protected Straight vectDeplacement;
     protected LoadImage imgChar;
     protected int deplacementSpeed;
     protected int typeDeplacement;
@@ -23,7 +23,7 @@ public abstract class Unit {
     public static final int upperCurvedDeplacement = 1;
     public static final int lowerCurvedDeplacement = 2;
     
-    public Unit(Vector v, LoadImage img, int vitesse, int typeDeplacement, int player, GameState game){
+    public Unit(Straight v, LoadImage img, int vitesse, int typeDeplacement, int player, GameState game){
         vectDeplacement=v;
         imgChar=img;
         deplacementSpeed=vitesse;
@@ -34,11 +34,11 @@ public abstract class Unit {
         hitbox = new Hitbox(this);
     }
 
-    public Vector getVect() {
+    public Straight getVect() {
         return vectDeplacement;
     }
 
-    public void setVect(Vector vectDeplacement) {
+    public void setVect(Straight vectDeplacement) {
         this.vectDeplacement = vectDeplacement;
     }
 
@@ -88,7 +88,7 @@ public abstract class Unit {
     }
 
     public boolean objectifAtteint(){
-        return (Coord.nextTo(actualPos, vectDeplacement.getArrive(), deplacementSpeed));
+        return (actualPos.nextTo(vectDeplacement.getArrive(), deplacementSpeed));
     }
     
     protected int numberOfPoints;
@@ -184,16 +184,12 @@ public abstract class Unit {
         }
     }
 
-    public static boolean collision(Unit c,Unit d,GameState game){
+    public static boolean collision(Unit c,Unit d){
         return(c.getHitbox().getContenu().intersects(d.getHitbox().getContenu().getBounds2D()));
     }
 
     public void updatePos(GameState game){
         this.hitbox = new Hitbox(this);
-        if (this instanceof Knife){
-            Knife c = (Knife) this;
-            c.actualPos = game.getGameMode().getOriginsVect()[c.getPlayerNumber()].getOrigine().clone();
-        }
     }
 
     public abstract void destroy();

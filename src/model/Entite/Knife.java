@@ -7,7 +7,9 @@ import java.util.ArrayList;
 import src.model.Coord;
 import src.model.GameMode;
 import src.model.GameState;
-import src.model.Vector;
+import src.model.Hitbox;
+import src.model.Players;
+import src.model.Straight;
 import src.view.Board;
 import src.view.LoadImage;
 import src.view.Sounds;
@@ -17,14 +19,23 @@ public class Knife extends Unit{
     private int actualRotation;
     private boolean isRotating;
     private int originalSpeed;
+    private Players owner;
 
 
-    public Knife(Vector vect, LoadImage imgChar, int vitesseRota, int vitesseDep , int numplayer, GameState game){
+    public Knife(Straight vect, LoadImage imgChar, int vitesseRota, int vitesseDep , int numplayer, GameState game){
         super(vect, imgChar, vitesseDep, Unit.straightDeplacement, numplayer, game);
         rotationSpeed = vitesseRota;
         actualRotation = 0;
         isRotating=true;
         originalSpeed = vitesseDep;
+    }
+
+    public Players getOwner() {
+        return owner;
+    }
+
+    public void setOwner(Players owner) {
+        this.owner = owner;
     }
 
     public int getRotationSpeed() {
@@ -65,7 +76,6 @@ public class Knife extends Unit{
     }
 
     public void destroy(){
-        GameState.removeKnife(this);
     }
 
     public int getCos(int x){
@@ -83,7 +93,7 @@ public class Knife extends Unit{
         int x = (int)Math.round( this.getActualPos().getX()+(this.getHitbox().getContenu().getBounds2D().getWidth()/2) );
         int y = (int)Math.round( this.getActualPos().getY() + (this.getHitbox().getContenu().getBounds2D().getHeight()/2) );
         Coord pointe=new Coord(this.getCos(this.actualRotation)+x,this.getSin(this.actualRotation)+y);
-        vectDeplacement = new Vector(this.getActualPos(), pointe);
+        vectDeplacement = new Straight(this.getActualPos(), pointe);
         initialiazed = false;
     } 
 
@@ -184,15 +194,14 @@ public class Knife extends Unit{
                     initialiazed = false;
                     return;
                 } else if (knifeOut()){
-                    game.setLives(this.getPlayerNumber(),game.getLives(this.getPlayerNumber())-1);
-                    game.setCombo(0, this.getPlayerNumber());
+                    owner.incrementLives(-1);
+                    owner.setCombo(0);
         
-                    if(game.getLives(this.getPlayerNumber())>0){
+                    if(owner.getLives()>0){
                         this.startRotation();
                         this.vectDeplacement = game.getGameMode().getOriginsVect()[this.getPlayerNumber()].clone();
                         this.updatePos(game);
                         initialiazed = false;
-
                     }
                 }
             }
@@ -211,4 +220,11 @@ public class Knife extends Unit{
         }
 
     }
+
+    @Override
+    public void updatePos(GameState game){
+        super.updatePos(game);
+        actualPos = game.getGameMode().getOriginsVect()[getPlayerNumber()].getOrigine().clone();
+    }
+
 }

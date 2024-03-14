@@ -8,39 +8,18 @@ import src.model.Entite.Unit;
 import src.view.LoadImage;
 
 public class GameState {
-    private int[] score;
-    private int[] combo;
-    private int[] money;
-    private int[] lives;
     private int level;
+    private Players[] actualPlayers;
     private GameMode gameMode;
-    private static ArrayList<Knife> couteauxActifs;
     private static ArrayList<Target> ciblesActives;
 
-    public static ArrayList<Knife> getCouteauActif() {
-        return couteauxActifs;
-    }
 
     public GameMode getGameMode(){
         return gameMode;
     }
 
-    /**
-     * Adds knives in hand
-     * @param c : an array of Knives to add in-game
-     */
-    public static void addKnives(Knife... c) {
-        for(int i = 0; i < c.length; i++) {
-            couteauxActifs.add(c[i]);
-        }
-    }
-
-    /**
-     * Removes a knife from the list
-     * @param c : the removed knife
-     */
-    public static void removeKnife(Knife c) {
-        couteauxActifs.remove(c);
+    public Players[] getPlayers(){
+        return actualPlayers;
     }
 
     public static ArrayList<Target> getCiblesActives() {
@@ -66,63 +45,6 @@ public class GameState {
     }
 
     /**
-     * 
-     * @return player's i remaining lives
-     */
-    public int getLives(int i){
-        return lives[i];
-    }
-
-    /**
-     * 
-     * @param i player's number
-     * @param n new number of lives
-     */
-    public void setLives(int i , int n){
-        lives[i] = n;
-    }
-
-    /**
-     * 
-     * @return the actual score
-     */
-    public int[] getScore() {
-        return score;
-    }
-
-    /**
-     * 
-     * sets score to @param n
-     */
-    public void setScore(int n, int i){
-        score[i] = n;
-    }
-
-    /**
-     * 
-     * @return the actual combo
-     */
-    public int[] getCombo() {
-        return combo;
-    }
-
-    /**
-     * 
-     * sets combo to @param n
-     */
-    public void setCombo(int n, int i){
-        combo[i] = n;
-    }
-
-    /**
-     * 
-     * @return the actual money
-     */
-    public int[] getMoney() {
-        return money;
-    }
-
-    /**
      *
      * @return the actual level
      */
@@ -134,36 +56,31 @@ public class GameState {
      */
     public void setLevel(int lvl) { level = lvl; }
 
-    /**
-     * 
-     * sets money to @param n
-     */
-    public void setMoney(int n, int i){
-        money[i] = n;
-    }
 
     public GameState (GameMode mode) {
         gameMode = mode;
-        score = new int[mode.getNbKnife()];
-        combo = new int[mode.getNbKnife()];
-        money = new int[mode.getNbKnife()];
-        lives = new int[mode.getNbKnife()];
-        for (int i = 0; i<lives.length; i++){
-            lives[i] = mode.getLives();
-        }
-        couteauxActifs = new ArrayList<Knife>();
         ciblesActives = new ArrayList<Target>();
+
+        actualPlayers = new Players[gameMode.getNbKnife()];
+        for (int i=0; i<gameMode.getNbKnife(); i++){
+            actualPlayers[i] = new Players(0, 0, mode.getLives());
+        }
+
+
         switch(mode.getNbKnife()) {
             case 1 :
-
-                couteauxActifs.add(new Knife(mode.getOriginsVect()[0].clone(), LoadImage.couteau, 2, 2, 0, this));
+                Knife k = new Knife(mode.getOriginsVect()[0].clone(), LoadImage.couteau, 2, 2, 0, this);
+                actualPlayers[0].setKnife(k);
                 break;
             case 2 :
-                couteauxActifs.add(new Knife(mode.getOriginsVect()[0].clone(), LoadImage.redKnife, 2, 2, 0, this));
-                couteauxActifs.add(new Knife(mode.getOriginsVect()[1].clone(), LoadImage.blueKnife, 2, 2, 1, this));
+                Knife k1 = new Knife(mode.getOriginsVect()[0].clone(), LoadImage.redKnife, 2, 2, 0, this);
+                Knife k2 = new Knife(mode.getOriginsVect()[1].clone(), LoadImage.blueKnife, 2, 2, 1, this);
+                actualPlayers[0].setKnife(k1);
+                actualPlayers[1].setKnife(k2);
                 Target.initialiseGoldenTarget(this);
                 break;
         }
+
         switch(mode) { // permet de définir les cibles
             case SOLO :
                 level = 0;
@@ -203,31 +120,31 @@ public class GameState {
      *  -
      */ 
     public void update() {
-        for(int i = 0; i < couteauxActifs.size(); i++) {
+        for(int i = 0; i < actualPlayers.length; i++) {
             //déplace les couteaux (mise à jour des coord)
-            couteauxActifs.get(i).addRotation();
-            couteauxActifs.get(i).deplacementBezier();
+            actualPlayers[i].getKnife().addRotation();
+            actualPlayers[i].getKnife().deplacementBezier();
             //couteauxActifs.get(i).deplacementBezier(this);
             for(int j = 0; j < ciblesActives.size(); j++) {
                 //vérifie les collisions couteau/cible
-                if(Unit.collision(couteauxActifs.get(i), ciblesActives.get(j), this)){
-                    CollisionCouteauCible(couteauxActifs.get(i) , ciblesActives.get(j));
+                if(Unit.collision(actualPlayers[i].getKnife(), ciblesActives.get(j))){
+                    CollisionCouteauCible(actualPlayers[i] , ciblesActives.get(j));
                     ciblesActives.get(j).targetCollision();
                     j--;
-                    couteauxActifs.get(i).knifeCollision();
+                    actualPlayers[i].getKnife().knifeCollision();
                 }
             }
-            for(int j = 0; j < couteauxActifs.size(); j++) {
+            for(int j = 0; j < actualPlayers.length; j++) {
                 //vérifie les collisions couteau/couteau
-                if(Unit.collision(couteauxActifs.get(i), couteauxActifs.get(j), this)
-                        && !(couteauxActifs.get(i).isRotating()) && !(couteauxActifs.get(j).isRotating())){
+                if(Unit.collision(actualPlayers[i].getKnife(), actualPlayers[j].getKnife())){
                     if(i!=j){
-                        couteauxActifs.get(i).knifeCollision();
-                        couteauxActifs.get(j).knifeCollision();
+                        actualPlayers[i].getKnife().knifeCollision();
+                        actualPlayers[j].getKnife().knifeCollision();
                     }
                 }
             }
         }
+
         for(int i = 0; i < ciblesActives.size(); i++) {
             //déplace les cibles
             ciblesActives.get(i).deplacementBezier();
@@ -235,9 +152,13 @@ public class GameState {
         Target.newTargets(this);
     }
     
+
+    /*
+     * function allowing only a small part of the game to be updated (used for the slow motion effect when destroying a target)
+     */
     public void partielUpdate(){
-        for (int i=0; i<couteauxActifs.size(); i++){
-            couteauxActifs.get(i).addRotation();
+        for (Players p : actualPlayers){
+            p.getKnife().addRotation();
         }
     }
 
@@ -246,31 +167,36 @@ public class GameState {
         return (int) ((Math.random() * (max - min)) + min);
     }
 
-    public void CollisionCouteauCible(Knife k , Target t) {
+    public void CollisionCouteauCible(Players p , Target t) {
         switch (getGameMode()) {
-            case SOLO : this.setCombo(this.getCombo()[k.getPlayerNumber()]+1, k.getPlayerNumber());
-                this.setScore(this.getCombo()[k.getPlayerNumber()]>3 ? this.getScore()[k.getPlayerNumber()]+2+this.getCombo()[k.getPlayerNumber()]*2 : this.getScore()[k.getPlayerNumber()]+this.getCombo()[k.getPlayerNumber()], k.getPlayerNumber());
-                this.setMoney(this.getMoney()[k.getPlayerNumber()]+10, k.getPlayerNumber());
+            case SOLO:
+                p.incrementCombo(1);
+                p.incrementScore(p.getCombo()>3 ? 2+p.getCombo()*2 : p.getCombo());
                 break;
-            case VERSUS : if (k.getPlayerNumber() == t.getPlayerNumber()){
-                this.setCombo(this.getCombo()[k.getPlayerNumber()]+1, k.getPlayerNumber());
-                this.setScore(this.getCombo()[k.getPlayerNumber()]>3 ? this.getScore()[k.getPlayerNumber()]+2+this.getCombo()[k.getPlayerNumber()]*2 : this.getScore()[k.getPlayerNumber()]+this.getCombo()[k.getPlayerNumber()], k.getPlayerNumber());
-            } else if (t.getPlayerNumber() == -1){
-                this.setCombo(this.getCombo()[k.getPlayerNumber()]+1, k.getPlayerNumber());
-                this.setScore(this.getCombo()[k.getPlayerNumber()]*10 + this.getScore()[k.getPlayerNumber()], k.getPlayerNumber());
-            } else {
-                this.setCombo(0, k.getPlayerNumber());
-                this.setScore(this.getScore()[k.getPlayerNumber()] - 2, k.getPlayerNumber());
-            }
+            case VERSUS:
+                if (p.getPlayerNumber() == t.getPlayerNumber()){
+                    p.incrementCombo(1);
+                    p.incrementScore(p.getCombo()>3 ? 2+p.getCombo()*2 : p.getCombo());
+                } else if (t.getPlayerNumber() == -1){
+                    p.incrementCombo(1);
+                    p.incrementScore(p.getCombo()*4);
+                } else {
+                    p.setCombo(0);
+                    p.incrementScore(-2);
+                }
+                break;
         }
     }
     
+
     public boolean getFinished(){
-        for(int i=0;i<couteauxActifs.size();i++){
-            if(getLives(i)>0){
+        for (Players p:actualPlayers){
+            if (p.getLives()>0){
                 return false;
             }
         }
         return true;
     }
+    
+
 }
