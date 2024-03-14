@@ -2,7 +2,6 @@ package src.model;
 
 import src.view.Board;
 import src.view.LoadImage;
-import src.view.Window;
 
 /*
  * Enumération contenant les informations des différents mode de jeu :
