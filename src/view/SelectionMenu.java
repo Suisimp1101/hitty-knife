@@ -89,7 +89,6 @@ public class SelectionMenu extends JPanel {
         followMode.setVisible(true);
         followMode.addMouseListener(new MouseAdapter() {
             public void mouseClicked(MouseEvent e) {
-                System.exit(0); //pour le moment ferme le jeu étant donnée que le mode n'est pas implémenté
                 initializeGame(GameMode.FOLLOWMODE);
             }
         });

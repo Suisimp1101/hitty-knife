@@ -8,9 +8,8 @@ import src.model.GameState;
 import src.model.Vector;
 import src.view.Board;
 import src.view.LoadImage;
-import src.view.Sounds;
 
-public class Knife extends Unit{
+public class Knife extends AncestorEntity {
     private int rotationSpeed;
     private int actualRotation;
     private boolean isRotating;
@@ -18,7 +17,7 @@ public class Knife extends Unit{
 
 
     public Knife(Vector vect, LoadImage imgChar, int vitesseRota, int vitesseDep , int numplayer, GameState game){
-        super(vect, imgChar, vitesseDep, Unit.straightDeplacement, numplayer, game);
+        super(vect, imgChar, vitesseDep, AncestorEntity.straightDeplacement, numplayer, game);
         rotationSpeed = vitesseRota;
         actualRotation = 0;
         isRotating=true;
@@ -63,7 +62,7 @@ public class Knife extends Unit{
     }
 
     public void destroy(){
-        GameState.removeKnife(this);
+        game.removeKnife(this);
     }
 
     public int getCos(int x){
@@ -82,14 +81,14 @@ public class Knife extends Unit{
         int y = (int)Math.round( this.getActualPos().getY() + (this.getHitbox().getContenu().getBounds2D().getHeight()/2) );
         Coord pointe=new Coord(this.getCos(this.actualRotation)+x,this.getSin(this.actualRotation)+y);
         vectDeplacement = new Vector(this.getActualPos(), pointe);
-        initialiazed = false;
+        initialized = false;
     } 
     
-    public static Coord point = new Coord(0,0); //debug
+    //public static Coord debugPoint = new Coord(0,0); //debug
     @Override
     public void deplacementBezier() {
         if (vectDeplacement != null && deplacementSpeed > 0) {
-            if(!initialiazed) {
+            if(!initialized) {
                 progression = 0;
                 int distanceBetweenOriginEnd = (int) euclidianDistance(vectDeplacement.getOrigine(), vectDeplacement.getArrive());
                 numberOfPoints = distanceBetweenOriginEnd / deplacementSpeed;
@@ -137,27 +136,27 @@ public class Knife extends Unit{
                     }
                 }
 
-                point = controlPoint; //debug
+                //debugPoint = controlPoint; //debug
 
                 for(int i = 0; i < numberOfPoints; i++) {
                     progression = (double) i / (double) numberOfPoints;
-                    int x = (int) Math.round(Math.pow((1-progression),2) * x1 + 2 * (1-progression) * progression * controlPoint.getX() + 
+                    int x = (int) Math.round(Math.pow((1-progression),2) * x1 + 2 * (1-progression) * progression * controlPoint.getX() +
                         Math.pow(progression, 2) * x2);
 
                     int y = (int) Math.round(Math.pow((1-progression),2) * y1 + 2 * (1-progression) * progression * controlPoint.getY() + 
                         Math.pow(progression, 2) * y2);
 
                     direction.add(new Coord(x, y));
-                    initialiazed = true;
+                    initialized = true;
                 }
             }
-            if(initialiazed) {
+            if(initialized) {
                 hitbox.translate(direction.get(0).getX()-actualPos.getX(), direction.get(0).getY() - actualPos.getY(), this.getActualRotation());
                 actualPos.translate(direction.get(0).getX()-actualPos.getX(), direction.get(0).getY() - actualPos.getY());;
                 direction.remove(0);
                 if(objectifAtteint() || direction.size() == 0) {
                     vectDeplacement = vectDeplacement.getVecteurInverse();
-                    initialiazed = false;
+                    initialized = false;
                     return;
                 } else if (actualPos.getX() > Board.tailleEcran.getWidth() || actualPos.getY() > Board.tailleEcran.getHeight() || actualPos.getX() < 0 || actualPos.getY() < 0){
                     game.setLives(this.getPlayerNumber(),game.getLives(this.getPlayerNumber())-1);
@@ -167,7 +166,7 @@ public class Knife extends Unit{
                         this.startRotation();
                         this.vectDeplacement = game.getGameMode().getOriginsVect()[this.getPlayerNumber()].clone();
                         this.updatePos(game);
-                        initialiazed = false;
+                        initialized = false;
 
                     }
                 }
@@ -178,12 +177,12 @@ public class Knife extends Unit{
     public void knifeCollision(){
         if (game.getGameMode() == GameMode.SOLO){
                 this.startRotation();
-                initialiazed = false;
+                initialized = false;
         } else {
             this.vectDeplacement = game.getGameMode().getOriginsVect()[this.getPlayerNumber()].clone();
             this.updatePos(game);
             this.startRotation();
-            initialiazed = false;
+            initialized = false;
         }
 
     }

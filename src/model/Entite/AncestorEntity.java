@@ -6,11 +6,10 @@ import src.model.Coord;
 import src.model.Hitbox;
 import src.model.Vector;
 import src.model.GameState;
-import src.view.Board;
 import src.view.LoadImage;
 
 
-public abstract class Unit {
+public abstract class AncestorEntity {
     protected Vector vectDeplacement;
     protected LoadImage imgChar;
     protected int deplacementSpeed;
@@ -23,7 +22,7 @@ public abstract class Unit {
     public static final int upperCurvedDeplacement = 1;
     public static final int lowerCurvedDeplacement = 2;
     
-    public Unit(Vector v, LoadImage img, int vitesse, int typeDeplacement, int player, GameState game){
+    public AncestorEntity(Vector v, LoadImage img, int vitesse, int typeDeplacement, int player, GameState game){
         vectDeplacement=v;
         imgChar=img;
         deplacementSpeed=vitesse;
@@ -69,6 +68,8 @@ public abstract class Unit {
     public int getPlayerNumber(){
         return playerNumber;
     }
+    public GameState getGameState() { return game; }
+
     public void setGameState(GameState game) { this.game = game; }
 
     public Hitbox getHitbox() {
@@ -94,8 +95,9 @@ public abstract class Unit {
     protected int numberOfPoints;
     protected double progression;
     protected ArrayList<Coord> direction;
-    protected boolean initialiazed = false;
-    public static Coord point = new Coord(0, 0); //debug
+    protected boolean initialized = false;
+
+    //public static Coord debugPoint = new Coord(0, 0); //debug (affiche un rond indiquant le point de controle (voir deplacementBezier)
 
     /**
      * Calculates and return the euclidian distance between 2 points of real coordinates.
@@ -109,7 +111,7 @@ public abstract class Unit {
 
     public void deplacementBezier() {
         if (vectDeplacement != null && deplacementSpeed > 0) {
-            if(!initialiazed) {
+            if(!initialized) {
                 progression = 0;
                 int distanceBetweenOriginEnd = (int) euclidianDistance(vectDeplacement.getOrigine(), vectDeplacement.getArrive());
                 numberOfPoints = distanceBetweenOriginEnd / deplacementSpeed;
@@ -157,7 +159,7 @@ public abstract class Unit {
                     }
                 }
 
-                point = controlPoint; //debug
+                //debugPoint = controlPoint; //debug (affiche un rond indiquant le point de controle (voir deplacementBezier)
 
                 for(int i = 0; i < numberOfPoints; i++) {
                     progression = (double) i / (double) numberOfPoints;
@@ -168,13 +170,13 @@ public abstract class Unit {
                         Math.pow(progression, 2) * y2);
 
                     direction.add(new Coord(x, y));
-                    initialiazed = true;
+                    initialized = true;
                 }
             }
-            if(initialiazed) {
+            if(initialized) {
                 if(objectifAtteint() || direction.size() == 0) {
                     vectDeplacement = vectDeplacement.getVecteurInverse();
-                    initialiazed = false;
+                    initialized = false;
                     return;
                 }
                 hitbox.translate(direction.get(0).getX()-actualPos.getX(), direction.get(0).getY() - actualPos.getY(), 0);
@@ -184,7 +186,7 @@ public abstract class Unit {
         }
     }
 
-    public static boolean collision(Unit c,Unit d,GameState game){
+    public static boolean collision(AncestorEntity c, AncestorEntity d, GameState game){
         return(c.getHitbox().getContenu().intersects(d.getHitbox().getContenu().getBounds2D()));
     }
 

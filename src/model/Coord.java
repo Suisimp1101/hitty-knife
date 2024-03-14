@@ -1,5 +1,7 @@
 package src.model;
 
+import java.awt.*;
+
 public class Coord {
     private int x;
     private int y;
@@ -43,7 +45,12 @@ public class Coord {
         return ("(" + x + "," + y + ")");
     }
 
+    @Override
     public Coord clone(){
         return new Coord(x, y);
+    }
+
+    public static Coord fromPoint(Point p) {
+        return new Coord((int) Math.round(p.getX()), (int) Math.round(p.getY()));
     }
 }  
