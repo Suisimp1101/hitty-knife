@@ -18,7 +18,7 @@ public class FollowModeController implements MouseListener {
     }
     @Override
     public void mouseClicked(MouseEvent mouseEvent) {
-        Knife actualKnife = game.getCouteauActif().get(0);
+        Knife actualKnife = game.getPlayers()[0].getKnife();
         actualKnife.launchKnife();
     }
 
