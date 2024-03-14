@@ -19,10 +19,10 @@ public class SoloController implements KeyListener{
 
     @Override
     public void keyPressed(KeyEvent e) {
-        if(e.getKeyCode() == KeyEvent.VK_SPACE && game.getCouteauActif().get(0).isRotating()){
-            if (!game.getCouteauActif().isEmpty()){
+        if(e.getKeyCode() == KeyEvent.VK_SPACE && game.getPlayers()[0].getKnife().isRotating()){
+            if (game.getPlayers().length>0){
                 Sounds.playKnifeThrowSound();
-                game.getCouteauActif().get(0).launchKnife();
+                game.getPlayers()[0].getKnife().launchKnife();
             }
 
         }

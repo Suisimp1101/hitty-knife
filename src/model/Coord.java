@@ -28,12 +28,17 @@ public class Coord {
         this.y = y;
     }   
     
-    public static boolean egale(Coord x, Coord y){
-        return (x.getX() == y.getX() && x.getY() == y.getY());
+    @Override
+    public boolean equals(Object obj){
+        if (getClass() != obj.getClass()){
+            return false;
+        }
+        Coord coordinateY = (Coord) obj;
+        return (coordinateY.getX() == coordinateY.getX() && coordinateY.getY() == coordinateY.getY());
     }
 
-    public static boolean nextTo(Coord x, Coord y, int step){
-        return (x.getX() >= y.getX()-step && x.getX() <= y.getX() + step) && (x.getY() >= y.getY()-step && x.getY() <= y.getY()+step);
+    public boolean nextTo(Coord coordinate, int step){
+        return (this.getX() >= coordinate.getX()-step && this.getX() <= coordinate.getX() + step) && (this.getY() >= coordinate.getY()-step && this.getY() <= coordinate.getY()+step);
     }
 
     public void translate(int x, int y){
@@ -41,11 +46,21 @@ public class Coord {
         this.y+=y;
     }
 
+    public void translate(Coord coordinate){
+        this.x += coordinate.x;
+        this.y += coordinate.y;
+    }
+
+    @Override
     public String toString(){
         return ("(" + x + "," + y + ")");
     }
 
     @Override
+    /*
+     * Function that returns a new Coord object containing the same information as the object on which it is used. 
+     * This function is used to not modify a Vector using a coordinate which can be used by different objects
+     */
     public Coord clone(){
         return new Coord(x, y);
     }

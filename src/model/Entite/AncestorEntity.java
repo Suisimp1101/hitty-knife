@@ -4,13 +4,13 @@ import java.util.ArrayList;
 
 import src.model.Coord;
 import src.model.Hitbox;
-import src.model.Vector;
+import src.model.Straight;
 import src.model.GameState;
 import src.view.LoadImage;
 
 
 public abstract class AncestorEntity {
-    protected Vector vectDeplacement;
+    protected Straight vectDeplacement;
     protected LoadImage imgChar;
     protected int deplacementSpeed;
     protected int typeDeplacement;
@@ -22,7 +22,7 @@ public abstract class AncestorEntity {
     public static final int upperCurvedDeplacement = 1;
     public static final int lowerCurvedDeplacement = 2;
     
-    public AncestorEntity(Vector v, LoadImage img, int vitesse, int typeDeplacement, int player, GameState game){
+    public AncestorEntity(Straight v, LoadImage img, int vitesse, int typeDeplacement, int player, GameState game){
         vectDeplacement=v;
         imgChar=img;
         deplacementSpeed=vitesse;
@@ -33,11 +33,11 @@ public abstract class AncestorEntity {
         hitbox = new Hitbox(this);
     }
 
-    public Vector getVect() {
+    public Straight getVect() {
         return vectDeplacement;
     }
 
-    public void setVect(Vector vectDeplacement) {
+    public void setVect(Straight vectDeplacement) {
         this.vectDeplacement = vectDeplacement;
     }
 
@@ -89,7 +89,7 @@ public abstract class AncestorEntity {
     }
 
     public boolean objectifAtteint(){
-        return (Coord.nextTo(actualPos, vectDeplacement.getArrive(), deplacementSpeed));
+        return (actualPos.nextTo(vectDeplacement.getArrive(), deplacementSpeed));
     }
     
     protected int numberOfPoints;
@@ -186,16 +186,12 @@ public abstract class AncestorEntity {
         }
     }
 
-    public static boolean collision(AncestorEntity c, AncestorEntity d){
-        return(c.getHitbox().getContenu().intersects(d.getHitbox().getContenu().getBounds2D()));
+    public boolean collision(AncestorEntity d){
+        return(this.getHitbox().getContenu().intersects(d.getHitbox().getContenu().getBounds2D()));
     }
 
     public void updatePos(GameState game){
         this.hitbox = new Hitbox(this);
-        if (this instanceof Knife){
-            Knife c = (Knife) this;
-            c.actualPos = game.getGameMode().getOriginsVect()[c.getPlayerNumber()].getOrigine().clone();
-        }
     }
 
     public abstract void destroy();

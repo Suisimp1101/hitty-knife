@@ -3,12 +3,15 @@ package src.model.Entite;
 import src.model.Coord;
 import src.model.GameMode;
 import src.model.GameState;
-import src.model.Vector;
+import src.model.Players;
+import src.model.Straight;
 import src.view.Board;
 import src.view.LoadImage;
 import src.view.Sounds;
 import java.util.Timer;
 import java.util.TimerTask;
+
+import javax.management.monitor.GaugeMonitor;
 
 public class Target extends AncestorEntity {
     private int pv; //les pv d'une cible, si une cible est plus solide qu'une autre par exemple
@@ -21,13 +24,13 @@ public class Target extends AncestorEntity {
         this.pv = pv;
     }
 
-    public Target(Vector vect, LoadImage imgChar, int vitesseDep, int typeDeplacement, int pv, int player, GameState game) {
+    public Target(Straight vect, LoadImage imgChar, int vitesseDep, int typeDeplacement, int pv, int player, GameState game) {
         super(vect, imgChar, vitesseDep, typeDeplacement, player, game);
         this.pv = pv;
         this.basePv = pv;
     }
 
-    public static Target initialiseTarget(int numplayer, Vector vect) {
+    public static Target initialiseTarget(int numplayer, Straight vect) {
         Target newTarget;
         switch(numplayer) {
             case 1 :
@@ -59,7 +62,7 @@ public class Target extends AncestorEntity {
                     int ybis = GameState.getRandomNumber(y1, y2);
                     Coord pos1 = new Coord(x, y);
                     Coord pos2 = new Coord(xbis, ybis);
-                    Target goldenTarget = initialiseTarget(-1, new Vector(pos1.clone(), pos2.clone()));
+                    Target goldenTarget = initialiseTarget(-1, new Straight(pos1.clone(), pos2.clone()));
                     goldenTarget.setGameState(game);
                     game.addTargets(goldenTarget);
                 }
@@ -89,11 +92,12 @@ public class Target extends AncestorEntity {
     public Target clone(){
         return new Target (this.vectDeplacement.clone(), this.imgChar, this.deplacementSpeed, this.typeDeplacement, this.basePv, getPlayerNumber(), getGameState());
     }
+    public static Target defaultTarget = new Target(new Straight(new Coord((int)Board.tailleEcran.getWidth(),0), new Coord(0,0)), LoadImage.cible, 1, straightDeplacement, 1, 0, null);
+    public static Target blueTarget = new Target(new Straight(new Coord((int)Board.tailleEcran.getWidth(),0), new Coord(0,0)), LoadImage.blueTarget, 1, straightDeplacement, 1, 1, null); //cible pour le second joueur
+    public static Target goldTarget = new Target(new Straight(new Coord((int)Board.tailleEcran.getWidth(),0), new Coord(0,0)), LoadImage.goldenTarget, 1, straightDeplacement, 1, -1, null); //cible pour les deux joueurs
+    public static Target Boss1 = new Target(new Straight(new Coord(200, 200), new Coord(1300, 400)),LoadImage.imgBOSS1,8,AncestorEntity.upperCurvedDeplacement , 3, -1, null);
 
-    public static Target defaultTarget = new Target(new Vector(new Coord((int)Board.tailleEcran.getWidth(),0), new Coord(0,0)), LoadImage.cible, 1, straightDeplacement, 1, 0, null);
-    public static Target blueTarget = new Target(new Vector(new Coord((int)Board.tailleEcran.getWidth(),0), new Coord(0,0)), LoadImage.blueTarget, 1, straightDeplacement, 1, 1, null); //cible pour le second joueur
-    public static Target goldTarget = new Target(new Vector(new Coord((int)Board.tailleEcran.getWidth(),0), new Coord(0,0)), LoadImage.goldenTarget, 1, straightDeplacement, 1, -1, null); //cible pour les deux joueurs
-    public static Target Boss1 = new Target(new Vector(new Coord(200, 200), new Coord(1300, 400)),LoadImage.imgBOSS1,8, AncestorEntity.upperCurvedDeplacement , 3, -2, null);
-//  public static Target Boss2 = new Target(null,LoadImage.imgBOSS1,3,Unit.curvedDeplacement);
+
+    //  public static Target Boss2 = new Target(null,LoadImage.imgBOSS1,3,Unit.curvedDeplacement);
 //  public static Target Boss3 = new Target(null,LoadImage.imgBOSS1,2,Unit.curvedDeplacement);
 }

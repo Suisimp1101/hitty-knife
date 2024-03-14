@@ -20,6 +20,7 @@ public class LoadImage {
             if(path.equals("src/ressources/erreur.png")){
                 System.exit(0);
             }
+            System.out.println(e.getMessage());
             System.out.println("erreur, le chemin "+path+" est invalide, impossible de charger l'image, elle sera remplacer par une image erreur");
             temp = erreur.getSprite();
         }
@@ -41,7 +42,7 @@ public class LoadImage {
 
     public static BufferedImage resize(BufferedImage img, int width, int height){
         if (img == null){
-            try {img= ImageIO.read(new File("src/ressources/erreur.png"));} catch (Exception e) {return null;}
+            try {img= ImageIO.read(new File("src/ressources/erreur.png"));} catch (Exception e) {System.out.println(e.getMessage());}
         }
         if (width == -1){width = img.getWidth();} 
         if (height == -1){height = img.getHeight();}

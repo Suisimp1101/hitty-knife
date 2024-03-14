@@ -19,16 +19,18 @@ public class TwoPlayerController implements KeyListener{
 
     @Override
     public void keyPressed(KeyEvent e) {
-        if(e.getKeyCode() == KeyEvent.VK_A && game.getCouteauActif().get(0).isRotating()){
-            if (!game.getCouteauActif().isEmpty()){
+        if(e.getKeyCode() == KeyEvent.VK_A && game.getPlayers()[0].getKnife().isRotating()){
+            if (game.getPlayers().length>0){
                 Sounds.playKnifeThrowSound();
-                game.getCouteauActif().get(0).launchKnife();
+                game.getPlayers()[0].getKnife().launchKnife();
             }
-        } else if(e.getKeyCode() == KeyEvent.VK_P && game.getCouteauActif().get(1).isRotating()){
-            if (!game.getCouteauActif().isEmpty()){
-                Sounds.playKnifeThrow2Sound();
-                game.getCouteauActif().get(1).launchKnife();
+
+        } else if(e.getKeyCode() == KeyEvent.VK_P && game.getPlayers()[1].getKnife().isRotating()){
+            if (game.getPlayers().length>1){
+                Sounds.playKnifeThrowSound();
+                game.getPlayers()[1].getKnife().launchKnife();
             }
+
         }
     }
 
