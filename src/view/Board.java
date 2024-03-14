@@ -11,10 +11,10 @@ import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import java.awt.event.MouseListener;
+import java.awt.event.MouseMotionListener;
 
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
-import javax.swing.text.PlainDocument;
 
 import java.util.Timer;
 import java.util.TimerTask;
@@ -94,6 +94,7 @@ public class Board extends JPanel{
                 this.update();
                 mouseController = new FollowModeController(game);
                 this.addMouseListener(mouseController);
+                this.addMouseMotionListener((MouseMotionListener) mouseController);
                 this.setFocusable(true); // Ensure the board is focusable
                 this.requestFocusInWindow(); // Request focus for the board to receive key events
                 break;

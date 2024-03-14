@@ -4,7 +4,6 @@ import java.util.ArrayList;
 
 import src.model.Entite.Target;
 import src.model.Entite.Knife;
-import src.model.Entite.AncestorEntity;
 import src.view.Board;
 import src.view.LoadImage;
 
@@ -78,7 +77,6 @@ public class GameState {
                 Knife k2 = new Knife(mode.getOriginsVect()[1].clone(), LoadImage.blueKnife, 2, 2, 1, this);
                 actualPlayers[0].setKnife(k1);
                 actualPlayers[1].setKnife(k2);
-                Target.initialiseGoldenTarget(this);
                 break;
 
             case VERSUS :
@@ -90,8 +88,12 @@ public class GameState {
                 break;
 
             case FOLLOWMODE :
+                /*
+                 * J'attribue une valeur de OriginVect arbitraire pour le mode follow, il sera changé plus tard en fonction de la classe GameMode
+                */
 
-                Knife kbis = new Knife(mode.getOriginsVect()[0].clone(), LoadImage.couteau, 2, 2, 0, this);
+                Straight temporaryOriginStraight = new Straight(new Coord((int) Board.tailleEcran.getWidth()/2-LoadImage.couteau.getSprite().getWidth()/2, (int) Board.tailleEcran.getHeight()-LoadImage.couteau.getSprite().getHeight()), new Coord((int) Board.tailleEcran.getWidth()/2-LoadImage.couteau.getSprite().getWidth()/2, (int) Board.tailleEcran.getHeight()-LoadImage.couteau.getSprite().getWidth()));
+                Knife kbis = new Knife(temporaryOriginStraight, LoadImage.couteau, 2, 2, 0, this);
                 actualPlayers[0].setKnife(kbis);
                 kbis.stopRotation();
                 break;
@@ -197,8 +199,10 @@ public class GameState {
                 newTarget.setGameState(this);
                 addTargets(newTarget);
                 break;
-                //Rajouter le mode FOLLOW
+            
+            case FOLLOWMODE :
 
+                break;
         }
     }
 
@@ -250,29 +254,7 @@ public class GameState {
                 /*
                  * A CHANGER EN UN MODE OU LES CIBLES APPARAISSENT ET DISPARAISSENT
                  */
-                if(getCiblesActives().isEmpty()){
-                    setLevel(getLevel()+1);
-                    if(getLevel()%3!=0){
-                        if(getLevel()%3==1){
-                            actualPlayers[0].setLives(3);
-                        }
-                        for(int i = 0 ; i<3 ; i++){
-                            spawnTarget(100+i*((int) Board.tailleEcran.getWidth()/3),(i+1)*((int) Board.tailleEcran.getWidth()/3) - 100,100, (int) Board.tailleEcran.getHeight()/2-100);
-                        }
-                        if(getLevel()%3==2){
-                            for(int i = 0 ; i<3 ; i++){
-                                if(i!=1){
-                                    spawnTarget(100+i*((int) Board.tailleEcran.getWidth()/3), (i+1)*((int) Board.tailleEcran.getWidth()/3) - 100,(int) Board.tailleEcran.getHeight()/2 +100, (int) Board.tailleEcran.getHeight() -100);
-                                }
-                            }
-                        }
-                    }
-                    else{
-                        Target boss = Target.Boss1.clone();
-                        boss.setGameState(this);
-                        addTargets(boss);
-                    }
-                }
+                
                 break;
         }
     }
