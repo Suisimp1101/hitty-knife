@@ -45,4 +45,17 @@ public class Straight {
     public Straight clone(){
         return new Straight(origine, arrive);
     }
+
+    public int angleBetweenTwoStraight(Straight b) {
+        double x1 = getArrive().getX() - getOrigine().getX();
+        double x2 = getArrive().getY() - getOrigine().getY();
+        double y1 = b.getArrive().getX() - b.getOrigine().getX();
+        double y2 = b.getArrive().getY() - b.getOrigine().getY();
+        double distanceA = Math.sqrt(Math.pow(x1, 2)+Math.pow(x2, 2));
+        double distanceB = Math.sqrt(Math.pow(y1, 2)+Math.pow(y2, 2));
+        if (x2 < 0) {
+            return (int) Math.round((0 - Math.acos(((x1 * y1 + x2 * y2) / (distanceA * distanceB))) * (180/Math.PI)));
+        }
+        return (int) Math.round(Math.acos((x1 * y1 + x2 * y2) / (distanceA * distanceB)) * (180/Math.PI));
+    }
 }

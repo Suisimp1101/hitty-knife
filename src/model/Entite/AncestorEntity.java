@@ -97,6 +97,10 @@ public abstract class AncestorEntity {
     protected ArrayList<Coord> direction;
     protected boolean initialized = false;
 
+    public boolean isMoving() {
+        return initialized;
+    }
+
     //public static Coord debugPoint = new Coord(0, 0); //debug (affiche un rond indiquant le point de controle (voir deplacementBezier)
 
     /**

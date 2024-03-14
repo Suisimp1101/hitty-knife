@@ -3,15 +3,12 @@ package src.model.Entite;
 import src.model.Coord;
 import src.model.GameMode;
 import src.model.GameState;
-import src.model.Players;
 import src.model.Straight;
 import src.view.Board;
 import src.view.LoadImage;
 import src.view.Sounds;
 import java.util.Timer;
 import java.util.TimerTask;
-
-import javax.management.monitor.GaugeMonitor;
 
 public class Target extends AncestorEntity {
     private int pv; //les pv d'une cible, si une cible est plus solide qu'une autre par exemple

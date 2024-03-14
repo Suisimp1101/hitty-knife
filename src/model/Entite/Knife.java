@@ -6,7 +6,6 @@ import java.util.ArrayList;
 import src.model.Coord;
 import src.model.GameMode;
 import src.model.GameState;
-import src.model.Hitbox;
 import src.model.Players;
 import src.model.Straight;
 import src.view.Board;
@@ -55,6 +54,10 @@ public class Knife extends AncestorEntity {
         }
     }
 
+    public void setAngle(int a) {
+        actualRotation = Math.floorMod(a, 360);
+    } 
+
     public void stopRotation(){
         isRotating=false;
         super.deplacementSpeed += 6;
@@ -76,12 +79,12 @@ public class Knife extends AncestorEntity {
     public void destroy(){
     }
 
-    public int getCos(int x){
+    public static int getCos(int x){
         double a = Math.toRadians(x);
         return (int) Math.round(Math.cos(a)*10000);
     }
 
-    public int getSin(int x){
+    public static int getSin(int x){
         double a = Math.toRadians(x);
         return (int) Math.round(Math.sin(a)*10000);
     }
@@ -90,7 +93,7 @@ public class Knife extends AncestorEntity {
         this.stopRotation();
         int x = (int)Math.round( this.getActualPos().getX()+(this.getHitbox().getContenu().getBounds2D().getWidth()/2) );
         int y = (int)Math.round( this.getActualPos().getY() + (this.getHitbox().getContenu().getBounds2D().getHeight()/2) );
-        Coord pointe=new Coord(this.getCos(this.actualRotation)+x,this.getSin(this.actualRotation)+y);
+        Coord pointe=new Coord(getCos(this.actualRotation)+x,getSin(this.actualRotation)+y);
         vectDeplacement = new Straight(this.getActualPos(), pointe);
         initialized = false;
     } 
@@ -196,11 +199,17 @@ public class Knife extends AncestorEntity {
                     owner.setCombo(0);
         
                     if(owner.getLives()>0){
-                        this.startRotation();
-                        this.vectDeplacement = game.getGameMode().getOriginsVect()[this.getPlayerNumber()].clone();
+                        if (getGameState().getGameMode() == GameMode.FOLLOWMODE) {
+                            /* VALEUR DE ORIGINSTRAIGHT TEMPORAIRE, A CHANGER DANS LE GAMEMODE */
+                            Straight temporaryOriginStraight = new Straight(new Coord((int) Board.tailleEcran.getWidth()/2-LoadImage.couteau.getSprite().getWidth()/2, (int) Board.tailleEcran.getHeight()-LoadImage.couteau.getSprite().getHeight()), new Coord((int) Board.tailleEcran.getWidth()/2-LoadImage.couteau.getSprite().getWidth()/2, (int) Board.tailleEcran.getHeight()-LoadImage.couteau.getSprite().getWidth()));
+                            this.vectDeplacement = temporaryOriginStraight;
+                        } else {
+                            this.startRotation();
+                            this.vectDeplacement = game.getGameMode().getOriginsVect()[this.getPlayerNumber()].clone();
+                            
+                        }
                         this.updatePos(game);
                         initialized = false;
-
                     }
                 }
             }
@@ -211,6 +220,12 @@ public class Knife extends AncestorEntity {
         if (game.getGameMode() == GameMode.SOLO){
                 this.startRotation();
                 initialized = false;
+        } else if (game.getGameMode() == GameMode.FOLLOWMODE) {
+            /* VALEUR DE ORIGINSTRAIGHT TEMPORAIRE, A CHANGER DANS LE GAMEMODE */
+            Straight temporaryOriginStraight = new Straight(new Coord((int) Board.tailleEcran.getWidth()/2-LoadImage.couteau.getSprite().getWidth()/2, (int) Board.tailleEcran.getHeight()-LoadImage.couteau.getSprite().getHeight()), new Coord((int) Board.tailleEcran.getWidth()/2-LoadImage.couteau.getSprite().getWidth()/2, (int) Board.tailleEcran.getHeight()-LoadImage.couteau.getSprite().getWidth()));
+            this.vectDeplacement = temporaryOriginStraight;
+            this.updatePos(game);
+            initialized = false;
         } else {
             this.vectDeplacement = game.getGameMode().getOriginsVect()[this.getPlayerNumber()].clone();
             this.updatePos(game);
