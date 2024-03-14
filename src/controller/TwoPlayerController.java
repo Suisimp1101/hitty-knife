@@ -27,7 +27,7 @@ public class TwoPlayerController implements KeyListener{
 
         } else if(e.getKeyCode() == KeyEvent.VK_P && game.getPlayers()[1].getKnife().isRotating()){
             if (game.getPlayers().length>1){
-                Sounds.playKnifeThrowSound();
+                Sounds.playKnifeThrow2Sound();
                 game.getPlayers()[1].getKnife().launchKnife();
             }
 

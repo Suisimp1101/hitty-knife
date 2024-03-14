@@ -149,7 +149,23 @@ public class Board extends JPanel{
     }
     
     void backToMenu() {
-        Sounds.stopLevel1Sound();
+        switch(this.game.getGameMode()){
+            case SOLO:
+                Sounds.stopLevel1Sound();
+                break;
+
+            case COOP:
+                Sounds.stopTwoPlayersSound();
+                break;
+            
+            case VERSUS:
+                Sounds.stopTwoPlayersSound();
+                break;
+            
+            case FOLLOWMODE:
+                Sounds.stopLevel1Sound();
+                break;
+        }
         Window frame = (Window) SwingUtilities.windowForComponent(this);
         frame.getContentPane().remove(this);
         StartMenu startMenu = new StartMenu(frame.getWidth(), frame.getHeight());
@@ -167,11 +183,29 @@ public class Board extends JPanel{
         Window frame = (Window) SwingUtilities.windowForComponent(this);
         frame.getContentPane().remove(this);
         EndMenu end= new EndMenu((int) tailleEcran.getWidth(), (int) tailleEcran.getHeight(),game);
+        switch(this.game.getGameMode()){
+            case SOLO:
+                Sounds.stopLevel1Sound();
+                break;
+
+            case COOP:
+                Sounds.stopTwoPlayersSound();
+                break;
+            
+            case VERSUS:
+                Sounds.stopTwoPlayersSound();
+                break;
+            
+            case FOLLOWMODE:
+                Sounds.stopLevel1Sound();
+                break;
+        }
         frame.add(end);
         end.requestFocusInWindow();
         end.setVisible(true);
         frame.validate();
-        Sounds.stopLevel1Sound();
+        
+        
     }
 
     @Override
