@@ -1,17 +1,24 @@
 package src.model;
 
 import java.util.List;
+import java.util.NoSuchElementException;
+import java.util.Scanner;
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.PrintWriter;
 import java.util.ArrayList;
 
 import src.model.Entite.Target;
 import src.model.Entite.Knife;
 import src.view.Board;
 import src.view.LoadImage;
+import src.view.Window;
 
 public class GameState {
     private int level;
     private Players[] actualPlayers;
     private GameMode gameMode;
+    private int maxScore;
     private static List<Target> ciblesActives;
 
 
@@ -59,6 +66,15 @@ public class GameState {
 
 
     public GameState (GameMode mode) {
+        try {
+            Scanner scanData = new Scanner(new File(Window.BASE+"Data/ScoreData"));
+            maxScore = Integer.valueOf(scanData.nextLine().split(":")[1]);
+            scanData.close();
+        } catch (FileNotFoundException e){
+            maxScore=0;
+        } catch (Exception e){
+            System.out.println(e.getMessage());
+        }
         gameMode = mode;
         ciblesActives = new ArrayList<Target>();
         actualPlayers = new Players[gameMode.getNbKnife()];
@@ -286,10 +302,29 @@ public class GameState {
     }
     
 
+    /*
+     * returns true and set the max score of player's if a player has no more lives.
+     * 
+     * @return true if a player has no more lives.
+     */
     public boolean getFinished(){
         for (Players p:actualPlayers){
             if (p.getLives()>0){
                 return false;
+            }
+        }
+        
+        for (Players p:actualPlayers){
+            if (p.getScore() > maxScore){
+                try {
+                    PrintWriter writerDataScore = new PrintWriter(Window.BASE+"Data/ScoreData");
+                    writerDataScore.print("Score:"+p.getScore());
+                    writerDataScore.close();
+                    maxScore = p.getScore();
+                } catch (Exception e){
+                    System.out.println(e.getMessage());
+                    System.out.println("fichier de sauvegarde non trouvé");
+                }
             }
         }
         return true;

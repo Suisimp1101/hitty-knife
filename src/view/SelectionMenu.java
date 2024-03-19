@@ -7,6 +7,9 @@ import java.awt.Graphics;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.image.BufferedImage;
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.util.Scanner;
 
 import javax.swing.ImageIcon;
 import javax.swing.JLabel;
@@ -23,18 +26,33 @@ public class SelectionMenu extends JPanel {
     private ImageIcon coopIcon = new ImageIcon(LoadImage.coopButton.getSprite());
     private ImageIcon versusIcon = new ImageIcon(LoadImage.versusButton.getSprite());
     private ImageIcon followModeIcon = new ImageIcon(imageErreur);
+    private Font font;
+    private Scanner scan;
+    private int maxScore;
 
     public SelectionMenu(int width, int height) {
+
+
         setLayout(null);
         setPreferredSize(new Dimension(width, height));
         setVisible(true);
 
         SelectionMenu s = this;
 
-        Font font = new Font("Arial", Font.PLAIN, 12);
+        try{
+            font = Font.createFont(Font.TRUETYPE_FONT, Thread.currentThread().getContextClassLoader().getResourceAsStream(Window.BASE+"Fonts/upheavtt.ttf"));
+            font = font.deriveFont(80.0f);
+            Scanner scanData = new Scanner(new File(Window.BASE+"Data/ScoreData"));
+            maxScore = Integer.valueOf(scanData.nextLine().split(":")[1]);
+            scanData.close();
+        } catch (FileNotFoundException e){
+            maxScore=0;
+        } catch (Exception e){
+            System.out.println(e.getMessage());
+        }
 
         retour = new JLabel("Retour");
-        retour.setFont(font.deriveFont(Font.PLAIN, 30f));
+        retour.setFont(font.deriveFont(30.0f));
         retour.setVisible(true);
         retour.addMouseListener(new MouseAdapter() {
             public void mouseClicked(MouseEvent e) {
@@ -117,7 +135,7 @@ public class SelectionMenu extends JPanel {
         selectionText = new JLabel("Choisissez le mode de jeu");
         selectionText.setForeground(Color.WHITE);
         selectionText.setBounds(400, 100, 2000, 40);
-        selectionText.setFont(font.deriveFont(Font.PLAIN, 30f));
+        selectionText.setFont(font);
         add(selectionText);
     }
 
@@ -134,5 +152,7 @@ public class SelectionMenu extends JPanel {
     public void paintComponent(Graphics g) {
         super.paintComponent(g);
         setBackground(new Color(22, 34, 201));
+        g.setFont(font);
+        g.drawString("Maximum Score : "+maxScore, 500, 300);
     } 
 }
