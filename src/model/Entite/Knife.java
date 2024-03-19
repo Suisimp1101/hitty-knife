@@ -195,9 +195,17 @@ public class Knife extends AncestorEntity {
                     initialized = false;
                     return;
                 } else if (knifeOut()){
-                    owner.incrementLives(-1);
-                    owner.setCombo(0);
-        
+                    
+                    if (game.getGameMode() == GameMode.COOP){
+                        for (Players p:game.getPlayers()){
+                            p.incrementLives(-1);
+                            p.setCombo(0);
+                        }
+                    } else {
+                        owner.incrementLives(-1);
+                        owner.setCombo(0);
+                    }
+
                     if(owner.getLives()>0){
                         if (getGameState().getGameMode() == GameMode.FOLLOWMODE) {
                             /* VALEUR DE ORIGINSTRAIGHT TEMPORAIRE, A CHANGER DANS LE GAMEMODE */
