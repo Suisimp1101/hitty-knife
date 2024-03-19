@@ -120,47 +120,26 @@ public abstract class AncestorEntity {
                 int distanceBetweenOriginEnd = (int) euclidianDistance(vectDeplacement.getOrigine(), vectDeplacement.getArrive());
                 numberOfPoints = distanceBetweenOriginEnd / deplacementSpeed;
                 direction = new ArrayList<>();
-                Coord controlPoint = vectDeplacement.getOrigine().clone();
                 
                 int x1 = vectDeplacement.getOrigine().getX();
                 int x2 = vectDeplacement.getArrive().getX();
                 int y1 = vectDeplacement.getOrigine().getY();
                 int y2 = vectDeplacement.getArrive().getY();
+
+                Coord controlPoint = new Coord((x1+x2)/2, (y1+y2)/2);
                 
-                if(typeDeplacement == straightDeplacement) {
-                    if(x1 == x2) {
-                        //je suppose que y1 != y2
-                        controlPoint.setY(Math.min(y1, y2) + distanceBetweenOriginEnd/2);
-                    } else if(y1 == y2) {
-                        //je suppose que x1 != x2
-                        controlPoint.setX(Math.min(x1, x2) + distanceBetweenOriginEnd/2);
-                    } else {
-                        //je suppose que x1 != x2 et y1 != y2
-                        controlPoint.setX(Math.min(x1, x2) + Math.abs(x1-x2)/2);
-                        controlPoint.setY(Math.min(y1, y2) + Math.abs(y1-y2)/2);
-                    }
-                } else if(typeDeplacement == upperCurvedDeplacement) {
-                    if(x1 == x2) {
-                        //je suppose que y1 != y2
-                        controlPoint = new Coord(x1 + distanceBetweenOriginEnd, Math.min(y1,y2) + distanceBetweenOriginEnd/2);
-                    } else if(y1 == y2) {
-                        //je suppose que x1 != x2
-                        controlPoint = new Coord(Math.min(x1,x2) + distanceBetweenOriginEnd/2, y1 - distanceBetweenOriginEnd);
-                    } else {
-                        //je suppose que x1 != x2 et y1 != y2
-                        controlPoint = new Coord(Math.max(x1, x2), Math.min(y1,y2));
-                    }
-                } else if (typeDeplacement == lowerCurvedDeplacement) {
-                    if(x1 == x2) {
-                        //je suppose que y1 != y2
-                        controlPoint = new Coord(x1 - distanceBetweenOriginEnd, Math.min(y1,y2) + distanceBetweenOriginEnd/2);
-                    } else if(y1 == y2) {
-                        //je suppose que x1 != x2
-                        controlPoint = new Coord(Math.min(x1,x2) + distanceBetweenOriginEnd/2, y1 + distanceBetweenOriginEnd);
-                    } else {
-                        //je suppose que x1 != x2 et y1 != y2
-                        controlPoint = new Coord(Math.min(x1, x2), Math.max(y1,y2));
-                    }
+                if(typeDeplacement == lowerCurvedDeplacement) {
+                    int ax = controlPoint.getX() - x1;
+                    int ay = controlPoint.getY() - y1;
+
+                    controlPoint.setX(controlPoint.getX() - ay);
+                    controlPoint.setY(controlPoint.getY() + ax);
+                } else if (typeDeplacement == upperCurvedDeplacement) {
+                    int ax = controlPoint.getX() - x1;
+                    int ay = controlPoint.getY() - y1;
+
+                    controlPoint.setX(controlPoint.getX() + ay);
+                    controlPoint.setY(controlPoint.getY() - ax);
                 }
 
                 //debugPoint = controlPoint; //debug (affiche un rond indiquant le point de controle (voir deplacementBezier)
@@ -178,13 +157,19 @@ public abstract class AncestorEntity {
                 }
             }
             if(initialized) {
-                if(objectifAtteint() || direction.size() == 0) {
+                if(objectifAtteint() || direction.isEmpty()) {
                     vectDeplacement = vectDeplacement.getVecteurInverse();
+                    if(typeDeplacement == upperCurvedDeplacement) {
+                        //Pour empêcher de faire un déplacement en cercle (pour le moment il n'y a pas de cercle)
+                        typeDeplacement = lowerCurvedDeplacement;
+                    } else if (typeDeplacement == lowerCurvedDeplacement) {
+                        typeDeplacement = upperCurvedDeplacement;
+                    }
                     initialized = false;
                     return;
                 }
                 hitbox.translate(direction.get(0).getX()-actualPos.getX(), direction.get(0).getY() - actualPos.getY(), 0);
-                actualPos = new Coord(direction.get(0).getX(), direction.get(0).getY());
+                actualPos.translate(direction.get(0).getX()-actualPos.getX(), direction.get(0).getY() - actualPos.getY());
                 direction.remove(0);
             }
         }

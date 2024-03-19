@@ -21,7 +21,7 @@ public class LoadImage {
                 System.exit(0);
             }
             System.out.println(e.getMessage());
-            System.out.println("erreur, le chemin "+path+" est invalide, impossible de charger l'image, elle sera remplacer par une image erreur");
+            System.out.println("erreur, le chemin "+path+" est invalide, impossible de charger l'image, elle sera remplacée par une image erreur");
             temp = erreur.getSprite();
         }
         temp = resize(temp, width, height);

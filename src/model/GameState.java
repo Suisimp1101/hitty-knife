@@ -167,10 +167,20 @@ public class GameState {
         }
     }
 
+    /**
+     * @return a random value between min and (max-1)
+     */
     public static int getRandomNumber(int min, int max) {
         return (int) ((Math.random() * (max - min)) + min);
     }
 
+    /**
+     * Function that determines what type of target should be added in-game (for coop and versus modes)
+     * @return integer value between -1 and 1, which corresponds with a type of target
+     * -1 : golden target
+     * 0 : red target (player one's targets)
+     * 1 : blue target (player two's targets)
+     */
     public int selectTargetTwoPlayer() {
         int player1 = 0;
         int player2 = 0;
