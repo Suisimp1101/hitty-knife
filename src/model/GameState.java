@@ -1,5 +1,6 @@
 package src.model;
 
+import java.util.List;
 import java.util.ArrayList;
 
 import src.model.Entite.Target;
@@ -11,7 +12,7 @@ public class GameState {
     private int level;
     private Players[] actualPlayers;
     private GameMode gameMode;
-    private static ArrayList<Target> ciblesActives;
+    private static List<Target> ciblesActives;
 
 
     public GameMode getGameMode(){
@@ -22,7 +23,7 @@ public class GameState {
         return actualPlayers;
     }
 
-    public ArrayList<Target> getCiblesActives() {
+    public List<Target> getCiblesActives() {
         return ciblesActives;
     }
 

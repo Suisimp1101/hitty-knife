@@ -14,12 +14,12 @@ import src.model.GameMode;
 import src.model.GameState;
 
 public class EndMenu extends JPanel{
-    private final ImageIcon retryIcon = new ImageIcon("src/ressources/Buttons/Retry.png");
-    private final ImageIcon retrySelectedIcon = new ImageIcon("src/ressources/Buttons/selectedRetry.png");
-    private final ImageIcon menuIcon = new ImageIcon("src/ressources/Buttons/Menu.png");
-    private final ImageIcon menuSelectedIcon = new ImageIcon("src/ressources/Buttons/selectedMenu.png");
-    private final ImageIcon exitIcon = new ImageIcon("src/ressources/Buttons/exit.png");
-    private final ImageIcon exitSelectedIcon = new ImageIcon("src/ressources/Buttons/selectedExit.png");
+    private final ImageIcon retryIcon = new ImageIcon(Window.BASE+"Buttons/Retry.png");
+    private final ImageIcon retrySelectedIcon = new ImageIcon(Window.BASE+"Buttons/selectedRetry.png");
+    private final ImageIcon menuIcon = new ImageIcon(Window.BASE+"Buttons/Menu.png");
+    private final ImageIcon menuSelectedIcon = new ImageIcon(Window.BASE+"Buttons/selectedMenu.png");
+    private final ImageIcon exitIcon = new ImageIcon(Window.BASE+"Buttons/exit.png");
+    private final ImageIcon exitSelectedIcon = new ImageIcon(Window.BASE+"Buttons/selectedExit.png");
 
     private final JLabel retry = new JLabel(retryIcon);
     private final JLabel menu = new JLabel(menuIcon);

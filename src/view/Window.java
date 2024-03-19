@@ -3,6 +3,7 @@ package src.view;
 import javax.swing.JFrame;
 
 public class Window extends JFrame{
+    public static String BASE = "src/ressources/";
     public Window(){
         this.setExtendedState(JFrame.MAXIMIZED_BOTH); 
         this.setUndecorated(true);

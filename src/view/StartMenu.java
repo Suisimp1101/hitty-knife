@@ -11,10 +11,10 @@ import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
 
 public class StartMenu extends JPanel{
-    private final ImageIcon startIcon = new ImageIcon("src/ressources/Buttons/play.png");
-    private final ImageIcon startSelectedIcon = new ImageIcon("src/ressources/Buttons/selectedPlay.png");
-    private final ImageIcon exitIcon = new ImageIcon("src/ressources/Buttons/exit.png");
-    private final ImageIcon exitSelectedIcon = new ImageIcon("src/ressources/Buttons/selectedExit.png");
+    private final ImageIcon startIcon = new ImageIcon(Window.BASE+"Buttons/play.png");
+    private final ImageIcon startSelectedIcon = new ImageIcon(Window.BASE+"Buttons/selectedPlay.png");
+    private final ImageIcon exitIcon = new ImageIcon(Window.BASE+"Buttons/exit.png");
+    private final ImageIcon exitSelectedIcon = new ImageIcon(Window.BASE+"Buttons/selectedExit.png");
 
     private final JLabel start = new JLabel(startIcon);
     private final JLabel exit = new JLabel(exitIcon);

@@ -17,7 +17,7 @@ public class LoadImage {
         try {
             temp=ImageIO.read(new File(path));
         } catch (Exception e) {
-            if(path.equals("src/ressources/erreur.png")){
+            if(path.equals(Window.BASE+"erreur.png")){
                 System.exit(0);
             }
             System.out.println(e.getMessage());
@@ -42,7 +42,7 @@ public class LoadImage {
 
     public static BufferedImage resize(BufferedImage img, int width, int height){
         if (img == null){
-            try {img= ImageIO.read(new File("src/ressources/erreur.png"));} catch (Exception e) {System.out.println(e.getMessage());}
+            try {img= ImageIO.read(new File(Window.BASE+"erreur.png"));} catch (Exception e) {System.out.println(e.getMessage());}
         }
         if (width == -1){width = img.getWidth();} 
         if (height == -1){height = img.getHeight();}
@@ -56,26 +56,26 @@ public class LoadImage {
         return dimg;
     }
     
-    public static LoadImage erreur = new LoadImage("src/ressources/erreur.png", 300, 300);
-    public static LoadImage couteau = new LoadImage("src/ressources/DefaultKnife.png", 128, 128);
-    public static LoadImage redKnife = new LoadImage("src/ressources/RedKnife.png", 128,128);
-    public static LoadImage blueKnife = new LoadImage("src/ressources/BlueKnife.png", 128,128);
-    public static LoadImage lifeKnife = new LoadImage("src/ressources/LifeKnife.png", -1, -1);
-    public static LoadImage cible = new LoadImage("src/ressources/Target.png", 125, 125);
-    public static LoadImage blueTarget = new LoadImage("src/ressources/BlueTarget.png", 125, 125);
-    public static LoadImage goldenTarget = new LoadImage("src/ressources/GoldenTarget.png", 125, 125);
-    public static LoadImage background1 = new LoadImage("src/ressources/background1.png", 1920, 1080);
-    public static LoadImage menuPrincipal = new LoadImage("src/ressources/menu_principal.png", 1920, 1080);
-    public static LoadImage soloButton = new LoadImage("src/ressources/Buttons/SoloButton.png", 350, 250);
-    public static LoadImage coopButton = new LoadImage("src/ressources/Buttons/CoopButton.png", 350, 250);
-    public static LoadImage versusButton = new LoadImage("src/ressources/Buttons/VSButton.png", 350, 250);
-    public static LoadImage imgBOSS1 = new LoadImage("src/ressources/boss1.png", 200, 200);
-    public static LoadImage imgHeart = new LoadImage("src/ressources/coeur.png", -1, -1);
-    public static LoadImage endMenu = new LoadImage("src/ressources/endscreen.jpg", 1920, 1080);
-    public static LoadImage resumeButton = new LoadImage("src/ressources/Buttons/Resume.png", 188, 46);
-    public static LoadImage selectedResumeButton = new LoadImage("src/ressources/Buttons/selectedResume.png", 216, 46);
-    public static LoadImage menuButton = new LoadImage("src/ressources/Buttons/Menu.png", 120, 46);
-    public static LoadImage selectedMenuButton = new LoadImage("src/ressources/Buttons/selectedMenu.png", 148, 46);
-    public static LoadImage exitButton = new LoadImage("src/ressources/Buttons/Exit.png", 120, 46);
-    public static LoadImage selectedExitButton = new LoadImage("src/ressources/Buttons/selectedExit.png", 148, 46);
+    public static LoadImage erreur = new LoadImage(Window.BASE+"erreur.png", 300, 300);
+    public static LoadImage couteau = new LoadImage(Window.BASE+"DefaultKnife.png", 128, 128);
+    public static LoadImage redKnife = new LoadImage(Window.BASE+"RedKnife.png", 128,128);
+    public static LoadImage blueKnife = new LoadImage(Window.BASE+"BlueKnife.png", 128,128);
+    public static LoadImage lifeKnife = new LoadImage(Window.BASE+"LifeKnife.png", -1, -1);
+    public static LoadImage cible = new LoadImage(Window.BASE+"Target.png", 125, 125);
+    public static LoadImage blueTarget = new LoadImage(Window.BASE+"BlueTarget.png", 125, 125);
+    public static LoadImage goldenTarget = new LoadImage(Window.BASE+"GoldenTarget.png", 125, 125);
+    public static LoadImage background1 = new LoadImage(Window.BASE+"background1.png", 1920, 1080);
+    public static LoadImage menuPrincipal = new LoadImage(Window.BASE+"menu_principal.png", 1920, 1080);
+    public static LoadImage soloButton = new LoadImage(Window.BASE+"Buttons/SoloButton.png", 350, 250);
+    public static LoadImage coopButton = new LoadImage(Window.BASE+"Buttons/CoopButton.png", 350, 250);
+    public static LoadImage versusButton = new LoadImage(Window.BASE+"Buttons/VSButton.png", 350, 250);
+    public static LoadImage imgBOSS1 = new LoadImage(Window.BASE+"boss1.png", 200, 200);
+    public static LoadImage imgHeart = new LoadImage(Window.BASE+"coeur.png", -1, -1);
+    public static LoadImage endMenu = new LoadImage(Window.BASE+"endscreen.jpg", 1920, 1080);
+    public static LoadImage resumeButton = new LoadImage(Window.BASE+"Buttons/Resume.png", 188, 46);
+    public static LoadImage selectedResumeButton = new LoadImage(Window.BASE+"Buttons/selectedResume.png", 216, 46);
+    public static LoadImage menuButton = new LoadImage(Window.BASE+"Buttons/Menu.png", 120, 46);
+    public static LoadImage selectedMenuButton = new LoadImage(Window.BASE+"Buttons/selectedMenu.png", 148, 46);
+    public static LoadImage exitButton = new LoadImage(Window.BASE+"Buttons/Exit.png", 120, 46);
+    public static LoadImage selectedExitButton = new LoadImage(Window.BASE+"Buttons/selectedExit.png", 148, 46);
 }

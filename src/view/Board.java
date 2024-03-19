@@ -41,7 +41,7 @@ public class Board extends JPanel{
     int countdownFrameRate = 0;
     boolean slow = false;
     boolean stopped = false;
-    Image animation = Toolkit.getDefaultToolkit().createImage("src/ressources/TargetDestroyed.gif");
+    Image animation = Toolkit.getDefaultToolkit().createImage(Window.BASE+"TargetDestroyed.gif");
     private boolean paused = false;
     private PauseMenu pauseMenu;
 
@@ -56,7 +56,7 @@ public class Board extends JPanel{
 
     public Board(GameMode mode){
         try{
-            font = Font.createFont(Font.TRUETYPE_FONT, Thread.currentThread().getContextClassLoader().getResourceAsStream("src/ressources/Fonts/upheavtt.ttf"));
+            font = Font.createFont(Font.TRUETYPE_FONT, Thread.currentThread().getContextClassLoader().getResourceAsStream(Window.BASE+"Fonts/upheavtt.ttf"));
             font = font.deriveFont(30.0f);
         } catch (Exception e){
             System.out.println(e.getMessage());

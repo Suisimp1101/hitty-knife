@@ -14,7 +14,7 @@ public class Sounds {
     public static void playStartSound(){
         {
             try {
-                File file = new File("src/ressources/Sounds/Title.wav");
+                File file = new File(Window.BASE+"Sounds/Title.wav");
                 AudioInputStream audioStream = AudioSystem.getAudioInputStream(file);
                 Start = AudioSystem.getClip();
 
@@ -35,7 +35,7 @@ public class Sounds {
     public static void playTwoPlayersSound(){
         {
             try {
-                File file = new File("src/ressources/Sounds/TwoPlayers.wav");
+                File file = new File(Window.BASE+"Sounds/TwoPlayers.wav");
                 AudioInputStream audioStream = AudioSystem.getAudioInputStream(file);
                 TwoPlayers = AudioSystem.getClip();
 
@@ -56,7 +56,7 @@ public class Sounds {
     public static void playLevelOneSound(){
         {
             try {
-                File file = new File("src/ressources/Sounds/LevelOne.wav");
+                File file = new File(Window.BASE+"Sounds/LevelOne.wav");
                 AudioInputStream audioStream = AudioSystem.getAudioInputStream(file);
                 LevelOne = AudioSystem.getClip();
 
@@ -77,7 +77,7 @@ public class Sounds {
     public static void playModeSound(){
         {
             try {
-                File file = new File("src/ressources/Sounds/Mode.wav");
+                File file = new File(Window.BASE+"Sounds/Mode.wav");
                 AudioInputStream audioStream = AudioSystem.getAudioInputStream(file);
                 Mode = AudioSystem.getClip();
 
@@ -97,7 +97,7 @@ public class Sounds {
 
     public static void playKnifeThrowSound(){
         try {
-            File file = new File("src/ressources/Sounds/Boing.wav");
+            File file = new File(Window.BASE+"Sounds/Boing.wav");
             AudioInputStream audioStream = AudioSystem.getAudioInputStream(file);
             KnifeThrow = AudioSystem.getClip();
 
@@ -114,7 +114,7 @@ public class Sounds {
 
     public static void playKnifeThrow2Sound(){
         try {
-            File file = new File("src/ressources/Sounds/Yahoo.wav");
+            File file = new File(Window.BASE+"Sounds/Yahoo.wav");
             AudioInputStream audioStream = AudioSystem.getAudioInputStream(file);
             KnifeThrow2 = AudioSystem.getClip();
 
@@ -131,7 +131,7 @@ public class Sounds {
 
     public static void playTargetHitSound(){
         try {
-            File file = new File("src/ressources/Sounds/Hurt.wav");
+            File file = new File(Window.BASE+"Sounds/Hurt.wav");
             AudioInputStream audioStream = AudioSystem.getAudioInputStream(file);
             TargetHit = AudioSystem.getClip();
 
@@ -148,7 +148,7 @@ public class Sounds {
 
     public static void playTargetDestroyedSound(){
         try {
-            File file = new File("src/ressources/Sounds/Breaking.wav");
+            File file = new File(Window.BASE+"Sounds/Breaking.wav");
             AudioInputStream audioStream = AudioSystem.getAudioInputStream(file);
             TargetDestroyed = AudioSystem.getClip();
 
@@ -165,7 +165,7 @@ public class Sounds {
 
     public static void playSelectedSound(){
         try {
-            File file = new File("src/ressources/Sounds/Selected.wav");
+            File file = new File(Window.BASE+"Sounds/Selected.wav");
             AudioInputStream audioStream = AudioSystem.getAudioInputStream(file);
             Selected = AudioSystem.getClip();
 
@@ -182,7 +182,7 @@ public class Sounds {
 
     public static void playPauseSound(){
         try {
-            File file = new File("src/ressources/Sounds/Pause.wav");
+            File file = new File(Window.BASE+"Sounds/Pause.wav");
             AudioInputStream audioStream = AudioSystem.getAudioInputStream(file);
             Pause = AudioSystem.getClip();
 
