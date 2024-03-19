@@ -17,7 +17,7 @@ public class GameState {
     private int level;
     private Players[] actualPlayers;
     private GameMode gameMode;
-    private int maxScore;
+    private int maxScore=0;
     private static List<Target> ciblesActives;
 
 
