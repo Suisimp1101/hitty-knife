@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.Scanner;
 import java.io.File;
+import java.io.FileNotFoundException;
 import java.io.PrintWriter;
 import java.util.ArrayList;
 
@@ -17,7 +18,7 @@ public class GameState {
     private int level;
     private Players[] actualPlayers;
     private GameMode gameMode;
-    private int maxScore=0;
+    private int maxScore;
     private static List<Target> ciblesActives;
 
 
@@ -69,10 +70,11 @@ public class GameState {
             Scanner scanData = new Scanner(new File(Window.BASE+"Data/ScoreData"));
             maxScore = Integer.valueOf(scanData.nextLine().split(":")[1]);
             scanData.close();
+        } catch (FileNotFoundException e){
+            maxScore=0;
         } catch (Exception e){
             System.out.println(e.getMessage());
         }
-        System.out.println("Le score maximum est :"+maxScore);
         gameMode = mode;
         ciblesActives = new ArrayList<Target>();
         actualPlayers = new Players[gameMode.getNbKnife()];
