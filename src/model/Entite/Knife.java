@@ -123,94 +123,26 @@ public class Knife extends AncestorEntity {
     //public static Coord debugPoint = new Coord(0,0); //debug
     @Override
     public void deplacementBezier() {
-        if (vectDeplacement != null && deplacementSpeed > 0) {
-            if(!initialized) {
-                progression = 0;
-                int distanceBetweenOriginEnd = (int) euclidianDistance(vectDeplacement.getOrigine(), vectDeplacement.getArrive());
-                numberOfPoints = distanceBetweenOriginEnd / deplacementSpeed;
-                direction = new ArrayList<>();
-                Coord controlPoint = vectDeplacement.getOrigine().clone();
-                
-                int x1 = vectDeplacement.getOrigine().getX();
-                int x2 = vectDeplacement.getArrive().getX();
-                int y1 = vectDeplacement.getOrigine().getY();
-                int y2 = vectDeplacement.getArrive().getY();
-                
-                if(typeDeplacement == straightDeplacement) {
-                    if(x1 == x2) {
-                        //je suppose que y1 != y2
-                        controlPoint.setY(Math.min(y1, y2) + distanceBetweenOriginEnd/2);
-                    } else if(y1 == y2) {
-                        //je suppose que x1 != x2
-                        controlPoint.setX(Math.min(x1, x2) + distanceBetweenOriginEnd/2);
+        super.deplacementBezier();
+        if(initialized) {
+            hitbox.translate(0, 0, this.actualRotation);
+            if (knifeOut()){
+                owner.incrementLives(-1);
+                owner.setCombo(0);
+
+                if(owner.getLives()>0){
+                    if (getGameState().getGameMode() == GameMode.FOLLOWMODE) {
+                        /* VALEUR DE ORIGINSTRAIGHT TEMPORAIRE, A CHANGER DANS LE GAMEMODE */
+                        //utilisé seulement pour avoir un point de respawn correct pour ce mode de jeu, à modifier
+                        Straight temporaryOriginStraight = new Straight(new Coord((int) Board.tailleEcran.getWidth()/2-LoadImage.couteau.getSprite().getWidth()/2, (int) Board.tailleEcran.getHeight()-LoadImage.couteau.getSprite().getHeight()), new Coord((int) Board.tailleEcran.getWidth()/2-LoadImage.couteau.getSprite().getWidth()/2, (int) Board.tailleEcran.getHeight()-LoadImage.couteau.getSprite().getWidth()));
+                        this.vectDeplacement = temporaryOriginStraight;
                     } else {
-                        //je suppose que x1 != x2 et y1 != y2
-                        controlPoint.setX(Math.min(x1, x2) + Math.abs(x1-x2)/2);
-                        controlPoint.setY(Math.min(y1, y2) + Math.abs(y1-y2)/2);
+                        this.startRotation();
+                        this.vectDeplacement = game.getGameMode().getOriginsVect()[this.getPlayerNumber()].clone();
+
                     }
-                } else if(typeDeplacement == upperCurvedDeplacement) {
-                    if(x1 == x2) {
-                        //je suppose que y1 != y2
-                        controlPoint = new Coord(x1 + distanceBetweenOriginEnd, Math.min(y1,y2) + distanceBetweenOriginEnd/2);
-                    } else if(y1 == y2) {
-                        //je suppose que x1 != x2
-                        controlPoint = new Coord(Math.min(x1,x2) + distanceBetweenOriginEnd/2, y1 - distanceBetweenOriginEnd);
-                    } else {
-                        //je suppose que x1 != x2 et y1 != y2
-                        controlPoint = new Coord(Math.max(x1, x2), Math.min(y1,y2));
-                    }
-                } else if (typeDeplacement == lowerCurvedDeplacement) {
-                    if(x1 == x2) {
-                        //je suppose que y1 != y2
-                        controlPoint = new Coord(x1 - distanceBetweenOriginEnd, Math.min(y1,y2) + distanceBetweenOriginEnd/2);
-                    } else if(y1 == y2) {
-                        //je suppose que x1 != x2
-                        controlPoint = new Coord(Math.min(x1,x2) + distanceBetweenOriginEnd/2, y1 + distanceBetweenOriginEnd);
-                    } else {
-                        //je suppose que x1 != x2 et y1 != y2
-                        controlPoint = new Coord(Math.min(x1, x2), Math.max(y1,y2));
-                    }
-                }
-
-                //debugPoint = controlPoint; //debug
-
-                for(int i = 0; i < numberOfPoints; i++) {
-                    progression = (double) i / (double) numberOfPoints;
-                    int x = (int) Math.round(Math.pow((1-progression),2) * x1 + 2 * (1-progression) * progression * controlPoint.getX() +
-                        Math.pow(progression, 2) * x2);
-
-                    int y = (int) Math.round(Math.pow((1-progression),2) * y1 + 2 * (1-progression) * progression * controlPoint.getY() + 
-                        Math.pow(progression, 2) * y2);
-
-                    direction.add(new Coord(x, y));
-                    initialized = true;
-                }
-            }
-            if(initialized) {
-                hitbox.translate(direction.get(0).getX()-actualPos.getX(), direction.get(0).getY() - actualPos.getY(), this.getActualRotation());
-                actualPos.translate(direction.get(0).getX()-actualPos.getX(), direction.get(0).getY() - actualPos.getY());;
-                direction.remove(0);
-                if(objectifAtteint() || direction.size() == 0) {
-                    vectDeplacement = vectDeplacement.getVecteurInverse();
+                    this.updatePos(game);
                     initialized = false;
-                    return;
-                } else if (knifeOut()){
-                    owner.incrementLives(-1);
-                    owner.setCombo(0);
-        
-                    if(owner.getLives()>0){
-                        if (getGameState().getGameMode() == GameMode.FOLLOWMODE) {
-                            /* VALEUR DE ORIGINSTRAIGHT TEMPORAIRE, A CHANGER DANS LE GAMEMODE */
-                            Straight temporaryOriginStraight = new Straight(new Coord((int) Board.tailleEcran.getWidth()/2-LoadImage.couteau.getSprite().getWidth()/2, (int) Board.tailleEcran.getHeight()-LoadImage.couteau.getSprite().getHeight()), new Coord((int) Board.tailleEcran.getWidth()/2-LoadImage.couteau.getSprite().getWidth()/2, (int) Board.tailleEcran.getHeight()-LoadImage.couteau.getSprite().getWidth()));
-                            this.vectDeplacement = temporaryOriginStraight;
-                        } else {
-                            this.startRotation();
-                            this.vectDeplacement = game.getGameMode().getOriginsVect()[this.getPlayerNumber()].clone();
-                            
-                        }
-                        this.updatePos(game);
-                        initialized = false;
-                    }
                 }
             }
         }

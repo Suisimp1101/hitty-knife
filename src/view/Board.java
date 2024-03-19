@@ -221,7 +221,6 @@ public class Board extends JPanel{
         animationDestruction(g);
 
         //g.drawOval(AncestorEntity.debugPoint.getX()-10, AncestorEntity.debugPoint.getY()-10, 20, 20); //debug Bezier
-        //g.drawOval(Knife.point.getX()-10, Knife.point.getY()-10, 20, 20); //debug Bezier Knife
 
         if (paused) {
             Graphics2D g2d = (Graphics2D) g.create();
