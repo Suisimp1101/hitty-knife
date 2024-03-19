@@ -7,6 +7,8 @@ import src.model.Straight;
 import src.view.Board;
 import src.view.LoadImage;
 import src.view.Sounds;
+
+import java.awt.geom.Rectangle2D;
 import java.util.Timer;
 import java.util.TimerTask;
 
@@ -79,6 +81,16 @@ public class Target extends AncestorEntity {
         }
         else{
             Sounds.playTargetHitSound();
+        }
+    }
+
+    @Override
+    public void deplacementBezier() {
+        super.deplacementBezier();
+        if(initialized) {
+            if (isOut()) {
+                this.destroy();
+            }
         }
     }
 

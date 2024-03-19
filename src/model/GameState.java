@@ -119,7 +119,6 @@ public class GameState {
 
     /**
      * Fonction update(), qui met à jour le model du jeu, elle sera appelée dans le timer de rafraichissement
-     * 
      * doit : 
      *  -mettre en place les déplacements (appeler les fonctions de déplacements sur tout les objets)
      *  -
@@ -228,7 +227,10 @@ public class GameState {
                 break;
             
             case FOLLOWMODE :
-
+                newTarget = Target.initialiseTarget(0, new Straight(pos1.clone(), new Coord(pos1.getX(), (int)Board.tailleEcran.getHeight() + 100)));
+                newTarget.setGameState(this);
+                newTarget.setDeplacementSpeed(1);
+                addTargets(newTarget);
                 break;
         }
     }
@@ -262,7 +264,7 @@ public class GameState {
                 break;
 
             case COOP :
-                if(getCiblesActives().size()<1){
+                if(getCiblesActives().isEmpty()){
                     spawnTarget(100,(int) Board.tailleEcran.getWidth() - 100,50, (int) Board.tailleEcran.getHeight()/2-300);
                 }
                 break;
@@ -278,10 +280,9 @@ public class GameState {
                 break;
 
             case FOLLOWMODE:
-                /*
-                 * A CHANGER EN UN MODE OU LES CIBLES APPARAISSENT ET DISPARAISSENT
-                 */
-                
+                if(getCiblesActives().size() < 5) {
+                    spawnTarget(100,(int) Board.tailleEcran.getWidth() - 100, 50, (int) Board.tailleEcran.getHeight()/2-900);
+                }
                 break;
         }
     }
