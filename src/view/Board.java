@@ -183,7 +183,7 @@ public class Board extends JPanel{
         this.setVisible(false);
         Window frame = (Window) SwingUtilities.windowForComponent(this);
         frame.getContentPane().remove(this);
-        EndMenu end= new EndMenu((int) tailleEcran.getWidth(), (int) tailleEcran.getHeight(),game);
+        EndMenuLose end= new EndMenuLose((int) tailleEcran.getWidth(), (int) tailleEcran.getHeight(),game);
         switch(this.game.getGameMode()){
             case SOLO:
                 Sounds.stopLevel1Sound();

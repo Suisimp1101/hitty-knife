@@ -1,6 +1,8 @@
 package src.view;
 
+import java.awt.Color;
 import java.awt.Dimension;
+import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
@@ -13,7 +15,7 @@ import javax.swing.SwingUtilities;
 import src.model.GameMode;
 import src.model.GameState;
 
-public class EndMenu extends JPanel{
+public class EndMenuLose extends JPanel{
     private final ImageIcon retryIcon = new ImageIcon(Window.BASE+"Buttons/Retry.png");
     private final ImageIcon retrySelectedIcon = new ImageIcon(Window.BASE+"Buttons/selectedRetry.png");
     private final ImageIcon menuIcon = new ImageIcon(Window.BASE+"Buttons/Menu.png");
@@ -25,12 +27,21 @@ public class EndMenu extends JPanel{
     private final JLabel menu = new JLabel(menuIcon);
     private final JLabel exit = new JLabel(exitIcon);
 
-    public EndMenu(int width, int height, GameState game){
+    private JLabel defeatText;
+    private Font font;
+
+    public EndMenuLose(int width, int height, GameState game){
         setLayout(null);
         setPreferredSize(new Dimension(width, height));
         setVisible(true);
 
-        EndMenu end = this;
+        EndMenuLose end = this;
+        try{
+            font= Font.createFont(Font.TRUETYPE_FONT, Thread.currentThread().getContextClassLoader().getResourceAsStream(Window.BASE+"Fonts/upheavtt.ttf"));
+            font = font.deriveFont(80.0f);
+        } catch(Exception e){
+            System.out.println(e.getMessage());
+        }
 
         retry.addMouseListener(new MouseAdapter() {
             @Override
@@ -119,6 +130,12 @@ public class EndMenu extends JPanel{
         exit.setBounds(width/2-100, height/2 + 180, 74, 23);
         exit.setVisible(true);
         add(exit);
+
+        defeatText = new JLabel("Défaite");
+        defeatText.setForeground(Color.BLACK);
+        defeatText.setBounds(750, 100, 2000, 40);
+        defeatText.setFont(font);
+        add(defeatText);
 
     }
 
