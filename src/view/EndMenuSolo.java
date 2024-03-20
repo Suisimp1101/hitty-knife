@@ -27,10 +27,10 @@ public class EndMenuSolo extends JPanel{
     private final JLabel menu = new JLabel(menuIcon);
     private final JLabel exit = new JLabel(exitIcon);
 
-    private JLabel defeatText;
+    private JLabel scoreText,HighscoreText,newHighscoreText;
     private Font font;
 
-    public EndMenuSolo(int width, int height, GameState game){
+    public EndMenuSolo(int width, int height,GameState game){
         setLayout(null);
         setPreferredSize(new Dimension(width, height));
         setVisible(true);
@@ -47,24 +47,8 @@ public class EndMenuSolo extends JPanel{
             @Override
             public void mouseClicked(MouseEvent e) {
                 Sounds.playSelectedSound();
-                initializeGame(game.getGameMode());
-                switch(game.getGameMode()){
-                    case SOLO:
-                        Sounds.playLevelOneSound();;
-                        break;
-        
-                    case COOP:
-                        Sounds.playTwoPlayersSound();
-                        break;
-                    
-                    case VERSUS:
-                        Sounds.playTwoPlayersSound();
-                        break;
-                    
-                    case FOLLOWMODE:
-                        Sounds.playLevelOneSound();
-                        break;
-                }
+                Sounds.playLevelOneSound();
+                initializeGame(GameMode.SOLO);
             }
 
             @Override
@@ -131,12 +115,17 @@ public class EndMenuSolo extends JPanel{
         exit.setVisible(true);
         add(exit);
 
-        defeatText = new JLabel("Défaite");
-        defeatText.setForeground(Color.BLACK);
-        defeatText.setBounds(750, 100, 2000, 40);
-        defeatText.setFont(font);
-        add(defeatText);
+        scoreText = new JLabel("Votre score : " + Integer.toString(game.getTotalScore()));
+        scoreText.setForeground(Color.BLACK);
+        scoreText.setBounds(600, 200, 2000, 40);
+        scoreText.setFont(font);
+        add(scoreText);
 
+        HighscoreText = new JLabel("Highscore : " + Integer.toString(game.getMaxScore()));
+        HighscoreText.setForeground(Color.BLACK);
+        HighscoreText.setBounds(600, 300, 2000, 40);
+        HighscoreText.setFont(font);
+        add(HighscoreText);
     }
 
     public void initializeGame(GameMode mode) {

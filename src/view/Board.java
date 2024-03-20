@@ -186,7 +186,7 @@ public class Board extends JPanel{
         switch(this.game.getGameMode()){
             case SOLO:
                 Sounds.stopLevel1Sound();
-                EndMenuSolo end= new EndMenuSolo((int) tailleEcran.getWidth(), (int) tailleEcran.getHeight(),game);
+                EndMenuSolo end= new EndMenuSolo((int) tailleEcran.getWidth(), (int) tailleEcran.getHeight(), this.game);
                 frame.add(end);
                 end.requestFocusInWindow();
                 end.setVisible(true);
@@ -195,7 +195,7 @@ public class Board extends JPanel{
 
             case COOP:
                 Sounds.stopTwoPlayersSound();
-                EndMenuCoop endCoop= new EndMenuCoop((int) tailleEcran.getWidth(), (int) tailleEcran.getHeight(),game);
+                EndMenuCoop endCoop= new EndMenuCoop((int) tailleEcran.getWidth(), (int) tailleEcran.getHeight(), this.game);
                 frame.add(endCoop);
                 endCoop.requestFocusInWindow();
                 endCoop.setVisible(true);

@@ -27,7 +27,7 @@ public class EndMenuCoop extends JPanel{
     private final JLabel menu = new JLabel(menuIcon);
     private final JLabel exit = new JLabel(exitIcon);
 
-    private JLabel scoreText;
+    private JLabel scoreText, HighscoreText, newHighscoreText;
     private Font font;
 
     public EndMenuCoop(int width, int height, GameState game){
@@ -47,8 +47,8 @@ public class EndMenuCoop extends JPanel{
             @Override
             public void mouseClicked(MouseEvent e) {
                 Sounds.playSelectedSound();
-                initializeGame(GameMode.COOP);
                 Sounds.playTwoPlayersSound();
+                initializeGame(GameMode.COOP);
             }
 
             @Override
@@ -115,11 +115,17 @@ public class EndMenuCoop extends JPanel{
         exit.setVisible(true);
         add(exit);
 
-        scoreText = new JLabel("Votre score :");
+        scoreText = new JLabel("Votre score : " + Integer.toString(game.getTotalScore()));
         scoreText.setForeground(Color.BLACK);
-        scoreText.setBounds(750, 100, 2000, 40);
+        scoreText.setBounds(600, 200, 2000, 40);
         scoreText.setFont(font);
         add(scoreText);
+
+        HighscoreText = new JLabel("Highscore : " + Integer.toString(game.getMaxScore()));
+        HighscoreText.setForeground(Color.BLACK);
+        HighscoreText.setBounds(600, 300, 2000, 40);
+        HighscoreText.setFont(font);
+        add(HighscoreText);
 
     }
 

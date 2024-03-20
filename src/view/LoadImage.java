@@ -79,4 +79,5 @@ public class LoadImage {
     public static LoadImage selectedExitButton = new LoadImage(Window.BASE+"Buttons/selectedExit.png", 148, 46);
     public static LoadImage endMenuSolo = new LoadImage(Window.BASE+"endscreenSolo.jpg", 1920, 1080);
     public static LoadImage endMenuCoop = new LoadImage(Window.BASE+"endscreenCoop.png", 1920, 1080);
+    public static LoadImage endMenuVs = new LoadImage(Window.BASE+"endscreenVS.png", 1920, 1080);
 }   

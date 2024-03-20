@@ -34,6 +34,18 @@ public class GameState {
         return ciblesActives;
     }
 
+    public int getMaxScore(){
+        return maxScore;
+    }
+
+    public int getTotalScore(){
+        int score = 0;
+        for(Players p : actualPlayers){
+            score += p.getScore();
+        }
+        return score;
+    }
+
     /**
      * Adds targets in game
      * @param c : an array of Targets to add in-game
