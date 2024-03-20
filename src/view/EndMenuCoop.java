@@ -27,7 +27,7 @@ public class EndMenuCoop extends JPanel{
     private final JLabel menu = new JLabel(menuIcon);
     private final JLabel exit = new JLabel(exitIcon);
 
-    private JLabel scoreText, HighscoreText, newHighscoreText;
+    private JLabel scoreText, HighscoreText;
     private Font font;
 
     public EndMenuCoop(int width, int height, GameState game){

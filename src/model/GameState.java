@@ -46,6 +46,16 @@ public class GameState {
         return score;
     }
 
+    public int getWinner(){
+        if(this.actualPlayers[0].getScore()>this.actualPlayers[1].getScore()){
+            return this.actualPlayers[0].getPlayerNumber()+1;
+        }else if(this.actualPlayers[0].getScore()<this.actualPlayers[1].getScore()){
+            return this.actualPlayers[1].getPlayerNumber()+1;
+        }else{
+            return -1;
+        }
+    }
+
     /**
      * Adds targets in game
      * @param c : an array of Targets to add in-game

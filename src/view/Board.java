@@ -204,6 +204,11 @@ public class Board extends JPanel{
             
             case VERSUS:
                 Sounds.stopTwoPlayersSound();
+                EndMenuVs endVs= new EndMenuVs((int) tailleEcran.getWidth(), (int) tailleEcran.getHeight(), this.game, this.game.getWinner());
+                frame.add(endVs);
+                endVs.requestFocusInWindow();
+                endVs.setVisible(true);
+                frame.validate();
                 break;
             
             case FOLLOWMODE:
