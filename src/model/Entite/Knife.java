@@ -90,7 +90,9 @@ public class Knife extends AncestorEntity {
     }
 
     public void launchKnife(){
-        this.stopRotation();
+        if (game.getGameMode() != GameMode.FOLLOWMODE) {
+            this.stopRotation();
+        }
         int x = (int)Math.round( this.getActualPos().getX()+(this.getHitbox().getContenu().getBounds2D().getWidth()/2) );
         int y = (int)Math.round( this.getActualPos().getY() + (this.getHitbox().getContenu().getBounds2D().getHeight()/2) );
         Coord pointe=new Coord(getCos(this.actualRotation)+x,getSin(this.actualRotation)+y);
@@ -98,35 +100,13 @@ public class Knife extends AncestorEntity {
         initialized = false;
     } 
 
-    /*
-     * return true if all the image of the knife is out of the bounds of the screen 
-     */
-    public boolean knifeOut(){
-        Rectangle2D bordure = this.hitbox.getContenu().getBounds2D();
-        double x1 = bordure.getX();
-        double x2 = bordure.getX() + bordure.getWidth();
-        double y1 = bordure.getY();
-        double y2 = bordure.getY()+bordure.getHeight();
-        if (x1 > Board.tailleEcran.getWidth() && x2 > Board.tailleEcran.getWidth()){
-            return true;
-        } else if (y1 > Board.tailleEcran.getHeight() && y1 > Board.tailleEcran.getHeight()) {
-            return true;
-        } else if (x1 < 0 && x2 < 0){
-            return true;
-        } else if (y1<0 && y2<0){
-            return true;
-        } else {
-            return false;
-        }
-    }
-    
     //public static Coord debugPoint = new Coord(0,0); //debug
     @Override
     public void deplacementBezier() {
         super.deplacementBezier();
         if(initialized) {
             hitbox.translate(0, 0, this.actualRotation);
-            if (knifeOut()){
+            if (isOut()){
                 if (game.getGameMode() == GameMode.COOP){
                     for (Players p:game.getPlayers()){
                         p.incrementLives(-1);

@@ -1,11 +1,13 @@
 package src.model.Entite;
 
+import java.awt.geom.Rectangle2D;
 import java.util.ArrayList;
 
 import src.model.Coord;
 import src.model.Hitbox;
 import src.model.Straight;
 import src.model.GameState;
+import src.view.Board;
 import src.view.LoadImage;
 
 
@@ -99,6 +101,28 @@ public abstract class AncestorEntity {
 
     public boolean isMoving() {
         return initialized;
+    }
+
+    /*
+     * return true if all the image of the entity is out of the bounds of the screen
+     */
+    public boolean isOut(){
+        Rectangle2D bordure = this.hitbox.getContenu().getBounds2D();
+        double x1 = bordure.getX();
+        double x2 = bordure.getX() + bordure.getWidth();
+        double y1 = bordure.getY();
+        double y2 = bordure.getY()+bordure.getHeight();
+        if (x1 > Board.tailleEcran.getWidth() && x2 > Board.tailleEcran.getWidth()){
+            return true;
+        } else if (y1 > Board.tailleEcran.getHeight() && y1 > Board.tailleEcran.getHeight()) {
+            return true;
+        } else if (x1 < 0 && x2 < 0){
+            return true;
+        } else if (y1<0 && y2<0){
+            return true;
+        } else {
+            return false;
+        }
     }
 
     //public static Coord debugPoint = new Coord(0, 0); //debug (affiche un rond indiquant le point de controle (voir deplacementBezier)

@@ -127,7 +127,6 @@ public class GameState {
 
     /**
      * Fonction update(), qui met à jour le model du jeu, elle sera appelée dans le timer de rafraichissement
-     * 
      * doit : 
      *  -mettre en place les déplacements (appeler les fonctions de déplacements sur tout les objets)
      *  -
@@ -137,7 +136,6 @@ public class GameState {
             //déplace les couteaux (mise à jour des coord)
             actualPlayers[i].getKnife().addRotation();
             actualPlayers[i].getKnife().deplacementBezier();
-            //couteauxActifs.get(i).deplacementBezier(this);
             for(int j = 0; j < ciblesActives.size(); j++) {
                 //vérifie les collisions couteau/cible
                 if(actualPlayers[i].getKnife().collision(ciblesActives.get(j))){
@@ -236,7 +234,10 @@ public class GameState {
                 break;
             
             case FOLLOWMODE :
-
+                newTarget = Target.initialiseTarget(0, new Straight(pos1.clone(), new Coord(pos1.getX(), (int)Board.tailleEcran.getHeight() + 100)));
+                newTarget.setGameState(this);
+                newTarget.setDeplacementSpeed(1);
+                addTargets(newTarget);
                 break;
         }
     }
@@ -270,7 +271,7 @@ public class GameState {
                 break;
 
             case COOP :
-                if(getCiblesActives().size()<1){
+                if(getCiblesActives().isEmpty()){
                     spawnTarget(100,(int) Board.tailleEcran.getWidth() - 100,50, (int) Board.tailleEcran.getHeight()/2-300);
                 }
                 break;
@@ -286,10 +287,9 @@ public class GameState {
                 break;
 
             case FOLLOWMODE:
-                /*
-                 * A CHANGER EN UN MODE OU LES CIBLES APPARAISSENT ET DISPARAISSENT
-                 */
-                
+                if(getCiblesActives().size() < 5) {
+                    spawnTarget(100,(int) Board.tailleEcran.getWidth() - 100, 50, (int) Board.tailleEcran.getHeight()/2-900);
+                }
                 break;
         }
     }
@@ -315,6 +315,12 @@ public class GameState {
             case COOP :
                 p.incrementCombo(1);
                 p.incrementScore(p.getCombo()*4);
+                break;
+
+            case FOLLOWMODE:
+                p.incrementCombo(1);
+                p.incrementScore(p.getCombo());
+                //il faut rajouter la perte de points quand une cible sort de l'écran
                 break;
         }
     }
