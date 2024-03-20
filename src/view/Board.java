@@ -186,7 +186,7 @@ public class Board extends JPanel{
         switch(this.game.getGameMode()){
             case SOLO:
                 Sounds.stopLevel1Sound();
-                EndMenuSolo end= new EndMenuSolo((int) tailleEcran.getWidth(), (int) tailleEcran.getHeight(), this.game);
+                EndMenuSolo end = new EndMenuSolo((int) tailleEcran.getWidth(), (int) tailleEcran.getHeight(), this.game);              //crée un écran de fin pour le mode Solo
                 frame.add(end);
                 end.requestFocusInWindow();
                 end.setVisible(true);
@@ -195,7 +195,7 @@ public class Board extends JPanel{
 
             case COOP:
                 Sounds.stopTwoPlayersSound();
-                EndMenuCoop endCoop= new EndMenuCoop((int) tailleEcran.getWidth(), (int) tailleEcran.getHeight(), this.game);
+                EndMenuCoop endCoop = new EndMenuCoop((int) tailleEcran.getWidth(), (int) tailleEcran.getHeight(), this.game);          //crée un écran de fin pour le mode Coop
                 frame.add(endCoop);
                 endCoop.requestFocusInWindow();
                 endCoop.setVisible(true);
@@ -204,7 +204,7 @@ public class Board extends JPanel{
             
             case VERSUS:
                 Sounds.stopTwoPlayersSound();
-                EndMenuVs endVs= new EndMenuVs((int) tailleEcran.getWidth(), (int) tailleEcran.getHeight(), this.game, this.game.getWinner());
+                EndMenuVs endVs = new EndMenuVs((int) tailleEcran.getWidth(), (int) tailleEcran.getHeight(), this.game, this.game.getWinner());     //crée un écran de fin pour le mode Versus
                 frame.add(endVs);
                 endVs.requestFocusInWindow();
                 endVs.setVisible(true);
@@ -213,6 +213,11 @@ public class Board extends JPanel{
             
             case FOLLOWMODE:
                 Sounds.stopLevel1Sound();
+                EndMenuFollow endFollow = new EndMenuFollow((int) tailleEcran.getWidth(), (int) tailleEcran.getHeight(), this.game);    //crée un écran de fin pour le mode Follow
+                frame.add(endFollow);
+                endFollow.requestFocusInWindow();
+                endFollow.setVisible(true);
+                frame.validate();
                 break;
         }
         

@@ -133,9 +133,9 @@ public class EndMenuCoop extends JPanel{
         setVisible(false);
         Window frame = (Window) SwingUtilities.getWindowAncestor(this);
         frame.getContentPane().remove(this);
-        Board board = new Board(mode); // Create an instance of Board
+        Board board = new Board(mode); 
         frame.add(board);
-        board.requestFocusInWindow(); // Request focus for the Board component
+        board.requestFocusInWindow();
     }
 
     @Override

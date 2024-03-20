@@ -140,13 +140,13 @@ public class EndMenuVs extends JPanel{
         winnerText.setFont(font);
         add(winnerText);
 
-        score1Text = new JLabel("Player 1's score : " + Integer.toString(game.getPlayers()[0].getScore()));
+        score1Text = new JLabel("Player 1 score : " + Integer.toString(game.getPlayers()[0].getScore()));
         score1Text.setForeground(Color.BLACK);
         score1Text.setBounds(100, 200, 2000, 40);
         score1Text.setFont(font);
         add(score1Text);
 
-        score2Text = new JLabel("Player 2's score : " + Integer.toString(game.getPlayers()[1].getScore()));
+        score2Text = new JLabel("Player 2 score : " + Integer.toString(game.getPlayers()[1].getScore()));
         score2Text.setForeground(Color.BLACK);
         score2Text.setBounds(100, 300, 2000, 40);
         score2Text.setFont(font);
@@ -164,9 +164,9 @@ public class EndMenuVs extends JPanel{
         setVisible(false);
         Window frame = (Window) SwingUtilities.getWindowAncestor(this);
         frame.getContentPane().remove(this);
-        Board board = new Board(mode); // Create an instance of Board
+        Board board = new Board(mode);
         frame.add(board);
-        board.requestFocusInWindow(); // Request focus for the Board component
+        board.requestFocusInWindow();
     }
 
     @Override

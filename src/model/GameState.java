@@ -35,10 +35,10 @@ public class GameState {
     }
 
     public int getMaxScore(){
-        return maxScore;
+        return maxScore;            //renvoie le Highscore du mode concerné
     }
 
-    public int getTotalScore(){
+    public int getTotalScore(){         //renvoie le score de(s) joueur(s) 
         int score = 0;
         for(Players p : actualPlayers){
             score += p.getScore();
@@ -46,7 +46,7 @@ public class GameState {
         return score;
     }
 
-    public int getWinner(){
+    public int getWinner(){         //renvoie le chiffre du gagnant du mode Versus
         if(this.actualPlayers[0].getScore()>this.actualPlayers[1].getScore()){
             return this.actualPlayers[0].getPlayerNumber()+1;
         }else if(this.actualPlayers[0].getScore()<this.actualPlayers[1].getScore()){
