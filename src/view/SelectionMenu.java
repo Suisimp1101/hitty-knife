@@ -28,7 +28,10 @@ public class SelectionMenu extends JPanel {
     private ImageIcon followModeIcon = new ImageIcon(imageErreur);
     private Font font;
     private Scanner scan;
-    private int maxScore;
+    private int scoreSOLO;
+    private int scoreCOOP;
+    private int scoreVERSUS;
+    private int scoreFOLLOW;
 
     public SelectionMenu(int width, int height) {
 
@@ -43,10 +46,16 @@ public class SelectionMenu extends JPanel {
             font = Font.createFont(Font.TRUETYPE_FONT, Thread.currentThread().getContextClassLoader().getResourceAsStream(Window.BASE+"Fonts/upheavtt.ttf"));
             font = font.deriveFont(80.0f);
             Scanner scanData = new Scanner(new File(Window.BASE+"Data/ScoreData"));
-            maxScore = Integer.valueOf(scanData.nextLine().split(":")[1]);
+            scoreSOLO = Integer.valueOf(scanData.nextLine().split(":")[1]);
+            scoreCOOP = Integer.valueOf(scanData.nextLine().split(":")[1]);
+            scoreVERSUS = Integer.valueOf(scanData.nextLine().split(":")[1]);
+            scoreFOLLOW = Integer.valueOf(scanData.nextLine().split(":")[1]);
             scanData.close();
         } catch (FileNotFoundException e){
-            maxScore=0;
+            scoreSOLO=0;
+            scoreCOOP=0;
+            scoreVERSUS=0;
+            scoreFOLLOW=0;
         } catch (Exception e){
             System.out.println(e.getMessage());
         }
@@ -152,7 +161,15 @@ public class SelectionMenu extends JPanel {
     public void paintComponent(Graphics g) {
         super.paintComponent(g);
         setBackground(new Color(22, 34, 201));
-        g.setFont(font);
-        g.drawString("Maximum Score : "+maxScore, 500, 300);
+        drawMaxScore(g);
     } 
+
+    public void drawMaxScore(Graphics g){
+        g.setFont(font.deriveFont(30.0f));
+        g.drawString("Max Score : "+scoreSOLO, (int)Math.round(solo.getBounds().getLocation().getX()+solo.getWidth()/5), (int)Math.round(solo.getBounds().getLocation().getY() + solo.getHeight()));
+        g.drawString("Max Score : "+scoreCOOP, (int)Math.round(coop.getBounds().getLocation().getX()+coop.getWidth()/5), (int)Math.round(coop.getBounds().getLocation().getY() + coop.getHeight()));
+        g.drawString("Max Score : "+scoreVERSUS, (int)Math.round(versus.getBounds().getLocation().getX()+versus.getWidth()/5), (int)Math.round(versus.getBounds().getLocation().getY() + versus.getHeight()));
+        g.drawString("Max Score : "+scoreFOLLOW, (int)Math.round(followMode.getBounds().getLocation().getX()+followMode.getWidth()/5), (int)Math.round(followMode.getBounds().getLocation().getY() + followMode.getHeight()));
+    }
+
 }
