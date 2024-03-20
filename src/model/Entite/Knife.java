@@ -90,7 +90,9 @@ public class Knife extends AncestorEntity {
     }
 
     public void launchKnife(){
-        this.stopRotation();
+        if (game.getGameMode() != GameMode.FOLLOWMODE) {
+            this.stopRotation();
+        }
         int x = (int)Math.round( this.getActualPos().getX()+(this.getHitbox().getContenu().getBounds2D().getWidth()/2) );
         int y = (int)Math.round( this.getActualPos().getY() + (this.getHitbox().getContenu().getBounds2D().getHeight()/2) );
         Coord pointe=new Coord(getCos(this.actualRotation)+x,getSin(this.actualRotation)+y);

@@ -128,7 +128,6 @@ public class GameState {
             //déplace les couteaux (mise à jour des coord)
             actualPlayers[i].getKnife().addRotation();
             actualPlayers[i].getKnife().deplacementBezier();
-            //couteauxActifs.get(i).deplacementBezier(this);
             for(int j = 0; j < ciblesActives.size(); j++) {
                 //vérifie les collisions couteau/cible
                 if(actualPlayers[i].getKnife().collision(ciblesActives.get(j))){
@@ -308,6 +307,12 @@ public class GameState {
             case COOP :
                 p.incrementCombo(1);
                 p.incrementScore(p.getCombo()*4);
+                break;
+
+            case FOLLOWMODE:
+                p.incrementCombo(1);
+                p.incrementScore(p.getCombo());
+                //il faut rajouter la perte de points quand une cible sort de l'écran
                 break;
         }
     }

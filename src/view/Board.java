@@ -111,7 +111,7 @@ public class Board extends JPanel{
         new Timer().schedule(new TimerTask() {
           public void run() {
             countdownFrameRate++;
-            if (!stopped && ((slow && countdownFrameRate % 3 == 0) || !slow)){
+            if (!stopped && ((slow && countdownFrameRate % 3 == 0) || !slow || game.getGameMode() == GameMode.FOLLOWMODE)){
                 repaint();
                 game.update();
                 if(game.getFinished()){
