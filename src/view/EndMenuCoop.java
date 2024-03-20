@@ -15,7 +15,7 @@ import javax.swing.SwingUtilities;
 import src.model.GameMode;
 import src.model.GameState;
 
-public class EndMenuLose extends JPanel{
+public class EndMenuCoop extends JPanel{
     private final ImageIcon retryIcon = new ImageIcon(Window.BASE+"Buttons/Retry.png");
     private final ImageIcon retrySelectedIcon = new ImageIcon(Window.BASE+"Buttons/selectedRetry.png");
     private final ImageIcon menuIcon = new ImageIcon(Window.BASE+"Buttons/Menu.png");
@@ -27,15 +27,15 @@ public class EndMenuLose extends JPanel{
     private final JLabel menu = new JLabel(menuIcon);
     private final JLabel exit = new JLabel(exitIcon);
 
-    private JLabel defeatText;
+    private JLabel scoreText;
     private Font font;
 
-    public EndMenuLose(int width, int height, GameState game){
+    public EndMenuCoop(int width, int height, GameState game){
         setLayout(null);
         setPreferredSize(new Dimension(width, height));
         setVisible(true);
 
-        EndMenuLose end = this;
+        EndMenuCoop endCoop = this;
         try{
             font= Font.createFont(Font.TRUETYPE_FONT, Thread.currentThread().getContextClassLoader().getResourceAsStream(Window.BASE+"Fonts/upheavtt.ttf"));
             font = font.deriveFont(80.0f);
@@ -47,24 +47,8 @@ public class EndMenuLose extends JPanel{
             @Override
             public void mouseClicked(MouseEvent e) {
                 Sounds.playSelectedSound();
-                initializeGame(game.getGameMode());
-                switch(game.getGameMode()){
-                    case SOLO:
-                        Sounds.playLevelOneSound();;
-                        break;
-        
-                    case COOP:
-                        Sounds.playTwoPlayersSound();
-                        break;
-                    
-                    case VERSUS:
-                        Sounds.playTwoPlayersSound();
-                        break;
-                    
-                    case FOLLOWMODE:
-                        Sounds.playLevelOneSound();
-                        break;
-                }
+                initializeGame(GameMode.COOP);
+                Sounds.playTwoPlayersSound();
             }
 
             @Override
@@ -84,9 +68,9 @@ public class EndMenuLose extends JPanel{
         menu.addMouseListener(new MouseAdapter() {
             @Override
             public void mouseClicked(MouseEvent e) {
-                end.setVisible(false);
-                Window frame = (Window) SwingUtilities.getWindowAncestor(end);
-                frame.getContentPane().remove(end);
+                endCoop.setVisible(false);
+                Window frame = (Window) SwingUtilities.getWindowAncestor(endCoop);
+                frame.getContentPane().remove(endCoop);
                 frame.add(new StartMenu(width, height));
             }
 
@@ -131,11 +115,11 @@ public class EndMenuLose extends JPanel{
         exit.setVisible(true);
         add(exit);
 
-        defeatText = new JLabel("Défaite");
-        defeatText.setForeground(Color.BLACK);
-        defeatText.setBounds(750, 100, 2000, 40);
-        defeatText.setFont(font);
-        add(defeatText);
+        scoreText = new JLabel("Votre score :");
+        scoreText.setForeground(Color.BLACK);
+        scoreText.setBounds(750, 100, 2000, 40);
+        scoreText.setFont(font);
+        add(scoreText);
 
     }
 
@@ -151,7 +135,6 @@ public class EndMenuLose extends JPanel{
     @Override
     public void paintComponent(Graphics g){
         super.paintComponent(g);
-        g.drawImage(LoadImage.endMenu.getSprite(), 0, 0, null);
+        g.drawImage(LoadImage.endMenuCoop.getSprite(), 0, 0, null);
     }
-
 }

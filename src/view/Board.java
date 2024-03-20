@@ -183,14 +183,23 @@ public class Board extends JPanel{
         this.setVisible(false);
         Window frame = (Window) SwingUtilities.windowForComponent(this);
         frame.getContentPane().remove(this);
-        EndMenuLose end= new EndMenuLose((int) tailleEcran.getWidth(), (int) tailleEcran.getHeight(),game);
         switch(this.game.getGameMode()){
             case SOLO:
                 Sounds.stopLevel1Sound();
+                EndMenuSolo end= new EndMenuSolo((int) tailleEcran.getWidth(), (int) tailleEcran.getHeight(),game);
+                frame.add(end);
+                end.requestFocusInWindow();
+                end.setVisible(true);
+                frame.validate();
                 break;
 
             case COOP:
                 Sounds.stopTwoPlayersSound();
+                EndMenuCoop endCoop= new EndMenuCoop((int) tailleEcran.getWidth(), (int) tailleEcran.getHeight(),game);
+                frame.add(endCoop);
+                endCoop.requestFocusInWindow();
+                endCoop.setVisible(true);
+                frame.validate();
                 break;
             
             case VERSUS:
@@ -201,11 +210,6 @@ public class Board extends JPanel{
                 Sounds.stopLevel1Sound();
                 break;
         }
-        frame.add(end);
-        end.requestFocusInWindow();
-        end.setVisible(true);
-        frame.validate();
-        
         
     }
 
