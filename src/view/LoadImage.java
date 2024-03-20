@@ -71,11 +71,14 @@ public class LoadImage {
     public static LoadImage versusButton = new LoadImage(Window.BASE+"Buttons/VSButton.png", 350, 250);
     public static LoadImage imgBOSS1 = new LoadImage(Window.BASE+"boss1.png", 200, 200);
     public static LoadImage imgHeart = new LoadImage(Window.BASE+"coeur.png", -1, -1);
-    public static LoadImage endMenu = new LoadImage(Window.BASE+"endscreen.jpg", 1920, 1080);
     public static LoadImage resumeButton = new LoadImage(Window.BASE+"Buttons/Resume.png", 188, 46);
     public static LoadImage selectedResumeButton = new LoadImage(Window.BASE+"Buttons/selectedResume.png", 216, 46);
     public static LoadImage menuButton = new LoadImage(Window.BASE+"Buttons/Menu.png", 120, 46);
     public static LoadImage selectedMenuButton = new LoadImage(Window.BASE+"Buttons/selectedMenu.png", 148, 46);
     public static LoadImage exitButton = new LoadImage(Window.BASE+"Buttons/Exit.png", 120, 46);
     public static LoadImage selectedExitButton = new LoadImage(Window.BASE+"Buttons/selectedExit.png", 148, 46);
-}
+    public static LoadImage endMenuSolo = new LoadImage(Window.BASE+"endscreenSolo.jpg", 1920, 1080);               //image de fond de l'écran de fin du mode Solo
+    public static LoadImage endMenuCoop = new LoadImage(Window.BASE+"endscreenCoop.png", 1920, 1080);               //image de fond de l'écran de fin du mode Coop
+    public static LoadImage endMenuVs = new LoadImage(Window.BASE+"endscreenVS.png", 1920, 1080);                   //image de fond de l'écran de fin du mode Versus
+    public static LoadImage endMenuFollow = new LoadImage(Window.BASE+"endscreenFollow.png", 1920, 1080);           //image de fond de l'écran de fin du mode Follow
+}   

@@ -34,6 +34,28 @@ public class GameState {
         return ciblesActives;
     }
 
+    public int getMaxScore(){
+        return maxScore;            //renvoie le Highscore du mode concerné
+    }
+
+    public int getTotalScore(){         //renvoie le score de(s) joueur(s) 
+        int score = 0;
+        for(Players p : actualPlayers){
+            score += p.getScore();
+        }
+        return score;
+    }
+
+    public int getWinner(){         //renvoie le chiffre du gagnant du mode Versus
+        if(this.actualPlayers[0].getScore()>this.actualPlayers[1].getScore()){
+            return this.actualPlayers[0].getPlayerNumber()+1;
+        }else if(this.actualPlayers[0].getScore()<this.actualPlayers[1].getScore()){
+            return this.actualPlayers[1].getPlayerNumber()+1;
+        }else{
+            return -1;
+        }
+    }
+
     /**
      * Adds targets in game
      * @param c : an array of Targets to add in-game

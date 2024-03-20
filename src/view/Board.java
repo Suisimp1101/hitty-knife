@@ -183,29 +183,43 @@ public class Board extends JPanel{
         this.setVisible(false);
         Window frame = (Window) SwingUtilities.windowForComponent(this);
         frame.getContentPane().remove(this);
-        EndMenu end= new EndMenu((int) tailleEcran.getWidth(), (int) tailleEcran.getHeight(),game);
         switch(this.game.getGameMode()){
             case SOLO:
                 Sounds.stopLevel1Sound();
+                EndMenuSolo end = new EndMenuSolo((int) tailleEcran.getWidth(), (int) tailleEcran.getHeight(), this.game);              //crée un écran de fin pour le mode Solo
+                frame.add(end);
+                end.requestFocusInWindow();
+                end.setVisible(true);
+                frame.validate();
                 break;
 
             case COOP:
                 Sounds.stopTwoPlayersSound();
+                EndMenuCoop endCoop = new EndMenuCoop((int) tailleEcran.getWidth(), (int) tailleEcran.getHeight(), this.game);          //crée un écran de fin pour le mode Coop
+                frame.add(endCoop);
+                endCoop.requestFocusInWindow();
+                endCoop.setVisible(true);
+                frame.validate();
                 break;
             
             case VERSUS:
                 Sounds.stopTwoPlayersSound();
+                EndMenuVs endVs = new EndMenuVs((int) tailleEcran.getWidth(), (int) tailleEcran.getHeight(), this.game, this.game.getWinner());     //crée un écran de fin pour le mode Versus
+                frame.add(endVs);
+                endVs.requestFocusInWindow();
+                endVs.setVisible(true);
+                frame.validate();
                 break;
             
             case FOLLOWMODE:
                 Sounds.stopLevel1Sound();
+                EndMenuFollow endFollow = new EndMenuFollow((int) tailleEcran.getWidth(), (int) tailleEcran.getHeight(), this.game);    //crée un écran de fin pour le mode Follow
+                frame.add(endFollow);
+                endFollow.requestFocusInWindow();
+                endFollow.setVisible(true);
+                frame.validate();
                 break;
         }
-        frame.add(end);
-        end.requestFocusInWindow();
-        end.setVisible(true);
-        frame.validate();
-        
         
     }
 
