@@ -7,6 +7,8 @@ import src.model.Straight;
 import src.view.Board;
 import src.view.LoadImage;
 import src.view.Sounds;
+
+import java.awt.geom.Rectangle2D;
 import java.util.Timer;
 import java.util.TimerTask;
 
@@ -81,6 +83,16 @@ public class Target extends AncestorEntity {
             else{
                 this.setVect(new Straight(new Coord((int)(Board.tailleEcran.getWidth()/6), (int)(Board.tailleEcran.getHeight()/2)), new Coord(5*(int)(Board.tailleEcran.getWidth()/6), (int)(Board.tailleEcran.getHeight()/2))));
                 this.setTypeDeplacement(upperCurvedDeplacement);
+            }
+        }
+    }
+
+    @Override
+    public void deplacementBezier() {
+        super.deplacementBezier();
+        if(initialized) {
+            if (isOut()) {
+                this.destroy();
             }
         }
     }

@@ -1,6 +1,8 @@
 package src.view;
 
+import java.awt.Color;
 import java.awt.Dimension;
+import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
@@ -13,7 +15,7 @@ import javax.swing.SwingUtilities;
 import src.model.GameMode;
 import src.model.GameState;
 
-public class EndMenu extends JPanel{
+public class EndMenuVs extends JPanel{
     private final ImageIcon retryIcon = new ImageIcon(Window.BASE+"Buttons/Retry.png");
     private final ImageIcon retrySelectedIcon = new ImageIcon(Window.BASE+"Buttons/selectedRetry.png");
     private final ImageIcon menuIcon = new ImageIcon(Window.BASE+"Buttons/Menu.png");
@@ -25,35 +27,35 @@ public class EndMenu extends JPanel{
     private final JLabel menu = new JLabel(menuIcon);
     private final JLabel exit = new JLabel(exitIcon);
 
-    public EndMenu(int width, int height, GameState game){
+    private JLabel score1Text, score2Text, HighscoreText, winnerText;
+    private Font font;
+    private String winnerS;
+
+    public EndMenuVs(int width, int height, GameState game, int winner){
         setLayout(null);
         setPreferredSize(new Dimension(width, height));
         setVisible(true);
 
-        EndMenu end = this;
+        if(winner==(-1)){
+            winnerS = "Tie";
+        }else{
+            winnerS = "Player " + Integer.toString(winner) + " wins ! ";
+        }
+
+        EndMenuVs endVs = this;
+        try{
+            font= Font.createFont(Font.TRUETYPE_FONT, Thread.currentThread().getContextClassLoader().getResourceAsStream(Window.BASE+"Fonts/upheavtt.ttf"));
+            font = font.deriveFont(80.0f);
+        } catch(Exception e){
+            System.out.println(e.getMessage());
+        }
 
         retry.addMouseListener(new MouseAdapter() {
             @Override
             public void mouseClicked(MouseEvent e) {
                 Sounds.playSelectedSound();
-                initializeGame(game.getGameMode());
-                switch(game.getGameMode()){
-                    case SOLO:
-                        Sounds.playLevelOneSound();;
-                        break;
-        
-                    case COOP:
-                        Sounds.playTwoPlayersSound();
-                        break;
-                    
-                    case VERSUS:
-                        Sounds.playTwoPlayersSound();
-                        break;
-                    
-                    case FOLLOWMODE:
-                        Sounds.playLevelOneSound();
-                        break;
-                }
+                Sounds.playTwoPlayersSound();
+                initializeGame(GameMode.VERSUS);
             }
 
             @Override
@@ -73,9 +75,9 @@ public class EndMenu extends JPanel{
         menu.addMouseListener(new MouseAdapter() {
             @Override
             public void mouseClicked(MouseEvent e) {
-                end.setVisible(false);
-                Window frame = (Window) SwingUtilities.getWindowAncestor(end);
-                frame.getContentPane().remove(end);
+                endVs.setVisible(false);
+                Window frame = (Window) SwingUtilities.getWindowAncestor(endVs);
+                frame.getContentPane().remove(endVs);
                 frame.add(new StartMenu(width, height));
             }
 
@@ -108,17 +110,53 @@ public class EndMenu extends JPanel{
         });  
 
 
-        retry.setBounds((int)(width/2.23), (int)(height/1.69), 91, 23);
+        retry.setBounds(width/2-100, height/2 + 100, 91, 23);
         retry.setVisible(true);
         add(retry);
 
-        menu.setBounds((int)(width/2.23), (int)(height/1.59), 74, 23);
+        menu.setBounds(width/2-100, height/2 + 140, 74, 23);
         menu.setVisible(true);
         add(menu);
 
-        exit.setBounds((int)(width/2.23), (int)(height/1.5), 74, 23);
+        exit.setBounds(width/2-100, height/2 + 180, 74, 23);
         exit.setVisible(true);
         add(exit);
+
+
+
+        winnerText = new JLabel(winnerS);
+        if(winner == 1){
+            winnerText.setForeground(Color.RED);
+        }else if(winner == 2){
+            winnerText.setForeground(Color.BLUE);
+        }else{
+            winnerText.setForeground(Color.BLACK);
+        }
+        if(winner == -1){
+            winnerText.setBounds(800, 100, 2000, 40);
+        }else{
+            winnerText.setBounds(600, 100, 2000, 40);
+        }
+        winnerText.setFont(font);
+        add(winnerText);
+
+        score1Text = new JLabel("Player 1 score : " + Integer.toString(game.getPlayers()[0].getScore()));
+        score1Text.setForeground(Color.BLACK);
+        score1Text.setBounds(100, 200, 2000, 40);
+        score1Text.setFont(font);
+        add(score1Text);
+
+        score2Text = new JLabel("Player 2 score : " + Integer.toString(game.getPlayers()[1].getScore()));
+        score2Text.setForeground(Color.BLACK);
+        score2Text.setBounds(100, 300, 2000, 40);
+        score2Text.setFont(font);
+        add(score2Text);
+
+        HighscoreText = new JLabel("Highscore : " + Integer.toString(game.getMaxScore()));
+        HighscoreText.setForeground(Color.BLACK);
+        HighscoreText.setBounds(600, 400, 2000, 40);
+        HighscoreText.setFont(font);
+        add(HighscoreText);
 
     }
 
@@ -126,15 +164,14 @@ public class EndMenu extends JPanel{
         setVisible(false);
         Window frame = (Window) SwingUtilities.getWindowAncestor(this);
         frame.getContentPane().remove(this);
-        Board board = new Board(mode); // Create an instance of Board
+        Board board = new Board(mode);
         frame.add(board);
-        board.requestFocusInWindow(); // Request focus for the Board component
+        board.requestFocusInWindow();
     }
 
     @Override
     public void paintComponent(Graphics g){
         super.paintComponent(g);
-        g.drawImage(LoadImage.endMenu.getSprite(), 0, 0, null);
+        g.drawImage(LoadImage.endMenuVs.getSprite(), 0, 0, null);
     }
-
 }

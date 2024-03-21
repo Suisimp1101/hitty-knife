@@ -3,8 +3,11 @@ package src.model;
 import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.Scanner;
+import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileNotFoundException;
+import java.io.FileReader;
+import java.io.FileWriter;
 import java.io.PrintWriter;
 import java.util.ArrayList;
 
@@ -32,6 +35,28 @@ public class GameState {
 
     public List<Target> getCiblesActives() {
         return ciblesActives;
+    }
+
+    public int getMaxScore(){
+        return maxScore;            //renvoie le Highscore du mode concerné
+    }
+
+    public int getTotalScore(){         //renvoie le score de(s) joueur(s) 
+        int score = 0;
+        for(Players p : actualPlayers){
+            score += p.getScore();
+        }
+        return score;
+    }
+
+    public int getWinner(){         //renvoie le chiffre du gagnant du mode Versus
+        if(this.actualPlayers[0].getScore()>this.actualPlayers[1].getScore()){
+            return this.actualPlayers[0].getPlayerNumber()+1;
+        }else if(this.actualPlayers[0].getScore()<this.actualPlayers[1].getScore()){
+            return this.actualPlayers[1].getPlayerNumber()+1;
+        }else{
+            return -1;
+        }
     }
 
     /**
@@ -127,7 +152,6 @@ public class GameState {
 
     /**
      * Fonction update(), qui met à jour le model du jeu, elle sera appelée dans le timer de rafraichissement
-     * 
      * doit : 
      *  -mettre en place les déplacements (appeler les fonctions de déplacements sur tout les objets)
      *  -
@@ -137,7 +161,6 @@ public class GameState {
             //déplace les couteaux (mise à jour des coord)
             actualPlayers[i].getKnife().addRotation();
             actualPlayers[i].getKnife().deplacementBezier();
-            //couteauxActifs.get(i).deplacementBezier(this);
             for(int j = 0; j < ciblesActives.size(); j++) {
                 //vérifie les collisions couteau/cible
                 if(actualPlayers[i].getKnife().collision(ciblesActives.get(j)) && !(ciblesActives.get(j).getTouched())){
@@ -246,7 +269,10 @@ public class GameState {
                 break;
             
             case FOLLOWMODE :
-
+                newTarget = Target.initialiseTarget(0, new Straight(pos1.clone(), new Coord(pos1.getX(), (int)Board.tailleEcran.getHeight() + 100)));
+                newTarget.setGameState(this);
+                newTarget.setDeplacementSpeed(1);
+                addTargets(newTarget);
                 break;
         }
     }
@@ -296,10 +322,9 @@ public class GameState {
                 break;
 
             case FOLLOWMODE:
-                /*
-                 * A CHANGER EN UN MODE OU LES CIBLES APPARAISSENT ET DISPARAISSENT
-                 */
-                
+                if(getCiblesActives().size() < 5) {
+                    spawnTarget(100,(int) Board.tailleEcran.getWidth() - 100, 50, (int) Board.tailleEcran.getHeight()/2-900);
+                }
                 break;
         }
     }
@@ -324,9 +349,18 @@ public class GameState {
                 break;
             case COOP :
                 p.incrementCombo(1);
-                p.incrementScore(p.getCombo()*4);
+                p.incrementScore(p.getCombo()*4);               
+                break;
+
+            case FOLLOWMODE:
+                p.incrementCombo(1);
+                p.incrementScore(p.getCombo());
+                //il faut rajouter la perte de points quand une cible sort de l'écran
                 break;
         }
+
+        p.incrementCurrency(p.getCombo()>3 ? 2+p.getCombo()*2 : p.getCombo());
+        updateCurrency(p.getCurrency()); 
     }
     
 
@@ -383,6 +417,42 @@ public class GameState {
             }
         }
         return true;
+    }
+
+    public void updateCurrency(int currency) {
+        try {
+
+            BufferedReader reader = new BufferedReader(new FileReader(Window.BASE + "Data/CurrencyData"));
+            String line = reader.readLine();
+            reader.close();
+
+            int currentCurrency = 0;
+            if (line != null) {
+                String[] parts = line.split(":");
+                if (parts.length == 2 && parts[0].equals("CURRENCY")) {
+                    currentCurrency = Integer.parseInt(parts[1]);
+                }
+            }
+
+            int updatedCurrency = currentCurrency + currency;
+
+            PrintWriter writer = new PrintWriter(new FileWriter(Window.BASE + "Data/CurrencyData"));
+            writer.println("CURRENCY:" + updatedCurrency);
+            writer.close();
+            
+        } catch (NoSuchElementException|FileNotFoundException e) {
+            try{
+                (new File(Window.BASE+"Data/CurrencyData")).createNewFile();
+                PrintWriter writerDataScore = new PrintWriter(Window.BASE+"Data/CurrencyData");
+                writerDataScore.println("CURRENCY:" + 0);
+                writerDataScore.close();
+            } catch (Exception error){
+                System.out.println(e.getMessage());
+            } 
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+            System.out.println("fichier de sauvegarde non trouvé");
+        }
     }
     
 
