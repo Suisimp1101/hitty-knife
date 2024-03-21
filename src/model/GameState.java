@@ -269,7 +269,9 @@ public class GameState {
                 break;
             
             case FOLLOWMODE :
-                newTarget = Target.initialiseTarget(0, new Straight(pos1.clone(), new Coord(pos1.getX(), (int)Board.tailleEcran.getHeight() + 100)));
+                int x = getRandomNumber((int)(Board.tailleEcran.getWidth()/19.2),(int)(Board.tailleEcran.getWidth()/1.05));
+                Coord pos1 = new Coord(x,0);
+                newTarget = Target.initialiseTarget(0, new Straight(pos1.clone(), new Coord(x, (int)Board.tailleEcran.getHeight() + 100)));
                 newTarget.setGameState(this);
                 newTarget.setDeplacementSpeed(1);
                 addTargets(newTarget);
