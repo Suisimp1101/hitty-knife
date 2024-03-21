@@ -117,13 +117,13 @@ public class EndMenuCoop extends JPanel{
 
         scoreText = new JLabel("Votre score : " + Integer.toString(game.getTotalScore()));
         scoreText.setForeground(Color.BLACK);
-        scoreText.setBounds(600, 200, 2000, 40);
+        scoreText.setBounds(600, 200, 2000, 50);
         scoreText.setFont(font);
         add(scoreText);
 
         HighscoreText = new JLabel("Highscore : " + Integer.toString(game.getMaxScore()));
         HighscoreText.setForeground(Color.BLACK);
-        HighscoreText.setBounds(600, 300, 2000, 40);
+        HighscoreText.setBounds(600, 300, 2000, 50);
         HighscoreText.setFont(font);
         add(HighscoreText);
 
