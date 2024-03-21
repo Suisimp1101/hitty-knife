@@ -19,7 +19,7 @@ import javax.swing.SwingUtilities;
 import src.model.GameMode;
 
 public class SelectionMenu extends JPanel {
-    private JLabel retour,solo,coop,versus,followMode,selectionText;
+    private JLabel retour,solo,coop,versus,followMode,selectionText,currencyText;
 
     BufferedImage imageErreur = LoadImage.erreur.getSprite(); //contient l'image d'erreur pour initialiser les images de sélection de mode de jeu
     private ImageIcon soloIcon = new ImageIcon(LoadImage.soloButton.getSprite());
@@ -32,6 +32,7 @@ public class SelectionMenu extends JPanel {
     private int scoreCOOP;
     private int scoreVERSUS;
     private int scoreFOLLOW;
+    private int currency;
 
     public SelectionMenu(int width, int height) {
 
@@ -56,6 +57,19 @@ public class SelectionMenu extends JPanel {
             scoreCOOP=0;
             scoreVERSUS=0;
             scoreFOLLOW=0;
+        } catch (Exception e){
+            System.out.println(e.getMessage());
+        }
+
+        
+        try{
+            font = Font.createFont(Font.TRUETYPE_FONT, Thread.currentThread().getContextClassLoader().getResourceAsStream(Window.BASE+"Fonts/upheavtt.ttf"));
+            font = font.deriveFont(80.0f);
+            Scanner scanData = new Scanner(new File(Window.BASE+"Data/CurrencyData"));
+            currency = Integer.valueOf(scanData.nextLine().split(":")[1]);
+            scanData.close();
+        } catch (FileNotFoundException e){
+            currency=0;
         } catch (Exception e){
             System.out.println(e.getMessage());
         }
@@ -146,6 +160,12 @@ public class SelectionMenu extends JPanel {
         selectionText.setBounds(400, 100, 2000, 40);
         selectionText.setFont(font);
         add(selectionText);
+
+        currencyText = new JLabel("vous avez : " + currency +" pieces");
+        currencyText.setForeground(Color.WHITE);
+        currencyText.setBounds(400, 200, 1500, 40);
+        currencyText.setFont(font);
+        add(currencyText);
     }
 
     public void initializeGame(GameMode mode) {
@@ -171,5 +191,4 @@ public class SelectionMenu extends JPanel {
         g.drawString("Max Score : "+scoreVERSUS, (int)Math.round(versus.getBounds().getLocation().getX()+versus.getWidth()/5), (int)Math.round(versus.getBounds().getLocation().getY() + versus.getHeight()));
         g.drawString("Max Score : "+scoreFOLLOW, (int)Math.round(followMode.getBounds().getLocation().getX()+followMode.getWidth()/5), (int)Math.round(followMode.getBounds().getLocation().getY() + followMode.getHeight()));
     }
-
 }

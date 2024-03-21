@@ -8,6 +8,7 @@ public class Players {
     private int lives;
     private Knife knife;
     private int playerNumber;
+    private int currency;
 
 
     public Players(int score, int combo, int lives){
@@ -55,4 +56,13 @@ public class Players {
         lives += x;
     }
     
+    public int getCurrency() {
+        return currency;
+    }
+    public void setCurrency(int c) {
+        currency = c;
+    }
+    public void incrementCurrency(int x){
+        currency += x;
+    }
 }
