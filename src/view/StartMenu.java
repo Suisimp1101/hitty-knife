@@ -24,12 +24,12 @@ public class StartMenu extends JPanel{
         setPreferredSize(new Dimension(width, height));
         setVisible(true);
 
-        start.setBounds(width/2-100, height/2 + 100, 74, 23);
+        start.setBounds((int)(width/2.23), (int)(height/1.69), 74, 23);
         start.setVisible(true);
         Sounds.playStartSound();
         add(start);
 
-        exit.setBounds(width/2-100, height/2 + 140, 69, 25);
+        exit.setBounds((int)(width/2.23), (int)(height/1.59), 69, 25);
         exit.setVisible(true);
         add(exit);
 

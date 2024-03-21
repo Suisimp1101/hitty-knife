@@ -103,15 +103,15 @@ public class EndMenuSolo extends JPanel{
         });  
 
 
-        retry.setBounds(width/2-100, height/2 + 100, 91, 23);
+        retry.setBounds((int)(width/2.23), (int)(height/1.69), 91, 23);
         retry.setVisible(true);
         add(retry);
 
-        menu.setBounds(width/2-100, height/2 + 140, 74, 23);
+        menu.setBounds((int)(width/2.23), (int)(height/1.59), 74, 23);
         menu.setVisible(true);
         add(menu);
 
-        exit.setBounds(width/2-100, height/2 + 180, 74, 23);
+        exit.setBounds((int)(width/2.23), (int)(height/1.5), 74, 23);
         exit.setVisible(true);
         add(exit);
 

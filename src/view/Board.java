@@ -286,21 +286,21 @@ public class Board extends JPanel{
 
     public void drawTargets(Graphics g) {
         for(Target c : game.getCiblesActives()) {
-            //((Graphics2D)g).draw(c.getHitbox().getContenu());
+            ((Graphics2D)g).draw(c.getHitbox().getContenu());
 
             g.drawImage(c.getImgChar().getSprite(), c.getActualPos().getX(), c.getActualPos().getY(), null);
             
             g.setColor(Color.RED);
-            //((Graphics2D)g).drawLine(c.getVect().getOrigine().getX(), c.getVect().getOrigine().getY(), c.getVect().getArrive().getX(), c.getVect().getArrive().getY());
-            //((Graphics2D)g).fillOval(c.getVect().getArrive().getX(), c.getVect().getArrive().getY(), 10, 10);
+            ((Graphics2D)g).drawLine(c.getVect().getOrigine().getX(), c.getVect().getOrigine().getY(), c.getVect().getArrive().getX(), c.getVect().getArrive().getY());
+            ((Graphics2D)g).fillOval(c.getVect().getArrive().getX(), c.getVect().getArrive().getY(), 10, 10);
         }
     }
 
     public void HUD(Graphics g) {
         int xCut;
-        int yLives = 1010;
-        int yScore = 30;
-        int yCombo = 50;
+        int yLives = (int)(tailleEcran.height/1.07);
+        int yScore = tailleEcran.height/36;
+        int yCombo = (int)(tailleEcran.height/21.6);
         for (int i=0; i<game.getPlayers().length; i++){
             // draw life (number of knife)
             xCut = game.getGameMode().getOriginsVect()[i].getOrigine().getX();

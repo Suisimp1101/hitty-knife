@@ -15,6 +15,7 @@ import java.util.TimerTask;
 public class Target extends AncestorEntity {
     private int pv; //les pv d'une cible, si une cible est plus solide qu'une autre par exemple
     private int basePv;
+
     public int getPv() {
         return pv;
     }
@@ -49,19 +50,13 @@ public class Target extends AncestorEntity {
 
     public static void initialiseGoldenTarget(GameState game) {
         int x1 = (int) Board.tailleEcran.getWidth()/3;
-        int x2 = (2*(int) Board.tailleEcran.getWidth()/3)-200;
-        int y1 = 50;
-        int y2 = (int) Board.tailleEcran.getHeight()/2-300;
+        int x2 = (2*(int) Board.tailleEcran.getWidth()/3)-(int)(Board.tailleEcran.getWidth()/9.6);
+        int y1 = (int)(Board.tailleEcran.getHeight()/21.6);
+        int y2 = (int)(Board.tailleEcran.getHeight()/3);
         new Timer().schedule(new TimerTask() {
             public void run() {
                 if (game.getCiblesActives().size() < 3) {
-                    int x = GameState.getRandomNumber(x1, x2);
-                    int y = GameState.getRandomNumber(y1, y2);
-                    int xbis = GameState.getRandomNumber(x1, x2);
-                    int ybis = GameState.getRandomNumber(y1, y2);
-                    Coord pos1 = new Coord(x, y);
-                    Coord pos2 = new Coord(xbis, ybis);
-                    Target goldenTarget = initialiseTarget(-1, new Straight(pos1.clone(), pos2.clone()));
+                    Target goldenTarget = initialiseTarget(-1, GameState.randomStraight(x1,x2,y1,y2));
                     goldenTarget.setGameState(game);
                     game.addTargets(goldenTarget);
                 }
@@ -81,6 +76,14 @@ public class Target extends AncestorEntity {
         }
         else{
             Sounds.playTargetHitSound();
+            if(this.pv==2) {
+                this.setVect(new Straight(new Coord((int)(Board.tailleEcran.getWidth()/12), 4*(int)(Board.tailleEcran.getHeight()/5)), new Coord((int)(Board.tailleEcran.getWidth()/2), (int)(Board.tailleEcran.getHeight()/6))));
+                this.setTypeDeplacement(upperCurvedDeplacement);
+            }
+            else{
+                this.setVect(new Straight(new Coord((int)(Board.tailleEcran.getWidth()/6), (int)(Board.tailleEcran.getHeight()/2)), new Coord(5*(int)(Board.tailleEcran.getWidth()/6), (int)(Board.tailleEcran.getHeight()/2))));
+                this.setTypeDeplacement(upperCurvedDeplacement);
+            }
         }
     }
 
@@ -96,6 +99,13 @@ public class Target extends AncestorEntity {
 
     public void targetCollision(){
         this.destroy();
+        this.setTouched(true);
+        Target tar = this;
+        new Timer().schedule(new TimerTask() {
+            public void run() {
+                tar.setTouched(false);
+            }
+        }, 1500);
     }
 
     public Target clone(){
@@ -104,8 +114,7 @@ public class Target extends AncestorEntity {
     public static Target defaultTarget = new Target(new Straight(new Coord((int)Board.tailleEcran.getWidth(),0), new Coord(0,0)), LoadImage.cible, 1, straightDeplacement, 1, 0, null);
     public static Target blueTarget = new Target(new Straight(new Coord((int)Board.tailleEcran.getWidth(),0), new Coord(0,0)), LoadImage.blueTarget, 1, straightDeplacement, 1, 1, null); //cible pour le second joueur
     public static Target goldTarget = new Target(new Straight(new Coord((int)Board.tailleEcran.getWidth(),0), new Coord(0,0)), LoadImage.goldenTarget, 1, straightDeplacement, 1, -1, null); //cible pour les deux joueurs
-    public static Target Boss1 = new Target(new Straight(new Coord(200, 200), new Coord(1300, 400)),LoadImage.imgBOSS1,8,AncestorEntity.upperCurvedDeplacement , 3, -2, null);
-
+    public static Target Boss1 = new Target(new Straight(new Coord(11 * (int) (Board.tailleEcran.getWidth() / 12), 4 * (int) (Board.tailleEcran.getHeight() / 5)), new Coord((int) (Board.tailleEcran.getWidth() / 2), (int) (Board.tailleEcran.getHeight() / 6))),LoadImage.imgBOSS1,4,lowerCurvedDeplacement , 3, -2, null);
 
     //  public static Target Boss2 = new Target(null,LoadImage.imgBOSS1,3,Unit.curvedDeplacement);
 //  public static Target Boss3 = new Target(null,LoadImage.imgBOSS1,2,Unit.curvedDeplacement);
