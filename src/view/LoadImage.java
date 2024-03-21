@@ -77,7 +77,7 @@ public class LoadImage {
     public static LoadImage selectedResumeButton = new LoadImage(Window.BASE+"Buttons/selectedResume.png", (int)(width/8.9), (int)(height/23.48));
     public static LoadImage menuButton = new LoadImage(Window.BASE+"Buttons/Menu.png", (int)(width/16), (int)(height/23.48));
     public static LoadImage selectedMenuButton = new LoadImage(Window.BASE+"Buttons/selectedMenu.png", (int)(width/12.97), (int)(height/23.48));
-    public static LoadImage exitButton = new LoadImage(Window.BASE+"Buttons/Exit.png", (int)(width/16), (int)(height/23.48));
+    public static LoadImage exitButton = new LoadImage(Window.BASE+"Buttons/exit.png", (int)(width/16), (int)(height/23.48));
     public static LoadImage selectedExitButton = new LoadImage(Window.BASE+"Buttons/selectedExit.png", (int)(width/12.97), (int)(height/23.48));
     public static LoadImage endMenuSolo = new LoadImage(Window.BASE+"endscreenSolo.jpg", (int)(width),  (int)(height));               //image de fond de l'écran de fin du mode Solo
     public static LoadImage endMenuCoop = new LoadImage(Window.BASE+"endscreenCoop.png", (int)(width),  (int)(height));               //image de fond de l'écran de fin du mode Coop
