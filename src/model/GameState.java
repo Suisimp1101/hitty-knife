@@ -140,7 +140,7 @@ public class GameState {
             //couteauxActifs.get(i).deplacementBezier(this);
             for(int j = 0; j < ciblesActives.size(); j++) {
                 //vérifie les collisions couteau/cible
-                if(actualPlayers[i].getKnife().collision(ciblesActives.get(j))){
+                if(actualPlayers[i].getKnife().collision(ciblesActives.get(j)) && !(ciblesActives.get(j).getTouched())){
                     CollisionCouteauCible(actualPlayers[i] , ciblesActives.get(j));
                     ciblesActives.get(j).targetCollision();
                     j--;
@@ -208,29 +208,39 @@ public class GameState {
         }
     }
 
-    public void spawnTarget(int x1 , int x2 , int y1 , int y2){
+    public static Straight randomStraight(int x1, int x2 , int y1, int y2){
         int x = getRandomNumber(x1,x2);
         int y = getRandomNumber(y1,y2);
         int xbis = getRandomNumber(x1,x2);
         int ybis = getRandomNumber(y1,y2);
+        while(Math.sqrt(Math.pow((x-xbis),2)+Math.pow((y-ybis),2))<100){
+            x = getRandomNumber(x1,x2);
+            y = getRandomNumber(y1,y2);
+            xbis = getRandomNumber(x1,x2);
+            ybis = getRandomNumber(y1,y2);
+        }
         Coord pos1 = new Coord(x,y);
         Coord pos2 = new Coord(xbis,ybis);
+        return(new Straight(pos1.clone(), pos2.clone()));
+    }
+
+    public void spawnTarget(int x1 , int x2 , int y1 , int y2){
         Target newTarget;
         switch(getGameMode()) {
             case VERSUS :
-                newTarget = Target.initialiseTarget(selectTargetTwoPlayer(), new Straight(pos1.clone(), pos2.clone()));
+                newTarget = Target.initialiseTarget(selectTargetTwoPlayer(), randomStraight(x1,x2,y1,y2));
                 newTarget.setGameState(this);
                 addTargets(newTarget);
                 break;
 
             case SOLO :
-                newTarget = Target.initialiseTarget(0, new Straight(pos1.clone(), pos2.clone()));
+                newTarget = Target.initialiseTarget(0, randomStraight(x1,x2,y1,y2));
                 newTarget.setGameState(this);
                 addTargets(newTarget);
                 break;
 
             case COOP :
-                newTarget = Target.initialiseTarget(-1, new Straight(pos1.clone(), pos2.clone()));
+                newTarget = Target.initialiseTarget(-1, randomStraight(x1,x2,y1,y2));
                 newTarget.setGameState(this);
                 addTargets(newTarget);
                 break;
@@ -242,6 +252,8 @@ public class GameState {
     }
 
     public void newTargets(){
+        double w = Board.tailleEcran.getWidth();
+        double h = Board.tailleEcran.getHeight();
         switch(getGameMode()){
             case SOLO :
                 if(getCiblesActives().isEmpty()){
@@ -251,13 +263,11 @@ public class GameState {
                             actualPlayers[0].setLives(3);
                         }
                         for(int i = 0 ; i<3 ; i++){
-                            spawnTarget(100+i*((int) Board.tailleEcran.getWidth()/3),(i+1)*((int) Board.tailleEcran.getWidth()/3) - 100,100, (int) Board.tailleEcran.getHeight()/2-100);
+                            spawnTarget((int)(w/19.2)+i*((int) w/3),(i+1)*((int) w/3) - (int)(w/19.2),(int)(h/10.8), (int)(h/2.45));
                         }
                         if(getLevel()%3==2){
-                            for(int i = 0 ; i<3 ; i++){
-                                if(i!=1){
-                                    spawnTarget(100+i*((int) Board.tailleEcran.getWidth()/3), (i+1)*((int) Board.tailleEcran.getWidth()/3) - 100,(int) Board.tailleEcran.getHeight()/2 +100, (int) Board.tailleEcran.getHeight() -100);
-                                }
+                            for(int i = 0 ; i<3 ; i+=2){
+                                spawnTarget((int)(w/19.2)+i*((int) w/3), (i+1)*((int) w/3) - (int)(w/19.2),(int) (h/1.69), (int)(h/1.1));
                             }
                         }
                     }
@@ -271,15 +281,15 @@ public class GameState {
 
             case COOP :
                 if(getCiblesActives().size()<1){
-                    spawnTarget(100,(int) Board.tailleEcran.getWidth() - 100,50, (int) Board.tailleEcran.getHeight()/2-300);
+                    spawnTarget((int)(w/19.2),(int) (w/1.05),(int)(h/21.6), (int)(h/3));
                 }
                 break;
 
             case VERSUS :
                 if(getCiblesActives().size()<3){
                     switch(selectTargetTwoPlayer()){
-                        case 0 : spawnTarget(100,(int) Board.tailleEcran.getWidth()/3 - 100,50, (int) Board.tailleEcran.getHeight()/2-300);break;
-                        case 1 : spawnTarget((2*(int) Board.tailleEcran.getWidth())/3 - 100,(int) Board.tailleEcran.getWidth() - 100,50, (int) Board.tailleEcran.getHeight()/2-300);break;
+                        case 0 : spawnTarget((int)(w/19.2),(int)(w/3.56),(int)(h/21.6), (int) (h/3));break;
+                        case 1 : spawnTarget((2*(int) w/3),(int)(w/1.07),(int)(h/21.6), (int)(h/3));break;
                         case -1 : break;
                     }
                 }

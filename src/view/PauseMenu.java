@@ -36,11 +36,11 @@ public class PauseMenu extends JPanel {
         setOpaque(false);
         setVisible(true);
 
-        resumeLabel.setBounds(width/2-100, height/2 + 25, 200, 46);
+        resumeLabel.setBounds((int)(width/2.23), (int)(height/1.91), 200, 46);
         resumeLabel.setVisible(true);
-        menuLabel.setBounds(width/2-100, height/2 + 100, 200, 46);
+        menuLabel.setBounds((int)(width/2.23), (int)(height/1.69), 200, 46);
         menuLabel.setVisible(true);
-        exitLabel.setBounds(width/2-100, height/2 + 175, 200, 46);
+        exitLabel.setBounds((int)(width/2.23), (int)(height/1.51), 200, 46);
         exitLabel.setVisible(true);
 
         add(resumeLabel);

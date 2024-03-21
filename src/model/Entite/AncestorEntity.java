@@ -11,6 +11,7 @@ import src.view.LoadImage;
 
 public abstract class AncestorEntity {
     protected Straight vectDeplacement;
+    protected boolean touched = false; //Invulnérabilité
     protected LoadImage imgChar;
     protected int deplacementSpeed;
     protected int typeDeplacement;
@@ -33,6 +34,13 @@ public abstract class AncestorEntity {
         hitbox = new Hitbox(this);
     }
 
+    public boolean getTouched(){
+        return touched;
+    }
+
+    public void setTouched(boolean t){
+        this.touched = t;
+    }
     public Straight getVect() {
         return vectDeplacement;
     }
