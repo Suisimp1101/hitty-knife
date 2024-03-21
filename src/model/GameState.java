@@ -3,8 +3,11 @@ package src.model;
 import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.Scanner;
+import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileNotFoundException;
+import java.io.FileReader;
+import java.io.FileWriter;
 import java.io.PrintWriter;
 import java.util.ArrayList;
 
@@ -336,7 +339,7 @@ public class GameState {
                 break;
             case COOP :
                 p.incrementCombo(1);
-                p.incrementScore(p.getCombo()*4);
+                p.incrementScore(p.getCombo()*4);               
                 break;
 
             case FOLLOWMODE:
@@ -345,6 +348,9 @@ public class GameState {
                 //il faut rajouter la perte de points quand une cible sort de l'écran
                 break;
         }
+
+        p.incrementCurrency(p.getCombo()>3 ? 2+p.getCombo()*2 : p.getCombo());
+        updateCurrency(p.getCurrency()); 
     }
     
 
@@ -401,6 +407,42 @@ public class GameState {
             }
         }
         return true;
+    }
+
+    public void updateCurrency(int currency) {
+        try {
+
+            BufferedReader reader = new BufferedReader(new FileReader(Window.BASE + "Data/CurrencyData"));
+            String line = reader.readLine();
+            reader.close();
+
+            int currentCurrency = 0;
+            if (line != null) {
+                String[] parts = line.split(":");
+                if (parts.length == 2 && parts[0].equals("CURRENCY")) {
+                    currentCurrency = Integer.parseInt(parts[1]);
+                }
+            }
+
+            int updatedCurrency = currentCurrency + currency;
+
+            PrintWriter writer = new PrintWriter(new FileWriter(Window.BASE + "Data/CurrencyData"));
+            writer.println("CURRENCY:" + updatedCurrency);
+            writer.close();
+            
+        } catch (NoSuchElementException|FileNotFoundException e) {
+            try{
+                (new File(Window.BASE+"Data/CurrencyData")).createNewFile();
+                PrintWriter writerDataScore = new PrintWriter(Window.BASE+"Data/CurrencyData");
+                writerDataScore.println("CURRENCY:" + 0);
+                writerDataScore.close();
+            } catch (Exception error){
+                System.out.println(e.getMessage());
+            } 
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+            System.out.println("fichier de sauvegarde non trouvé");
+        }
     }
     
 
