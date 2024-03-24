@@ -447,7 +447,7 @@ public class GameState {
             try{
                 (new File(Window.BASE+"Data/CurrencyData")).createNewFile();
                 PrintWriter writerDataScore = new PrintWriter(Window.BASE+"Data/CurrencyData");
-                writerDataScore.println("CURRENCY:" + 0);
+                writerDataScore.println("CURRENCY:" + currency);
                 writerDataScore.close();
             } catch (Exception error){
                 System.out.println(e.getMessage());
