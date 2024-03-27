@@ -48,7 +48,7 @@ public class EndMenuFollow extends JPanel{
             public void mouseClicked(MouseEvent e) {
                 Sounds.playSelectedSound();
                 Sounds.playLevelOneSound();
-                initializeGame(GameMode.SOLO);
+                initializeGame(GameMode.FOLLOWMODE);
             }
 
             @Override

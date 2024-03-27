@@ -270,7 +270,8 @@ public class GameState {
             
             case FOLLOWMODE :
                 int x = getRandomNumber((int)(Board.tailleEcran.getWidth()/19.2),(int)(Board.tailleEcran.getWidth()/1.05));
-                Coord pos1 = new Coord(x,0);
+                int y = getRandomNumber(0, (int)(Board.tailleEcran.getHeight()/8));
+                Coord pos1 = new Coord(x,y);
                 newTarget = Target.initialiseTarget(0, new Straight(pos1.clone(), new Coord(x, (int)Board.tailleEcran.getHeight() + 100)));
                 newTarget.setGameState(this);
                 newTarget.setDeplacementSpeed(1);
@@ -446,7 +447,7 @@ public class GameState {
             try{
                 (new File(Window.BASE+"Data/CurrencyData")).createNewFile();
                 PrintWriter writerDataScore = new PrintWriter(Window.BASE+"Data/CurrencyData");
-                writerDataScore.println("CURRENCY:" + 0);
+                writerDataScore.println("CURRENCY:" + currency);
                 writerDataScore.close();
             } catch (Exception error){
                 System.out.println(e.getMessage());
