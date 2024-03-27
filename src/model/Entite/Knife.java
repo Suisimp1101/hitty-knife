@@ -159,4 +159,10 @@ public class Knife extends AncestorEntity {
         actualPos = game.getGameMode().getOriginsVect()[getPlayerNumber()].getOrigine().clone();
     }
 
+    public Knife clone(Straight strai, int playerNumber, GameState game){
+        return new Knife(strai, (playerNumber == 0 ? LoadImage.blueKnife : LoadImage.redKnife), this.rotationSpeed, deplacementSpeed, playerNumber, game);
+    }
+
+    public static Knife firstKnife = new Knife(new Straight(new Coord(0, 0), new Coord(0, 0)), LoadImage.couteau, 2, 2, 0, null);
+    public static Knife speedyKnife = new Knife(new Straight(new Coord(0, 0), new Coord(0, 0)), LoadImage.couteau, 4, 5, 0, null);
 }

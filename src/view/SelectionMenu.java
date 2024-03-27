@@ -36,7 +36,6 @@ public class SelectionMenu extends JPanel {
 
     public SelectionMenu(int width, int height) {
 
-
         setLayout(null);
         setPreferredSize(new Dimension(width, height));
         setVisible(true);
