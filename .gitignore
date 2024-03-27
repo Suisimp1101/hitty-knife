@@ -1,3 +1,4 @@
 
 *.class
 src/ressources/Data/ScoreData
+src/ressources/Data/CurrencyData
