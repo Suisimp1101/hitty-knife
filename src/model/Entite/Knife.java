@@ -97,39 +97,39 @@ public class Knife extends AncestorEntity {
         int y = (int)Math.round( this.getActualPos().getY() + (this.getHitbox().getContenu().getBounds2D().getHeight()/2) );
         Coord pointe=new Coord(getCos(this.actualRotation)+x,getSin(this.actualRotation)+y);
         vectDeplacement = new Straight(this.getActualPos(), pointe);
-        initialized = false;
+        //initialized = false;
+        initBezier();
     } 
 
     //public static Coord debugPoint = new Coord(0,0); //debug
     @Override
-    public void deplacementBezier() {
-        super.deplacementBezier();
-        if(initialized) {
-            hitbox.translate(0, 0, this.actualRotation);
-            if (isOut()){
-                if (game.getGameMode() == GameMode.COOP){
-                    for (Players p:game.getPlayers()){
-                        p.incrementLives(-1);
-                        p.setCombo(0);
-                    }
-                } else {
-                    owner.incrementLives(-1);
-                    owner.setCombo(0);
+    public void nextPos() {
+        super.nextPos();
+        hitbox.translate(0, 0, this.actualRotation);
+        if (isOut()){
+            if (game.getGameMode() == GameMode.COOP){
+                for (Players p:game.getPlayers()){
+                    p.incrementLives(-1);
+                    p.setCombo(0);
                 }
+            } else {
+                owner.incrementLives(-1);
+                owner.setCombo(0);
+            }
 
-                if(owner.getLives()>0){
-                    if (getGameState().getGameMode() == GameMode.FOLLOWMODE) {
-                        /* VALEUR DE ORIGINSTRAIGHT TEMPORAIRE, A CHANGER DANS LE GAMEMODE */
-                        Straight temporaryOriginStraight = new Straight(new Coord((int) Board.tailleEcran.getWidth()/2-LoadImage.couteau.getSprite().getWidth()/2, (int) Board.tailleEcran.getHeight()-LoadImage.couteau.getSprite().getHeight()), new Coord((int) Board.tailleEcran.getWidth()/2-LoadImage.couteau.getSprite().getWidth()/2, (int) Board.tailleEcran.getHeight()-LoadImage.couteau.getSprite().getWidth()));
-                        this.vectDeplacement = temporaryOriginStraight;
-                    } else {
-                        this.startRotation();
-                        this.vectDeplacement = game.getGameMode().getOriginsVect()[this.getPlayerNumber()].clone();
-                        
-                    }
-                    this.updatePos(game);
-                    initialized = false;
+            if(owner.getLives()>0){
+                if (getGameState().getGameMode() == GameMode.FOLLOWMODE) {
+                    /* VALEUR DE ORIGINSTRAIGHT TEMPORAIRE, A CHANGER DANS LE GAMEMODE */
+                    Straight temporaryOriginStraight = new Straight(new Coord((int) Board.tailleEcran.getWidth()/2-LoadImage.couteau.getSprite().getWidth()/2, (int) Board.tailleEcran.getHeight()-LoadImage.couteau.getSprite().getHeight()), new Coord((int) Board.tailleEcran.getWidth()/2-LoadImage.couteau.getSprite().getWidth()/2, (int) Board.tailleEcran.getHeight()-LoadImage.couteau.getSprite().getWidth()));
+                    this.vectDeplacement = temporaryOriginStraight;
+                } else {
+                    this.startRotation();
+                    this.vectDeplacement = game.getGameMode().getOriginsVect()[this.getPlayerNumber()].clone();
+
                 }
+                this.updatePos(game);
+                //initialized = false;
+                initBezier();
             }
         }
     }
@@ -137,18 +137,21 @@ public class Knife extends AncestorEntity {
     public void knifeCollision(){
         if (game.getGameMode() == GameMode.SOLO){
                 this.startRotation();
-                initialized = false;
+                //initialized = false;
+                initBezier();
         } else if (game.getGameMode() == GameMode.FOLLOWMODE) {
             /* VALEUR DE ORIGINSTRAIGHT TEMPORAIRE, A CHANGER DANS LE GAMEMODE */
             Straight temporaryOriginStraight = new Straight(new Coord((int) Board.tailleEcran.getWidth()/2-LoadImage.couteau.getSprite().getWidth()/2, (int) Board.tailleEcran.getHeight()-LoadImage.couteau.getSprite().getHeight()), new Coord((int) Board.tailleEcran.getWidth()/2-LoadImage.couteau.getSprite().getWidth()/2, (int) Board.tailleEcran.getHeight()-LoadImage.couteau.getSprite().getWidth()));
             this.vectDeplacement = temporaryOriginStraight;
             this.updatePos(game);
-            initialized = false;
+            //initialized = false;
+            initBezier();
         } else {
             this.vectDeplacement = game.getGameMode().getOriginsVect()[this.getPlayerNumber()].clone();
             this.updatePos(game);
             this.startRotation();
-            initialized = false;
+            //initialized = false;
+            initBezier();
         }
 
     }

@@ -88,12 +88,10 @@ public class Target extends AncestorEntity {
     }
 
     @Override
-    public void deplacementBezier() {
-        super.deplacementBezier();
-        if(initialized) {
-            if (isOut()) {
-                this.destroy();
-            }
+    public void nextPos() {
+        super.nextPos();
+        if (isOut()) {
+            this.destroy();
         }
     }
 
