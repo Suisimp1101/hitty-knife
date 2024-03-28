@@ -36,7 +36,7 @@ public class LoadImage {
 
     public static BufferedImage rotate(BufferedImage img, int degre){
         AffineTransform transform = new AffineTransform();
-        transform.rotate(Math.toRadians(degre),img.getWidth()/2, img.getHeight()/2 );
+        transform.rotate(Math.toRadians(degre), img.getWidth()/2, img.getHeight()/2);
         AffineTransformOp op = new AffineTransformOp(transform, AffineTransformOp.TYPE_BILINEAR);
         img = op.filter(img, null);
         return img;
@@ -57,6 +57,8 @@ public class LoadImage {
 
         return dimg;
     }
+
+
     public static LoadImage erreur = new LoadImage(Window.BASE+"erreur.png", (int)(width/6.4), (int)(height/3.6));
     public static LoadImage couteau = new LoadImage(Window.BASE+"DefaultKnife.png", (int)(width/15), (int)(height/8.44));
     public static LoadImage redKnife = new LoadImage(Window.BASE+"RedKnife.png", (int)(width/15),(int)(height/8.44));
@@ -72,7 +74,7 @@ public class LoadImage {
     public static LoadImage versusButton = new LoadImage(Window.BASE+"Buttons/VSButton.png", (int)(width/5.49), (int)(height/4.32));
     public static LoadImage imgBOSS1 = new LoadImage(Window.BASE+"boss1.png", (int)(width/9.6),  (int)(height/5.4));
     public static LoadImage imgHeart = new LoadImage(Window.BASE+"coeur.png", -1, -1);
-    public static LoadImage endMenu = new LoadImage(Window.BASE+"endscreen.jpg", (int)(width),  (int)(height));
+    //public static LoadImage endMenu = new LoadImage(Window.BASE+"endscreen.jpg", (int)(width),  (int)(height));
     public static LoadImage resumeButton = new LoadImage(Window.BASE+"Buttons/Resume.png", (int)(width/10.21), (int)(height/23.48));
     public static LoadImage selectedResumeButton = new LoadImage(Window.BASE+"Buttons/selectedResume.png", (int)(width/8.9), (int)(height/23.48));
     public static LoadImage menuButton = new LoadImage(Window.BASE+"Buttons/Menu.png", (int)(width/16), (int)(height/23.48));

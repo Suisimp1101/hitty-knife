@@ -118,20 +118,23 @@ public class GameState {
         switch(mode) { // permet de définir les cibles
             case SOLO :
                 level = 0;
-                Knife k = new Knife(mode.getOriginsVect()[0].clone(), LoadImage.couteau, 2, 2, 0, this);
+                //Knife k = new Knife(mode.getOriginsVect()[0].clone(), LoadImage.couteau, 2, 2, 0, this);
+                Knife k = Knife.firstKnife.clone(mode.getOriginsVect()[0].clone(), 0, this);
                 actualPlayers[0].setKnife(k);
                 break;
 
             case COOP :
-                Knife k1 = new Knife(mode.getOriginsVect()[0].clone(), LoadImage.redKnife, 2, 2, 0, this);
-                Knife k2 = new Knife(mode.getOriginsVect()[1].clone(), LoadImage.blueKnife, 2, 2, 1, this);
+                //Knife k1 = new Knife(mode.getOriginsVect()[0].clone(), LoadImage.redKnife, 2, 2, 0, this);
+                //Knife k2 = new Knife(mode.getOriginsVect()[1].clone(), LoadImage.blueKnife, 2, 2, 1, this);
+                Knife k1 = Knife.firstKnife.clone(mode.getOriginsVect()[0].clone(), 0, this);
+                Knife k2 = Knife.firstKnife.clone(mode.getOriginsVect()[1].clone(), 1, this);
                 actualPlayers[0].setKnife(k1);
                 actualPlayers[1].setKnife(k2);
                 break;
 
             case VERSUS :
-                Knife k1bis = new Knife(mode.getOriginsVect()[0].clone(), LoadImage.redKnife, 2, 2, 0, this);
-                Knife k2bis = new Knife(mode.getOriginsVect()[1].clone(), LoadImage.blueKnife, 2, 2, 1, this);
+                Knife k1bis = Knife.firstKnife.clone(mode.getOriginsVect()[0].clone(), 0, this);
+                Knife k2bis = Knife.firstKnife.clone(mode.getOriginsVect()[1].clone(), 1, this);
                 actualPlayers[0].setKnife(k1bis);
                 actualPlayers[1].setKnife(k2bis);
                 Target.initialiseGoldenTarget(this);
@@ -143,7 +146,7 @@ public class GameState {
                 */
 
                 Straight temporaryOriginStraight = new Straight(new Coord((int) Board.tailleEcran.getWidth()/2-LoadImage.couteau.getSprite().getWidth()/2, (int) Board.tailleEcran.getHeight()-LoadImage.couteau.getSprite().getHeight()), new Coord((int) Board.tailleEcran.getWidth()/2-LoadImage.couteau.getSprite().getWidth()/2, (int) Board.tailleEcran.getHeight()-LoadImage.couteau.getSprite().getWidth()));
-                Knife kbis = new Knife(temporaryOriginStraight, LoadImage.couteau, 2, 2, 0, this);
+                Knife kbis = Knife.speedyKnife.clone(temporaryOriginStraight, 0, this);
                 actualPlayers[0].setKnife(kbis);
                 kbis.stopRotation();
                 break;
