@@ -23,6 +23,7 @@ public class GameState {
     private GameMode gameMode;
     private int maxScore;
     private static List<Target> ciblesActives;
+    //private Stage[] stages;
 
 
     public GameMode getGameMode(){
