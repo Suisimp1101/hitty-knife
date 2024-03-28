@@ -2,16 +2,14 @@ package src.model.Entite;
 
 import java.awt.geom.Rectangle2D;
 import java.util.ArrayList;
+import java.util.Collections;
 
-import src.model.Coord;
-import src.model.Hitbox;
-import src.model.Straight;
-import src.model.GameState;
+import src.model.*;
 import src.view.Board;
 import src.view.LoadImage;
 
 
-public abstract class AncestorEntity {
+public abstract class AncestorEntity implements Moveable {
     protected Straight vectDeplacement;
     protected boolean touched = false; //Invulnérabilité
     protected LoadImage imgChar;
@@ -20,12 +18,19 @@ public abstract class AncestorEntity {
     private final int playerNumber;
     protected Hitbox hitbox;
     protected Coord actualPos;
+    protected ArrayList<Coord> direction;
+    protected ArrayList<Coord> originDirection;
     protected GameState game;
     public static final int straightDeplacement = 0;
     public static final int upperCurvedDeplacement = 1;
     public static final int lowerCurvedDeplacement = 2;
+
+    protected int rotationSpeed;
+    protected int actualRotation;
+    protected boolean isRotating;
+    protected int originalSpeed;
     
-    public AncestorEntity(Straight v, LoadImage img, int vitesse, int typeDeplacement, int player, GameState game){
+    public AncestorEntity(Straight v, LoadImage img, int vitesse, int typeDeplacement, int player, GameState game, int rotationSpeed, boolean isRotating){
         vectDeplacement=v;
         imgChar=img;
         deplacementSpeed=vitesse;
@@ -34,6 +39,11 @@ public abstract class AncestorEntity {
         this.typeDeplacement = typeDeplacement;
         actualPos = (vectDeplacement != null) ? vectDeplacement.getOrigine().clone() : null;
         hitbox = new Hitbox(this);
+
+        this.rotationSpeed = rotationSpeed;
+        actualRotation = 0;
+        this.isRotating = isRotating;
+        originalSpeed = vitesse;
     }
 
     public boolean getTouched(){
@@ -101,15 +111,63 @@ public abstract class AncestorEntity {
     public boolean objectifAtteint(){
         return (actualPos.nextTo(vectDeplacement.getArrive(), deplacementSpeed));
     }
-    
-    protected int numberOfPoints;
-    protected double progression;
-    protected ArrayList<Coord> direction;
-    protected boolean initialized = false;
 
     public boolean isMoving() {
-        return initialized;
+        if(direction == null) {
+            return false;
+        }
+        return !direction.isEmpty();
     }
+
+    public ArrayList<Coord> getNextPositions() {
+        return direction;
+    }
+
+    public void reset() {
+        Collections.reverse(originDirection);
+        direction = new ArrayList<>(originDirection);
+    }
+
+    public int getRotationSpeed() {
+        return rotationSpeed;
+    }
+
+    public void setRotationSpeed(int rotationSpeed) {
+        this.rotationSpeed = rotationSpeed;
+    }
+
+    public int getActualRotation() {
+        return actualRotation;
+    }
+
+    public void addRotation() {
+        if (isRotating()){
+            actualRotation+=rotationSpeed;
+            actualRotation = actualRotation%360;
+        }
+    }
+
+    public void stopRotation(){
+        isRotating=false;
+        deplacementSpeed += 6;
+    }
+
+    public void startRotation(){
+        isRotating=true;
+        deplacementSpeed=originalSpeed;
+    }
+
+    public void negateRotation(){
+        isRotating=!isRotating;
+    }
+
+    public boolean isRotating(){
+        return isRotating;
+    }
+
+    public void setAngle(int a) {
+        actualRotation = Math.floorMod(a, 360);
+    } 
 
     /*
      * return true if all the image of the entity is out of the bounds of the screen
@@ -141,69 +199,72 @@ public abstract class AncestorEntity {
      * {@a}{@b} two points of RealCoordinates.
      * @return the distance (in double) between the points.
     */
-    protected static double euclidianDistance(Coord a, Coord b){
+    public static double euclidianDistance(Coord a, Coord b){
         return Math.sqrt(Math.pow((b.getX() - a.getX()), 2) + Math.pow((b.getY() - a.getY()), 2));
     }
 
-    public void deplacementBezier() {
+    public void initBezier() {
         if (vectDeplacement != null && deplacementSpeed > 0) {
-            if(!initialized) {
-                progression = 0;
-                int distanceBetweenOriginEnd = (int) euclidianDistance(vectDeplacement.getOrigine(), vectDeplacement.getArrive());
-                numberOfPoints = distanceBetweenOriginEnd / deplacementSpeed;
-                direction = new ArrayList<>();
-                
-                int x1 = vectDeplacement.getOrigine().getX();
-                int x2 = vectDeplacement.getArrive().getX();
-                int y1 = vectDeplacement.getOrigine().getY();
-                int y2 = vectDeplacement.getArrive().getY();
+            double progression = 0;
+            int distanceBetweenOriginEnd = (int) euclidianDistance(vectDeplacement.getOrigine(), vectDeplacement.getArrive());
+            int numberOfPoints = distanceBetweenOriginEnd / deplacementSpeed;
+            direction = new ArrayList<>();
 
-                Coord controlPoint = new Coord((x1+x2)/2, (y1+y2)/2);
-                
-                if(typeDeplacement == lowerCurvedDeplacement) {
-                    int ax = controlPoint.getX() - x1;
-                    int ay = controlPoint.getY() - y1;
+            int x1 = vectDeplacement.getOrigine().getX();
+            int x2 = vectDeplacement.getArrive().getX();
+            int y1 = vectDeplacement.getOrigine().getY();
+            int y2 = vectDeplacement.getArrive().getY();
 
-                    controlPoint.setX(controlPoint.getX() - ay);
-                    controlPoint.setY(controlPoint.getY() + ax);
-                } else if (typeDeplacement == upperCurvedDeplacement) {
-                    int ax = controlPoint.getX() - x1;
-                    int ay = controlPoint.getY() - y1;
+            Coord controlPoint = new Coord((x1 + x2) / 2, (y1 + y2) / 2);
 
-                    controlPoint.setX(controlPoint.getX() + ay);
-                    controlPoint.setY(controlPoint.getY() - ax);
-                }
+            if (typeDeplacement == lowerCurvedDeplacement) {
+                int ax = controlPoint.getX() - x1;
+                int ay = controlPoint.getY() - y1;
 
-                //debugPoint = controlPoint; //debug (affiche un rond indiquant le point de controle (voir deplacementBezier)
+                controlPoint.setX(controlPoint.getX() - ay);
+                controlPoint.setY(controlPoint.getY() + ax);
+            } else if (typeDeplacement == upperCurvedDeplacement) {
+                int ax = controlPoint.getX() - x1;
+                int ay = controlPoint.getY() - y1;
 
-                for(int i = 0; i < numberOfPoints; i++) {
-                    progression = (double) i / (double) numberOfPoints;
-                    int x = (int) Math.round(Math.pow((1-progression),2) * x1 + 2 * (1-progression) * progression * controlPoint.getX() + 
-                        Math.pow(progression, 2) * x2);
-
-                    int y = (int) Math.round(Math.pow((1-progression),2) * y1 + 2 * (1-progression) * progression * controlPoint.getY() + 
-                        Math.pow(progression, 2) * y2);
-
-                    direction.add(new Coord(x, y));
-                    initialized = true;
-                }
+                controlPoint.setX(controlPoint.getX() + ay);
+                controlPoint.setY(controlPoint.getY() - ax);
             }
-            if(initialized) {
-                if(objectifAtteint() || direction.isEmpty()) {
-                    vectDeplacement = vectDeplacement.getVecteurInverse();
-                    if(typeDeplacement == upperCurvedDeplacement) {
-                        //Pour empêcher de faire un déplacement en cercle (pour le moment il n'y a pas de cercle)
-                        typeDeplacement = lowerCurvedDeplacement;
-                    } else if (typeDeplacement == lowerCurvedDeplacement) {
-                        typeDeplacement = upperCurvedDeplacement;
-                    }
-                    initialized = false;
-                    return;
-                }
-                hitbox.translate(direction.get(0).getX()-actualPos.getX(), direction.get(0).getY() - actualPos.getY(), 0);
-                actualPos.translate(direction.get(0).getX()-actualPos.getX(), direction.get(0).getY() - actualPos.getY());
-                direction.remove(0);
+
+            //debugPoint = controlPoint; //debug (affiche un rond indiquant le point de controle (voir deplacementBezier)
+
+            for (int i = 0; i < numberOfPoints; i++) {
+                progression = (double) i / (double) numberOfPoints;
+                int x = (int) Math.round(Math.pow((1 - progression), 2) * x1 + 
+                        2 * (1 - progression) * progression * controlPoint.getX() + Math.pow(progression, 2) * x2);
+
+                int y = (int) Math.round(Math.pow((1 - progression), 2) * y1 + 
+                        2 * (1 - progression) * progression * controlPoint.getY() + Math.pow(progression, 2) * y2);
+
+                direction.add(new Coord(x, y));
             }
+            originDirection = new ArrayList<>(direction);
+        }
+    }
+
+    public void nextPos() {
+        if (direction != null) {
+            if (objectifAtteint() || direction.isEmpty()) {
+                vectDeplacement = vectDeplacement.getVecteurInverse();
+                if (typeDeplacement == upperCurvedDeplacement) {
+                    //Pour empêcher de faire un déplacement en cercle (pour le moment il n'y a pas de cercle)
+                    typeDeplacement = lowerCurvedDeplacement;
+                } else if (typeDeplacement == lowerCurvedDeplacement) {
+                    typeDeplacement = upperCurvedDeplacement;
+                }
+                reset();
+                return;
+            }
+            hitbox.translate(direction.get(0).getX() - actualPos.getX(), direction.get(0).getY() - actualPos.getY(), 0);
+            actualPos.translate(direction.get(0).getX() - actualPos.getX(), direction.get(0).getY() - actualPos.getY());
+            direction.remove(0);
+        } else {
+            initBezier();
         }
     }
 
