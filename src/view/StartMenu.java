@@ -13,10 +13,16 @@ import javax.swing.SwingUtilities;
 public class StartMenu extends JPanel{
     private final ImageIcon startIcon = new ImageIcon(Window.BASE+"Buttons/play.png");
     private final ImageIcon startSelectedIcon = new ImageIcon(Window.BASE+"Buttons/selectedPlay.png");
+
+    private final ImageIcon shopIcon = new ImageIcon(Window.BASE+"Buttons/play.png");
+    private final ImageIcon shopSelectedIcon = new ImageIcon(Window.BASE+"Buttons/selectedPlay.png");
     private final ImageIcon exitIcon = new ImageIcon(Window.BASE+"Buttons/exit.png");
     private final ImageIcon exitSelectedIcon = new ImageIcon(Window.BASE+"Buttons/selectedExit.png");
 
     private final JLabel start = new JLabel(startIcon);
+
+    private final JLabel shop = new JLabel(startIcon);
+
     private final JLabel exit = new JLabel(exitIcon);
 
     public StartMenu(int width, int height) {
@@ -24,12 +30,17 @@ public class StartMenu extends JPanel{
         setPreferredSize(new Dimension(width, height));
         setVisible(true);
 
-        start.setBounds((int)(width/2.23), (int)(height/1.69), 74, 23);
+        start.setBounds((int)(width/2.23), (int)(height/1.69), (int)(width/14.59), (int)(height/37));
         start.setVisible(true);
         Sounds.playStartSound();
         add(start);
 
-        exit.setBounds((int)(width/2.23), (int)(height/1.59), 69, 25);
+        shop.setBounds((int)(width/2.23), (int)(height/1.80), (int)(width/14.59), (int)(height/37));
+        shop.setVisible(true);
+        Sounds.playStartSound();
+        add(shop);
+
+        exit.setBounds((int)(width/2.23), (int)(height/1.59), (int)(width/14.59), (int)(height/37));
         exit.setVisible(true);
         add(exit);
 
@@ -75,7 +86,32 @@ public class StartMenu extends JPanel{
             public void mouseExited(MouseEvent e) {
                 exit.setIcon(exitIcon);
             }
-        });        
+        });
+
+        shop.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent e) {
+                s.setVisible(false);
+                Window frame = (Window) SwingUtilities.getWindowAncestor(s);
+                frame.getContentPane().remove(s);
+                /*Board board = new Board(); // Create an instance of Board
+                frame.add(board);
+                board.requestFocusInWindow(); // Request focus for the Board component*/
+                frame.add(new ShopMenu(width, height));
+                Sounds.stopStartSound();
+                Sounds.playModeSound();
+            }
+
+            @Override
+            public void mouseEntered(MouseEvent e) {
+                shop.setIcon(startSelectedIcon);
+            }
+
+            @Override
+            public void mouseExited(MouseEvent e) {
+                shop.setIcon(startIcon);
+            }
+        });
     }
 
     @Override

@@ -125,7 +125,6 @@ public class Knife extends AncestorEntity {
                     } else {
                         this.startRotation();
                         this.vectDeplacement = game.getGameMode().getOriginsVect()[this.getPlayerNumber()].clone();
-                        
                     }
                     this.updatePos(game);
                     initialized = false;
