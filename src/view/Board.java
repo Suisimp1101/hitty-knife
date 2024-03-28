@@ -237,6 +237,7 @@ public class Board extends JPanel{
         drawCut(g);
         HUD(g);
         animationDestruction(g);
+        drawControls(g);
 
         //g.drawOval(AncestorEntity.debugPoint.getX()-10, AncestorEntity.debugPoint.getY()-10, 20, 20); //debug Bezier
 
@@ -359,6 +360,46 @@ public class Board extends JPanel{
                 xTarget+=LoadImage.imgHeart.getSprite().getWidth();
             }
         }
+    }
+
+    public void drawControls(Graphics g){
+        g.setFont(font.deriveFont(30.0f));
+        switch(game.getGameMode()){
+            case SOLO :
+
+                g.setColor(Color.BLACK);
+                g.drawString("SPACE : throw knife", 25, 350);
+                g.drawString("esc : pause", 25, 375);
+                break;
+            
+            case COOP: 
+
+                g.setColor(new Color(0,0,139));;
+                g.drawString("A : throw player 1 knife", 25, 350);
+                g.setColor(new Color(139,0,0));
+                g.drawString("P : throw player 2 knife", 25, 375);
+                g.setColor(Color.BLACK);
+                g.drawString("esc : pause", 25, 400);
+                break;
+
+            case VERSUS:
+
+                g.setColor(new Color(0,0,139));
+                g.drawString("A : throw player 1 knife", 25, 350);
+                g.setColor(new Color(139,0,0));
+                g.drawString("P : throw player 2 knife", 25, 375);
+                g.setColor(Color.BLACK);
+                g.drawString("esc : pause", 25, 400);
+                break;
+
+            case FOLLOWMODE:
+
+                g.setColor(Color.BLACK);
+                g.drawString("Left click : throw knife", 25, 350);
+                g.drawString("esc : pause", 25, 375);
+                break;
+        }
+        
     }
 
 }
