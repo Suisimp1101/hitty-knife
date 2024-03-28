@@ -6,6 +6,7 @@ import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.Image;
+import java.awt.List;
 import java.awt.Toolkit;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
@@ -24,6 +25,7 @@ import src.controller.SoloController;
 import src.controller.TwoPlayerController;
 import src.model.GameState;
 import src.model.Players;
+import src.model.Coord;
 import src.model.GameMode;
 import src.model.Entite.Knife;
 import src.model.Entite.Target;
@@ -37,13 +39,14 @@ public class Board extends JPanel{
     MouseListener mouseController;
     boolean threadAlive = false;
     public static Target toDestroy;
-    private int frameRate = 5;
+    private int frameRate = 7;
     int countdownFrameRate = 0;
     boolean slow = false;
     boolean stopped = false;
     Image animation = Toolkit.getDefaultToolkit().createImage(Window.BASE+"TargetDestroyed.gif");
     private boolean paused = false;
     private PauseMenu pauseMenu;
+    private ListParticle particle; 
 
     private KeyListener keyListener = new KeyAdapter() {
         @Override
@@ -100,6 +103,7 @@ public class Board extends JPanel{
                 break;
         }
 
+        particle = new ListParticle(50);
         pauseMenu = new PauseMenu(this);
         pauseMenu.setVisible(false);
         addKeyListener(keyListener);
@@ -123,7 +127,7 @@ public class Board extends JPanel{
                 game.partielUpdate();
             }
           }
-         }, 0, frameRate);
+        }, 0, frameRate);
     }
 
     private void togglePause() {
@@ -254,11 +258,30 @@ public class Board extends JPanel{
             g.setColor(Color.BLACK);
             //((Graphics2D)g).draw(c.getHitbox().getContenu());
             g.drawImage(LoadImage.rotate(c.getImgChar().getSprite(), c.getActualRotation()), c.getActualPos().getX(), c.getActualPos().getY(), null);
+            drawParticle(g, c);
             g.setColor(Color.RED);
             //((Graphics2D)g).drawLine(c.getVect().getOrigine().getX(), c.getVect().getOrigine().getY(), c.getVect().getArrive().getX(), c.getVect().getArrive().getY());
             //((Graphics2D)g).fillOval(c.getVect().getArrive().getX(), c.getVect().getArrive().getY(), 10, 10);
         }
     }
+
+
+    public void drawParticle(Graphics g, Knife k){
+        int cos = (int)Math.round(Math.cos(Math.toRadians(k.getActualRotation()))*60);
+        int sin = (int)Math.round(Math.sin(Math.toRadians(k.getActualRotation()))*60);
+        int x = k.getActualPos().getX() + k.getImgChar().getSprite().getWidth()/2;
+        int y = k.getActualPos().getY() + k.getImgChar().getSprite().getHeight()/2;
+        Coord coordParticle = new Coord(x-cos, y-sin);
+        if (!k.isRotating()){
+            particle.addParticle(coordParticle);
+            particle.draw(g);
+        } else {
+            particle.update();
+        }
+        
+    }
+
+    
 
     public void animationDestruction(Graphics g){
         if (toDestroy != null){
@@ -289,6 +312,7 @@ public class Board extends JPanel{
             //((Graphics2D)g).draw(c.getHitbox().getContenu());
 
             g.drawImage(c.getImgChar().getSprite(), c.getActualPos().getX(), c.getActualPos().getY(), null);
+
             
             g.setColor(Color.RED);
             //((Graphics2D)g).drawLine(c.getVect().getOrigine().getX(), c.getVect().getOrigine().getY(), c.getVect().getArrive().getX(), c.getVect().getArrive().getY());
