@@ -2,6 +2,7 @@ package src.model.Entite;
 
 import java.awt.geom.Rectangle2D;
 import java.util.ArrayList;
+import java.util.Collections;
 
 import src.model.*;
 import src.view.Board;
@@ -17,12 +18,19 @@ public abstract class AncestorEntity implements Moveable {
     private final int playerNumber;
     protected Hitbox hitbox;
     protected Coord actualPos;
+    protected ArrayList<Coord> direction;
+    protected ArrayList<Coord> originDirection;
     protected GameState game;
     public static final int straightDeplacement = 0;
     public static final int upperCurvedDeplacement = 1;
     public static final int lowerCurvedDeplacement = 2;
+
+    protected int rotationSpeed;
+    protected int actualRotation;
+    protected boolean isRotating;
+    protected int originalSpeed;
     
-    public AncestorEntity(Straight v, LoadImage img, int vitesse, int typeDeplacement, int player, GameState game){
+    public AncestorEntity(Straight v, LoadImage img, int vitesse, int typeDeplacement, int player, GameState game, int rotationSpeed, boolean isRotating){
         vectDeplacement=v;
         imgChar=img;
         deplacementSpeed=vitesse;
@@ -31,6 +39,11 @@ public abstract class AncestorEntity implements Moveable {
         this.typeDeplacement = typeDeplacement;
         actualPos = (vectDeplacement != null) ? vectDeplacement.getOrigine().clone() : null;
         hitbox = new Hitbox(this);
+
+        this.rotationSpeed = rotationSpeed;
+        actualRotation = 0;
+        this.isRotating = isRotating;
+        originalSpeed = vitesse;
     }
 
     public boolean getTouched(){
@@ -98,11 +111,6 @@ public abstract class AncestorEntity implements Moveable {
     public boolean objectifAtteint(){
         return (actualPos.nextTo(vectDeplacement.getArrive(), deplacementSpeed));
     }
-    
-    protected int numberOfPoints;
-    protected double progression;
-    protected ArrayList<Coord> direction;
-    //protected boolean initialized = false;
 
     public boolean isMoving() {
         if(direction == null) {
@@ -110,6 +118,56 @@ public abstract class AncestorEntity implements Moveable {
         }
         return !direction.isEmpty();
     }
+
+    public ArrayList<Coord> getNextPositions() {
+        return direction;
+    }
+
+    public void reset() {
+        Collections.reverse(originDirection);
+        direction = new ArrayList<>(originDirection);
+    }
+
+    public int getRotationSpeed() {
+        return rotationSpeed;
+    }
+
+    public void setRotationSpeed(int rotationSpeed) {
+        this.rotationSpeed = rotationSpeed;
+    }
+
+    public int getActualRotation() {
+        return actualRotation;
+    }
+
+    public void addRotation() {
+        if (isRotating()){
+            actualRotation+=rotationSpeed;
+            actualRotation = actualRotation%360;
+        }
+    }
+
+    public void stopRotation(){
+        isRotating=false;
+        deplacementSpeed += 6;
+    }
+
+    public void startRotation(){
+        isRotating=true;
+        deplacementSpeed=originalSpeed;
+    }
+
+    public void negateRotation(){
+        isRotating=!isRotating;
+    }
+
+    public boolean isRotating(){
+        return isRotating;
+    }
+
+    public void setAngle(int a) {
+        actualRotation = Math.floorMod(a, 360);
+    } 
 
     /*
      * return true if all the image of the entity is out of the bounds of the screen
@@ -147,9 +205,9 @@ public abstract class AncestorEntity implements Moveable {
 
     public void initBezier() {
         if (vectDeplacement != null && deplacementSpeed > 0) {
-            progression = 0;
+            double progression = 0;
             int distanceBetweenOriginEnd = (int) euclidianDistance(vectDeplacement.getOrigine(), vectDeplacement.getArrive());
-            numberOfPoints = distanceBetweenOriginEnd / deplacementSpeed;
+            int numberOfPoints = distanceBetweenOriginEnd / deplacementSpeed;
             direction = new ArrayList<>();
 
             int x1 = vectDeplacement.getOrigine().getX();
@@ -177,19 +235,20 @@ public abstract class AncestorEntity implements Moveable {
 
             for (int i = 0; i < numberOfPoints; i++) {
                 progression = (double) i / (double) numberOfPoints;
-                int x = (int) Math.round(Math.pow((1 - progression), 2) * x1 + 2 * (1 - progression) * progression * controlPoint.getX() +
-                        Math.pow(progression, 2) * x2);
+                int x = (int) Math.round(Math.pow((1 - progression), 2) * x1 + 
+                        2 * (1 - progression) * progression * controlPoint.getX() + Math.pow(progression, 2) * x2);
 
-                int y = (int) Math.round(Math.pow((1 - progression), 2) * y1 + 2 * (1 - progression) * progression * controlPoint.getY() +
-                        Math.pow(progression, 2) * y2);
+                int y = (int) Math.round(Math.pow((1 - progression), 2) * y1 + 
+                        2 * (1 - progression) * progression * controlPoint.getY() + Math.pow(progression, 2) * y2);
 
                 direction.add(new Coord(x, y));
             }
+            originDirection = new ArrayList<>(direction);
         }
     }
 
     public void nextPos() {
-        if (isMoving()) {
+        if (direction != null) {
             if (objectifAtteint() || direction.isEmpty()) {
                 vectDeplacement = vectDeplacement.getVecteurInverse();
                 if (typeDeplacement == upperCurvedDeplacement) {
@@ -198,12 +257,14 @@ public abstract class AncestorEntity implements Moveable {
                 } else if (typeDeplacement == lowerCurvedDeplacement) {
                     typeDeplacement = upperCurvedDeplacement;
                 }
-                initBezier();
+                reset();
                 return;
             }
             hitbox.translate(direction.get(0).getX() - actualPos.getX(), direction.get(0).getY() - actualPos.getY(), 0);
             actualPos.translate(direction.get(0).getX() - actualPos.getX(), direction.get(0).getY() - actualPos.getY());
             direction.remove(0);
+        } else {
+            initBezier();
         }
     }
 

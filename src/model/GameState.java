@@ -186,7 +186,6 @@ public class GameState {
             ciblesActives.get(i).nextPos();
         }
         newTargets();
-        System.out.println(getCiblesActives().toString());
     }
     
 

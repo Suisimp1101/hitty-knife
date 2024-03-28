@@ -27,7 +27,6 @@ public class SelectionMenu extends JPanel {
     private ImageIcon versusIcon = new ImageIcon(LoadImage.versusButton.getSprite());
     private ImageIcon followModeIcon = new ImageIcon(imageErreur);
     private Font font;
-    private Scanner scan;
     private int scoreSOLO;
     private int scoreCOOP;
     private int scoreVERSUS;

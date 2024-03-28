@@ -8,7 +8,6 @@ import src.view.Board;
 import src.view.LoadImage;
 import src.view.Sounds;
 
-import java.awt.geom.Rectangle2D;
 import java.util.Timer;
 import java.util.TimerTask;
 
@@ -25,7 +24,7 @@ public class Target extends AncestorEntity {
     }
 
     public Target(Straight vect, LoadImage imgChar, int vitesseDep, int typeDeplacement, int pv, int player, GameState game) {
-        super(vect, imgChar, vitesseDep, typeDeplacement, player, game);
+        super(vect, imgChar, vitesseDep, typeDeplacement, player, game, 0, false);
         this.pv = pv;
         this.basePv = pv;
     }
@@ -79,10 +78,12 @@ public class Target extends AncestorEntity {
             if(this.pv==2) {
                 this.setVect(new Straight(new Coord((int)(Board.tailleEcran.getWidth()/12), 4*(int)(Board.tailleEcran.getHeight()/5)), new Coord((int)(Board.tailleEcran.getWidth()/2), (int)(Board.tailleEcran.getHeight()/6))));
                 this.setTypeDeplacement(upperCurvedDeplacement);
+                initBezier();
             }
             else{
                 this.setVect(new Straight(new Coord((int)(Board.tailleEcran.getWidth()/6), (int)(Board.tailleEcran.getHeight()/2)), new Coord(5*(int)(Board.tailleEcran.getWidth()/6), (int)(Board.tailleEcran.getHeight()/2))));
                 this.setTypeDeplacement(upperCurvedDeplacement);
+                initBezier();
             }
         }
     }
@@ -115,5 +116,5 @@ public class Target extends AncestorEntity {
     public static Target Boss1 = new Target(new Straight(new Coord(11 * (int) (Board.tailleEcran.getWidth() / 12), 4 * (int) (Board.tailleEcran.getHeight() / 5)), new Coord((int) (Board.tailleEcran.getWidth() / 2), (int) (Board.tailleEcran.getHeight() / 6))),LoadImage.imgBOSS1,4,lowerCurvedDeplacement , 3, -2, null);
 
     //  public static Target Boss2 = new Target(null,LoadImage.imgBOSS1,3,Unit.curvedDeplacement);
-//  public static Target Boss3 = new Target(null,LoadImage.imgBOSS1,2,Unit.curvedDeplacement);
+    //  public static Target Boss3 = new Target(null,LoadImage.imgBOSS1,2,Unit.curvedDeplacement);
 }
