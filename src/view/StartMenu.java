@@ -15,9 +15,14 @@ public class StartMenu extends JPanel{
     private final ImageIcon startSelectedIcon = new ImageIcon(Window.BASE+"Buttons/selectedPlay.png");
     private final ImageIcon exitIcon = new ImageIcon(Window.BASE+"Buttons/exit.png");
     private final ImageIcon exitSelectedIcon = new ImageIcon(Window.BASE+"Buttons/selectedExit.png");
+    private final ImageIcon soundIcon = new ImageIcon(Window.BASE+"Buttons/Volume.png");
+    private final ImageIcon soundSelectedIcon = new ImageIcon(Window.BASE+"Buttons/selectedVolume.png");
 
     private final JLabel start = new JLabel(startIcon);
     private final JLabel exit = new JLabel(exitIcon);
+
+    private final JLabel soundButton = new JLabel(soundIcon);
+    private final SoundsMenu soundsMenu = new SoundsMenu();
 
     public StartMenu(int width, int height) {
         setLayout(null);
@@ -25,13 +30,21 @@ public class StartMenu extends JPanel{
         setVisible(true);
 
         start.setBounds((int)(width/2.23), (int)(height/1.69), 74, 23);
-        start.setVisible(true);
+        start.setVisible(true);        
         Sounds.playStartSound();
         add(start);
 
         exit.setBounds((int)(width/2.23), (int)(height/1.59), 69, 25);
         exit.setVisible(true);
         add(exit);
+
+        soundButton.setBounds((int) (width / 2.4), (int) (height / 1.49), 200, 25);
+        soundButton.setVisible(true);
+        add(soundButton);
+
+        soundsMenu.setBounds((int)(width/2.4), (int)(height/1.39), 200, 80);
+        soundsMenu.setVisible(false);
+        add(soundsMenu);
 
         StartMenu s = this;
 
@@ -41,9 +54,6 @@ public class StartMenu extends JPanel{
                 s.setVisible(false);
                 Window frame = (Window) SwingUtilities.getWindowAncestor(s);
                 frame.getContentPane().remove(s);
-                /*Board board = new Board(); // Create an instance of Board
-                frame.add(board);
-                board.requestFocusInWindow(); // Request focus for the Board component*/
                 frame.add(new SelectionMenu(width, height));
                 Sounds.stopStartSound();
                 Sounds.playModeSound();
@@ -75,7 +85,24 @@ public class StartMenu extends JPanel{
             public void mouseExited(MouseEvent e) {
                 exit.setIcon(exitIcon);
             }
-        });        
+        });    
+        
+        soundButton.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent e) {
+                soundsMenu.setVisible(!soundsMenu.isVisible());
+            }
+
+            @Override
+            public void mouseEntered(MouseEvent e) {
+                soundButton.setIcon(soundSelectedIcon);
+            }
+
+            @Override
+            public void mouseExited(MouseEvent e) {
+                soundButton.setIcon(soundIcon);
+            }
+        });
     }
 
     @Override
@@ -84,4 +111,3 @@ public class StartMenu extends JPanel{
         g.drawImage(LoadImage.menuPrincipal.getSprite(), 0, 0, null);
     }
 }
-

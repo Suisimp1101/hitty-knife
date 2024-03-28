@@ -152,7 +152,7 @@ public class Board extends JPanel{
     void backToMenu() {
         switch(this.game.getGameMode()){
             case SOLO:
-                Sounds.stopLevel1Sound();
+                Sounds.stopLevelOneSound();
                 break;
 
             case COOP:
@@ -164,7 +164,7 @@ public class Board extends JPanel{
                 break;
             
             case FOLLOWMODE:
-                Sounds.stopLevel1Sound();
+                Sounds.stopLevelOneSound();
                 break;
         }
         Window frame = (Window) SwingUtilities.windowForComponent(this);
@@ -185,7 +185,7 @@ public class Board extends JPanel{
         frame.getContentPane().remove(this);
         switch(this.game.getGameMode()){
             case SOLO:
-                Sounds.stopLevel1Sound();
+                Sounds.stopLevelOneSound();
                 EndMenuSolo end = new EndMenuSolo((int) tailleEcran.getWidth(), (int) tailleEcran.getHeight(), this.game);              //crée un écran de fin pour le mode Solo
                 frame.add(end);
                 end.requestFocusInWindow();
@@ -212,7 +212,7 @@ public class Board extends JPanel{
                 break;
             
             case FOLLOWMODE:
-                Sounds.stopLevel1Sound();
+                Sounds.stopLevelOneSound();
                 EndMenuFollow endFollow = new EndMenuFollow((int) tailleEcran.getWidth(), (int) tailleEcran.getHeight(), this.game);    //crée un écran de fin pour le mode Follow
                 frame.add(endFollow);
                 endFollow.requestFocusInWindow();
