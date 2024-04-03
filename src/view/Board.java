@@ -43,7 +43,7 @@ public class Board extends JPanel{
     int countdownFrameRate = 0;
     boolean slow = false;
     boolean stopped = false;
-    Image animation = Toolkit.getDefaultToolkit().createImage(Window.BASE+"TargetDestroyed.gif");
+    Image animation = Toolkit.getDefaultToolkit().createImage(Window.BASE+"Image/TargetDestroyed.gif");
     private boolean paused = false;
     private PauseMenu pauseMenu;
     private ListParticle particle; 
