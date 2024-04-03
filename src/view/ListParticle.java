@@ -20,12 +20,7 @@ public class ListParticle {
 
     public void addParticle(Coord pos){
         pos = pos.clone();
-        streak.add(new RandomParticle(lifeParticles, pos.clone(), new Color(red, green, blue, 40)));/* 
-        pos.translate(-12, -1);
-        for (int i=0; i<16; i++){
-            
-            pos.translate(1, 0);
-        }*/
+        streak.add(new TrigonometricParticle(lifeParticles, pos.clone(), new Color(red, green, blue, 40)));
     }
 
     public void update(){
