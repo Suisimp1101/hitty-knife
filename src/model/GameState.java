@@ -23,6 +23,7 @@ public class GameState {
     private GameMode gameMode;
     private int maxScore;
     private static List<Target> ciblesActives;
+    //private Stage[] stages;
 
 
     public GameMode getGameMode(){
@@ -198,7 +199,7 @@ public class GameState {
         for(int i = 0; i < actualPlayers.length; i++) {
             //déplace les couteaux (mise à jour des coord)
             actualPlayers[i].getKnife().addRotation();
-            actualPlayers[i].getKnife().deplacementBezier();
+            actualPlayers[i].getKnife().nextPos();
             for(int j = 0; j < ciblesActives.size(); j++) {
                 //vérifie les collisions couteau/cible
                 if(actualPlayers[i].getKnife().collision(ciblesActives.get(j)) && !(ciblesActives.get(j).getTouched())){
@@ -221,7 +222,7 @@ public class GameState {
 
         for(int i = 0; i < ciblesActives.size(); i++) {
             //déplace les cibles
-            ciblesActives.get(i).deplacementBezier();
+            ciblesActives.get(i).nextPos();
         }
         newTargets();
     }

@@ -1,4 +1,3 @@
-
 *.class
-src/ressources/Data/ScoreData
+src/ressources/Data/ScoreDate
 src/ressources/Data/CurrencyData

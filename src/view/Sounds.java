@@ -5,195 +5,196 @@ import java.io.IOException;
 import javax.sound.sampled.*;
 
 public class Sounds {
-    private static Clip Start, Mode, LevelOne, TwoPlayers, Selected, KnifeThrow, KnifeThrow2, TargetHit, TargetDestroyed, Pause;
+    private static Clip Start, Mode, LevelOne, TwoPlayers, Selected, KnifeThrow, KnifeThrowTwo, TargetHit, TargetDestroyed, Pause;
+    private static boolean isMuted = false;
+    private static final float DEFAULT_VOLUME = 1.0f;
     private Sounds() {}
+
+    static {
+        try {
+            Start = loadClip("Sounds/Title.wav");
+            Mode = loadClip("Sounds/Mode.wav");
+            LevelOne = loadClip("Sounds/LevelOne.wav");
+            TwoPlayers = loadClip("Sounds/TwoPlayers.wav");
+            Selected = loadClip("Sounds/Selected.wav");
+            KnifeThrow = loadClip("Sounds/Boing.wav");
+            KnifeThrowTwo = loadClip("Sounds/Yahoo.wav");
+            TargetHit = loadClip("Sounds/Hurt.wav");
+            TargetDestroyed = loadClip("Sounds/Breaking.wav");
+            Pause = loadClip("Sounds/Pause.wav");
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    private static Clip loadClip(String path) throws LineUnavailableException, UnsupportedAudioFileException, IOException {
+        File file = new File(Window.BASE + path);
+        AudioInputStream audioStream = AudioSystem.getAudioInputStream(file);
+        Clip clip = AudioSystem.getClip();
+        clip.open(audioStream);
+        adjustVolume(clip, DEFAULT_VOLUME);
+        return clip;
+    }
 
     public static final Sounds SOUND = new Sounds();
 
+    public static void toggleMute() {
+        isMuted = !isMuted;
+    }
+
 
     public static void playStartSound(){
-        {
-            try {
-                File file = new File(Window.BASE+"Sounds/Title.wav");
-                AudioInputStream audioStream = AudioSystem.getAudioInputStream(file);
-                Start = AudioSystem.getClip();
-
-                Start.open(audioStream);
-                Start.loop(Clip.LOOP_CONTINUOUSLY);
-                Start.start();
-            } catch (LineUnavailableException | UnsupportedAudioFileException | IOException e) {
-                e.printStackTrace();
-            }
+        if (!isMuted && Start != null) {
+            Start.setFramePosition(0);
+            Start.loop(Clip.LOOP_CONTINUOUSLY);
+            Start.start();
         }
     }
 
     public static void stopStartSound(){
+        if (Start != null)
         Start.stop();
-
     }
 
     public static void playTwoPlayersSound(){
-        {
-            try {
-                File file = new File(Window.BASE+"Sounds/TwoPlayers.wav");
-                AudioInputStream audioStream = AudioSystem.getAudioInputStream(file);
-                TwoPlayers = AudioSystem.getClip();
-
-                TwoPlayers.open(audioStream);
-                TwoPlayers.loop(Clip.LOOP_CONTINUOUSLY);
-                TwoPlayers.start();
-            } catch (LineUnavailableException | UnsupportedAudioFileException | IOException e) {
-                e.printStackTrace();
-            }
+        if (!isMuted && TwoPlayers != null) {
+            Start.setFramePosition(0);
+            TwoPlayers.loop(Clip.LOOP_CONTINUOUSLY);
+            TwoPlayers.start();
         }
     }
 
     public static void stopTwoPlayersSound(){
+        if (TwoPlayers != null)
         TwoPlayers.stop();
-
     }
 
     public static void playLevelOneSound(){
-        {
-            try {
-                File file = new File(Window.BASE+"Sounds/LevelOne.wav");
-                AudioInputStream audioStream = AudioSystem.getAudioInputStream(file);
-                LevelOne = AudioSystem.getClip();
-
-                LevelOne.open(audioStream);
-                LevelOne.loop(Clip.LOOP_CONTINUOUSLY);
-                LevelOne.start();
-            } catch (LineUnavailableException | UnsupportedAudioFileException | IOException e) {
-                e.printStackTrace();
-            }
+        if (!isMuted && TwoPlayers != null) {
+            Start.setFramePosition(0);
+            TwoPlayers.loop(Clip.LOOP_CONTINUOUSLY);
+            TwoPlayers.start();
         }
     }
 
-    public static void stopLevel1Sound(){
-        if (LevelOne != null)
-            LevelOne.stop();
+    public static void stopLevelOneSound(){
+        if (TwoPlayers != null)
+        TwoPlayers.stop();
     }
 
     public static void playModeSound(){
-        {
-            try {
-                File file = new File(Window.BASE+"Sounds/Mode.wav");
-                AudioInputStream audioStream = AudioSystem.getAudioInputStream(file);
-                Mode = AudioSystem.getClip();
-
-                Mode.open(audioStream);
-                Mode.loop(Clip.LOOP_CONTINUOUSLY);
-                Mode.start();
-            } catch (LineUnavailableException | UnsupportedAudioFileException | IOException e) {
-                e.printStackTrace();
-            }
+        if (!isMuted && Mode != null) {
+            Start.setFramePosition(0);
+            Mode.loop(Clip.LOOP_CONTINUOUSLY);
+            Mode.start();
         }
     }
 
     public static void stopModeSound(){
+        if (Mode != null)
         Mode.stop();
-
     }
 
-    public static void playKnifeThrowSound(){
-        try {
-            File file = new File(Window.BASE+"Sounds/Boing.wav");
-            AudioInputStream audioStream = AudioSystem.getAudioInputStream(file);
-            KnifeThrow = AudioSystem.getClip();
 
-            KnifeThrow.open(audioStream);
-            KnifeThrow.start();
-            if(KnifeThrow.getMicrosecondLength() == KnifeThrow.getMicrosecondPosition()){
-                KnifeThrow.stop();
-                KnifeThrow.close();
+    public static void playKnifeThrowSound() {
+        if (!isMuted && KnifeThrow != null) {
+            try {
+                KnifeThrow.setFramePosition(0);
+                KnifeThrow.start();
+            } catch (Exception e) {
+                e.printStackTrace();
             }
-        } catch (LineUnavailableException | UnsupportedAudioFileException | IOException e) {
-            e.printStackTrace();
         }
     }
 
-    public static void playKnifeThrow2Sound(){
-        try {
-            File file = new File(Window.BASE+"Sounds/Yahoo.wav");
-            AudioInputStream audioStream = AudioSystem.getAudioInputStream(file);
-            KnifeThrow2 = AudioSystem.getClip();
-
-            KnifeThrow2.open(audioStream);
-            KnifeThrow2.start();
-            if(KnifeThrow2.getMicrosecondLength() == KnifeThrow2.getMicrosecondPosition()){
-                KnifeThrow2.stop();
-                KnifeThrow2.close();
+    public static void playKnifeThrowTwoSound() {
+        if (!isMuted && KnifeThrowTwo != null) {
+            try {
+                KnifeThrowTwo.setFramePosition(0);
+                KnifeThrowTwo.start();
+            } catch (Exception e) {
+                e.printStackTrace();
             }
-        } catch (LineUnavailableException | UnsupportedAudioFileException | IOException e) {
-            e.printStackTrace();
         }
     }
 
-    public static void playTargetHitSound(){
-        try {
-            File file = new File(Window.BASE+"Sounds/Hurt.wav");
-            AudioInputStream audioStream = AudioSystem.getAudioInputStream(file);
-            TargetHit = AudioSystem.getClip();
-
-            TargetHit.open(audioStream);
-            TargetHit.start();
-            if(TargetHit.getMicrosecondLength() == TargetHit.getMicrosecondPosition()){
-                TargetHit.stop();
-                TargetHit.close();
+    public static void playTargetHitSound() {
+        if (!isMuted && TargetHit != null) {
+            try {
+                TargetHit.setFramePosition(0);
+                TargetHit.start();
+            } catch (Exception e) {
+                e.printStackTrace();
             }
-        } catch (LineUnavailableException | UnsupportedAudioFileException | IOException e) {
-            e.printStackTrace();
         }
     }
 
-    public static void playTargetDestroyedSound(){
-        try {
-            File file = new File(Window.BASE+"Sounds/Breaking.wav");
-            AudioInputStream audioStream = AudioSystem.getAudioInputStream(file);
-            TargetDestroyed = AudioSystem.getClip();
-
-            TargetDestroyed.open(audioStream);
-            TargetDestroyed.start();
-            if(TargetDestroyed.getMicrosecondLength() == TargetDestroyed.getMicrosecondPosition()){
-                TargetDestroyed.stop();
-                TargetDestroyed.close();
+    public static void playTargetDestroyedSound() {
+        if (!isMuted && TargetDestroyed != null) {
+            try {
+                TargetDestroyed.setFramePosition(0);
+                TargetDestroyed.start();
+            } catch (Exception e) {
+                e.printStackTrace();
             }
-        } catch (LineUnavailableException | UnsupportedAudioFileException | IOException e) {
-            e.printStackTrace();
         }
     }
 
-    public static void playSelectedSound(){
-        try {
-            File file = new File(Window.BASE+"Sounds/Selected.wav");
-            AudioInputStream audioStream = AudioSystem.getAudioInputStream(file);
-            Selected = AudioSystem.getClip();
-
-            Selected.open(audioStream);
-            Selected.start();
-            if(Selected.getMicrosecondLength() == Selected.getMicrosecondPosition()){
-                Selected.stop();
-                Selected.close();
+    public static void playSelectedSound() {
+        if (!isMuted && Selected != null) {
+            try {
+                Selected.setFramePosition(0);
+                Selected.start();
+            } catch (Exception e) {
+                e.printStackTrace();
             }
-        } catch (LineUnavailableException | UnsupportedAudioFileException | IOException e) {
-            e.printStackTrace();
         }
     }
 
-    public static void playPauseSound(){
-        try {
-            File file = new File(Window.BASE+"Sounds/Pause.wav");
-            AudioInputStream audioStream = AudioSystem.getAudioInputStream(file);
-            Pause = AudioSystem.getClip();
-
-            Pause.open(audioStream);
-            Pause.start();
-            if(Pause.getMicrosecondLength() == Pause.getMicrosecondPosition()){
-                Pause.stop();
-                Pause.close();
+    public static void playPauseSound() {
+        if (!isMuted && Pause != null) {
+            try {
+                Pause.setFramePosition(0);
+                Pause.start();
+            } catch (Exception e) {
+                e.printStackTrace();
             }
-        } catch (LineUnavailableException | UnsupportedAudioFileException | IOException e) {
-            e.printStackTrace();
         }
+    }
+
+    public static void stopAllSounds() {
+        Clip[] clips = {Start, Mode, LevelOne, TwoPlayers, Selected, KnifeThrow, KnifeThrowTwo, TargetHit, TargetDestroyed, Pause};
+        for (Clip clip : clips) {
+            if (clip != null) clip.stop();
+        }
+    }
+
+    public static void adjustVolume(Clip clip, float volume) {
+        if (clip == null) return;
+        FloatControl control = (FloatControl) clip.getControl(FloatControl.Type.MASTER_GAIN);
+        float dB = (float) (Math.log(volume) / Math.log(10.0) * 20.0);
+        control.setValue(dB);
+    }
+
+    public static void adjustVolumeForAllMusic(float volume) {
+        Clip[] clips = {Start, Mode, LevelOne, TwoPlayers};
+        for (Clip clip : clips) {
+            adjustVolume(clip, volume);
+        }
+    }
+
+    public static void adjustVolumeForAllSfx(float volume) {
+        Clip[] clips = {Selected, KnifeThrow, KnifeThrowTwo, TargetHit, TargetDestroyed, Pause};
+        for (Clip clip : clips) {
+            if (clip != null) {
+                adjustVolume(clip, volume);
+            } else {
+                System.out.println("Clip is null!"); // Print a message for debugging
+            }
+        }
+    }
+
+    public static void resetVolume(Clip clip) {
+        adjustVolume(clip, DEFAULT_VOLUME);
     }
 }
