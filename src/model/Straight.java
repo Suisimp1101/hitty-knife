@@ -1,5 +1,9 @@
 package src.model;
 
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Collections;
+
 
 /*
  * Classe utilisée pour modéliser un Vecteur composé de deux points
@@ -57,5 +61,12 @@ public class Straight {
             return (int) Math.round((0 - Math.acos(((x1 * y1 + x2 * y2) / (distanceA * distanceB))) * (180/Math.PI)));
         }
         return (int) Math.round(Math.acos((x1 * y1 + x2 * y2) / (distanceA * distanceB)) * (180/Math.PI));
+    }
+
+    public static void reverseList(ArrayList<Straight> l) {
+        for(int i = 0; i < l.size(); i++) {
+            l.set(i, l.get(i).getVecteurInverse());
+        }
+        Collections.reverse(l);
     }
 }
