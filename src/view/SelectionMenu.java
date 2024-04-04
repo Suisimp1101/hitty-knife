@@ -25,7 +25,7 @@ public class SelectionMenu extends JPanel {
     private ImageIcon soloIcon = new ImageIcon(LoadImage.soloButton.getSprite());
     private ImageIcon coopIcon = new ImageIcon(LoadImage.coopButton.getSprite());
     private ImageIcon versusIcon = new ImageIcon(LoadImage.versusButton.getSprite());
-    private ImageIcon followModeIcon = new ImageIcon(imageErreur);
+    private ImageIcon followModeIcon = new ImageIcon(LoadImage.followButton.getSprite());
     private Font font;
     private int scoreSOLO;
     private int scoreCOOP;
@@ -178,7 +178,7 @@ public class SelectionMenu extends JPanel {
     @Override
     public void paintComponent(Graphics g) {
         super.paintComponent(g);
-        setBackground(new Color(22, 34, 201));
+        g.drawImage(LoadImage.menuSelection.getSprite(), 0, 0, null);
         drawMaxScore(g);
     } 
 
