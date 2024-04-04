@@ -148,8 +148,8 @@ public class GameState {
                     default : {k1 = Knife.firstKnife.clone(mode.getOriginsVect()[0].clone(), 0, this);break;}
                 }
                 switch(tmp2){
-                    case 6 : {k2 = Knife.speedyKnife.clone(mode.getOriginsVect()[0].clone(), 0, this);break;}
-                    default : {k2 = Knife.firstKnife.clone(mode.getOriginsVect()[0].clone(), 0, this);break;}
+                    case 6 : {k2 = Knife.speedyKnife.clone(mode.getOriginsVect()[0].clone(), 1, this);break;}
+                    default : {k2 = Knife.firstKnife.clone(mode.getOriginsVect()[0].clone(), 1, this);break;}
                 }
                 actualPlayers[0].setKnife(k1);
                 actualPlayers[1].setKnife(k2);
@@ -163,8 +163,8 @@ public class GameState {
                     default : {k1bis = Knife.firstKnife.clone(mode.getOriginsVect()[0].clone(), 0, this);break;}
                 }
                 switch(tmp2){
-                    case 6 : {k2bis = Knife.speedyKnife.clone(mode.getOriginsVect()[0].clone(), 0, this);break;}
-                    default : {k2bis = Knife.firstKnife.clone(mode.getOriginsVect()[0].clone(), 0, this);break;}
+                    case 6 : {k2bis = Knife.speedyKnife.clone(mode.getOriginsVect()[0].clone(), 1, this);break;}
+                    default : {k2bis = Knife.firstKnife.clone(mode.getOriginsVect()[0].clone(), 1, this);break;}
                 }
                 actualPlayers[0].setKnife(k1bis);
                 actualPlayers[1].setKnife(k2bis);
