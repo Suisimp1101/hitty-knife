@@ -8,7 +8,6 @@ import src.view.Board;
 import src.view.LoadImage;
 import src.view.Sounds;
 
-import java.awt.geom.Rectangle2D;
 import java.util.Timer;
 import java.util.TimerTask;
 
@@ -25,7 +24,7 @@ public class Target extends AncestorEntity {
     }
 
     public Target(Straight vect, LoadImage imgChar, int vitesseDep, int typeDeplacement, int pv, int player, GameState game) {
-        super(vect, imgChar, vitesseDep, typeDeplacement, player, game);
+        super(vect, imgChar, vitesseDep, typeDeplacement, player, game, 0, false);
         this.pv = pv;
         this.basePv = pv;
     }
@@ -77,23 +76,23 @@ public class Target extends AncestorEntity {
         else{
             Sounds.playTargetHitSound();
             if(this.pv==2) {
-                this.setVect(new Straight(new Coord((int)(Board.tailleEcran.getWidth()/12), 4*(int)(Board.tailleEcran.getHeight()/5)), new Coord((int)(Board.tailleEcran.getWidth()/2), (int)(Board.tailleEcran.getHeight()/6))));
+                this.setVect(new Straight(new Coord((int)(Board.tailleEcran.getWidth()/4), 4*(int)(Board.tailleEcran.getHeight()/5)), new Coord((int)(Board.tailleEcran.getWidth()/2), (int)(Board.tailleEcran.getHeight()/6))));
                 this.setTypeDeplacement(upperCurvedDeplacement);
+                initBezier();
             }
             else{
                 this.setVect(new Straight(new Coord((int)(Board.tailleEcran.getWidth()/6), (int)(Board.tailleEcran.getHeight()/2)), new Coord(5*(int)(Board.tailleEcran.getWidth()/6), (int)(Board.tailleEcran.getHeight()/2))));
                 this.setTypeDeplacement(upperCurvedDeplacement);
+                initBezier();
             }
         }
     }
 
     @Override
-    public void deplacementBezier() {
-        super.deplacementBezier();
-        if(initialized) {
-            if (isOut()) {
-                this.destroy();
-            }
+    public void nextPos() {
+        super.nextPos();
+        if (isOut()) {
+            this.destroy();
         }
     }
 
@@ -105,7 +104,7 @@ public class Target extends AncestorEntity {
             public void run() {
                 tar.setTouched(false);
             }
-        }, 1500);
+        }, 500);
     }
 
     public Target clone(){
@@ -114,8 +113,8 @@ public class Target extends AncestorEntity {
     public static Target defaultTarget = new Target(new Straight(new Coord((int)Board.tailleEcran.getWidth(),0), new Coord(0,0)), LoadImage.cible, 1, straightDeplacement, 1, 0, null);
     public static Target blueTarget = new Target(new Straight(new Coord((int)Board.tailleEcran.getWidth(),0), new Coord(0,0)), LoadImage.blueTarget, 1, straightDeplacement, 1, 1, null); //cible pour le second joueur
     public static Target goldTarget = new Target(new Straight(new Coord((int)Board.tailleEcran.getWidth(),0), new Coord(0,0)), LoadImage.goldenTarget, 1, straightDeplacement, 1, -1, null); //cible pour les deux joueurs
-    public static Target Boss1 = new Target(new Straight(new Coord(11 * (int) (Board.tailleEcran.getWidth() / 12), 4 * (int) (Board.tailleEcran.getHeight() / 5)), new Coord((int) (Board.tailleEcran.getWidth() / 2), (int) (Board.tailleEcran.getHeight() / 6))),LoadImage.imgBOSS1,4,lowerCurvedDeplacement , 3, -2, null);
+    public static Target Boss1 = new Target(new Straight(new Coord(3 * (int) (Board.tailleEcran.getWidth() / 4), 4 * (int) (Board.tailleEcran.getHeight() / 5)), new Coord((int) (Board.tailleEcran.getWidth() / 2), (int) (Board.tailleEcran.getHeight() / 6))),LoadImage.imgBOSS1,4,lowerCurvedDeplacement , 3, -2, null);
 
     //  public static Target Boss2 = new Target(null,LoadImage.imgBOSS1,3,Unit.curvedDeplacement);
-//  public static Target Boss3 = new Target(null,LoadImage.imgBOSS1,2,Unit.curvedDeplacement);
+    //  public static Target Boss3 = new Target(null,LoadImage.imgBOSS1,2,Unit.curvedDeplacement);
 }
