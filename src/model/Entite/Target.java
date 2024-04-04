@@ -8,6 +8,7 @@ import src.view.Board;
 import src.view.LoadImage;
 import src.view.Sounds;
 
+import java.util.ArrayList;
 import java.util.Timer;
 import java.util.TimerTask;
 
@@ -21,6 +22,12 @@ public class Target extends AncestorEntity {
 
     public void setPv(int pv) {
         this.pv = pv;
+    }
+
+    public Target(ArrayList<Straight> vects, LoadImage imgChar, int vitesseDep, int typeDeplacement, int pv, int player, GameState game) {
+        super(vects, imgChar, vitesseDep, typeDeplacement, player, game, 0, false);
+        this.pv = pv;
+        this.basePv = pv;
     }
 
     public Target(Straight vect, LoadImage imgChar, int vitesseDep, int typeDeplacement, int pv, int player, GameState game) {
@@ -108,7 +115,7 @@ public class Target extends AncestorEntity {
     }
 
     public Target clone(){
-        return new Target (this.vectDeplacement.clone(), this.imgChar, this.deplacementSpeed, this.typeDeplacement, this.basePv, getPlayerNumber(), getGameState());
+        return new Target (new ArrayList<>(listVectDeplacement), this.imgChar, this.deplacementSpeed, this.typeDeplacement, this.basePv, getPlayerNumber(), getGameState());
     }
     public static Target defaultTarget = new Target(new Straight(new Coord((int)Board.tailleEcran.getWidth(),0), new Coord(0,0)), LoadImage.cible, 1, straightDeplacement, 1, 0, null);
     public static Target blueTarget = new Target(new Straight(new Coord((int)Board.tailleEcran.getWidth(),0), new Coord(0,0)), LoadImage.blueTarget, 1, straightDeplacement, 1, 1, null); //cible pour le second joueur
