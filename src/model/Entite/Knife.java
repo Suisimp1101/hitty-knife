@@ -73,6 +73,17 @@ public class Knife extends AncestorEntity {
                     this.startRotation();
                     this.vectDeplacement = game.getGameMode().getOriginsVect()[this.getPlayerNumber()].clone();
 
+                if(owner.getLives()>0){
+                    if (getGameState().getGameMode() == GameMode.FOLLOWMODE) {
+                        /* VALEUR DE ORIGINSTRAIGHT TEMPORAIRE, A CHANGER DANS LE GAMEMODE */
+                        Straight temporaryOriginStraight = new Straight(new Coord((int) Board.tailleEcran.getWidth()/2-LoadImage.couteau.getSprite().getWidth()/2, (int) Board.tailleEcran.getHeight()-LoadImage.couteau.getSprite().getHeight()), new Coord((int) Board.tailleEcran.getWidth()/2-LoadImage.couteau.getSprite().getWidth()/2, (int) Board.tailleEcran.getHeight()-LoadImage.couteau.getSprite().getWidth()));
+                        this.vectDeplacement = temporaryOriginStraight;
+                    } else {
+                        this.startRotation();
+                        this.vectDeplacement = game.getGameMode().getOriginsVect()[this.getPlayerNumber()].clone();
+                    }
+                    this.updatePos(game);
+                    initialized = false;
                 }
                 this.updatePos(game);
                 initBezier();

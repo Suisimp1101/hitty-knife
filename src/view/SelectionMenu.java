@@ -138,7 +138,7 @@ public class SelectionMenu extends JPanel {
         });
 
 
-        retour.setBounds((int)(width/38.4), (int)(height/1.16), (int)(width/14), (int)(height/10.8));
+        retour.setBounds((int)(width/38.4), (int)(height/1.16), width/14, (int)(height/10.8));
         add(retour);
 
         solo.setBounds(width/10, (int)(height/2.6), (int)(width/5.49), (int)(height/4.32));
