@@ -114,12 +114,27 @@ public class GameState {
         for (int i=0; i<gameMode.getNbKnife(); i++){
             actualPlayers[i] = new Players(0, 0, mode.getLives());
         }
-        
-        switch(mode) { // permet de définir les cibles
+
+        int tmp1 = 5;
+        int tmp2 = 5;
+        try{
+            Scanner scanData = new Scanner(new File(Window.BASE+"Data/ShopData"));
+            tmp1 = Integer.valueOf(scanData.nextLine().split(":")[1]);
+            tmp2 = Integer.valueOf(scanData.nextLine().split(":")[1]);
+            scanData.close();
+        } catch (Exception e){
+            System.out.println(e.getMessage());
+        }
+
+        switch(mode) { // permet de définir les couteaux
             case SOLO :
                 level = 0;
                 //Knife k = new Knife(mode.getOriginsVect()[0].clone(), LoadImage.couteau, 2, 2, 0, this);
                 Knife k = Knife.firstKnife.clone(mode.getOriginsVect()[0].clone(), 0, this);
+                switch(tmp1){
+                    case 6 : {k = Knife.speedyKnife.clone(mode.getOriginsVect()[0].clone(), 0, this);break;}
+                    default : {k = Knife.firstKnife.clone(mode.getOriginsVect()[0].clone(), 0, this);break;}
+                }
                 actualPlayers[0].setKnife(k);
                 break;
 
@@ -128,6 +143,14 @@ public class GameState {
                 //Knife k2 = new Knife(mode.getOriginsVect()[1].clone(), LoadImage.blueKnife, 2, 2, 1, this);
                 Knife k1 = Knife.firstKnife.clone(mode.getOriginsVect()[0].clone(), 0, this);
                 Knife k2 = Knife.firstKnife.clone(mode.getOriginsVect()[1].clone(), 1, this);
+                switch(tmp1){
+                    case 6 : {k1 = Knife.speedyKnife.clone(mode.getOriginsVect()[0].clone(), 0, this);break;}
+                    default : {k1 = Knife.firstKnife.clone(mode.getOriginsVect()[0].clone(), 0, this);break;}
+                }
+                switch(tmp2){
+                    case 6 : {k2 = Knife.speedyKnife.clone(mode.getOriginsVect()[0].clone(), 0, this);break;}
+                    default : {k2 = Knife.firstKnife.clone(mode.getOriginsVect()[0].clone(), 0, this);break;}
+                }
                 actualPlayers[0].setKnife(k1);
                 actualPlayers[1].setKnife(k2);
                 break;
@@ -135,6 +158,14 @@ public class GameState {
             case VERSUS :
                 Knife k1bis = Knife.firstKnife.clone(mode.getOriginsVect()[0].clone(), 0, this);
                 Knife k2bis = Knife.firstKnife.clone(mode.getOriginsVect()[1].clone(), 1, this);
+                switch(tmp1){
+                    case 6 : {k1bis = Knife.speedyKnife.clone(mode.getOriginsVect()[0].clone(), 0, this);break;}
+                    default : {k1bis = Knife.firstKnife.clone(mode.getOriginsVect()[0].clone(), 0, this);break;}
+                }
+                switch(tmp2){
+                    case 6 : {k2bis = Knife.speedyKnife.clone(mode.getOriginsVect()[0].clone(), 0, this);break;}
+                    default : {k2bis = Knife.firstKnife.clone(mode.getOriginsVect()[0].clone(), 0, this);break;}
+                }
                 actualPlayers[0].setKnife(k1bis);
                 actualPlayers[1].setKnife(k2bis);
                 Target.initialiseGoldenTarget(this);
@@ -147,6 +178,10 @@ public class GameState {
 
                 Straight temporaryOriginStraight = new Straight(new Coord((int) Board.tailleEcran.getWidth()/2-LoadImage.couteau.getSprite().getWidth()/2, (int) Board.tailleEcran.getHeight()-LoadImage.couteau.getSprite().getHeight()), new Coord((int) Board.tailleEcran.getWidth()/2-LoadImage.couteau.getSprite().getWidth()/2, (int) Board.tailleEcran.getHeight()-LoadImage.couteau.getSprite().getWidth()));
                 Knife kbis = Knife.speedyKnife.clone(temporaryOriginStraight, 0, this);
+                switch(tmp1){
+                    case 6 : {kbis = Knife.speedyKnife.clone(temporaryOriginStraight, 0, this);break;}
+                    default : {kbis = Knife.firstKnife.clone(temporaryOriginStraight, 0, this);break;}
+                }
                 actualPlayers[0].setKnife(kbis);
                 kbis.stopRotation();
                 break;
@@ -425,7 +460,7 @@ public class GameState {
         return true;
     }
 
-    public void updateCurrency(int currency) {
+    public static void updateCurrency(int currency) {
         try {
 
             BufferedReader reader = new BufferedReader(new FileReader(Window.BASE + "Data/CurrencyData"));

@@ -104,12 +104,12 @@ public class StartMenu extends JPanel{
 
             @Override
             public void mouseEntered(MouseEvent e) {
-                shop.setIcon(startSelectedIcon);
+                shop.setIcon(shopSelectedIcon);
             }
 
             @Override
             public void mouseExited(MouseEvent e) {
-                shop.setIcon(startIcon);
+                shop.setIcon(shopIcon);
             }
         });
     }
