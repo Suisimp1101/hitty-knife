@@ -17,11 +17,11 @@ public class TrigonometricParticle implements Particle {
     private Coord pos;
     private Polygon shape;
     private int size;
-    private Color color;
+    private BetterColor color;
     private int colored;
     private int randint;
 
-    public TrigonometricParticle(int life, Coord p, Color c){
+    public TrigonometricParticle(int life, Coord p, BetterColor c){
         lifeTime=life;
         age = life;
         pos=p;
@@ -55,7 +55,7 @@ public class TrigonometricParticle implements Particle {
 
     @Override 
     public void draw(Graphics g) {
-        g.setColor(color);
+        g.setColor(color.getActualColor());
         ((Graphics2D)g).fill(shape);
         //g.fillOval(pos.getX()-size/2, pos.getY()-(size+5)/2, size, size+5);        
         update();
