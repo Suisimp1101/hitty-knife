@@ -60,7 +60,7 @@ public class LoadImage {
 
 
     public static LoadImage erreur = new LoadImage(Window.BASE+"Image/erreur.png", (int)(width/6.4), (int)(height/3.6));
-    public static LoadImage couteau = new LoadImage(Window.BASE+"Image/DefaultKnife.png", (int)(width/15), (int)(height/8.44));
+    public static LoadImage couteau = new LoadImage(Window.BASE+"Image/BlueKnife.png", (int)(width/15), (int)(height/8.44));
     public static LoadImage redKnife = new LoadImage(Window.BASE+"Image/RedKnife.png", (int)(width/15),(int)(height/8.44));
     public static LoadImage blueKnife = new LoadImage(Window.BASE+"Image/BlueKnife.png", (int)(width/15),(int)(height/8.44));
     public static LoadImage lifeKnife = new LoadImage(Window.BASE+"Image/LifeKnife.png", -1, -1);
