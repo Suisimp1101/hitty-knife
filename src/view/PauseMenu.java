@@ -14,7 +14,7 @@ public class PauseMenu extends JPanel {
 
     public PauseMenu(Board board) {
         this.board = board;
-
+        
         ImageIcon resumeIcon = new ImageIcon(LoadImage.resumeButton.getSprite());
         ImageIcon menuIcon = new ImageIcon(LoadImage.menuButton.getSprite());
         ImageIcon exitIcon = new ImageIcon(LoadImage.exitButton.getSprite());

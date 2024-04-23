@@ -15,14 +15,14 @@ public class RandomParticle implements Particle {
     private int age;
     private Coord pos;
     private int size;
-    private Color color;
+    private BetterColor color;
     private int colored;
 
-    public RandomParticle(int life, Coord p, Color c){
+    public RandomParticle(int life, Coord p, BetterColor c){
         lifeTime=life;
         age = life;
         pos=p;
-        size = 5;
+        size = 15;
         color = c;
         colored=0;
     }
@@ -36,14 +36,14 @@ public class RandomParticle implements Particle {
     public void update(){
         age--;
         if (age%5 == 0){
-            size++;
+            size--;
+            pos.translate((int)Math.round(Math.random()*10) - 5, (int)Math.round(Math.random()*10) - 5);
         }
-        pos.translate((int)Math.round(Math.random()*6) - 3, (int)Math.round(Math.random()*6) - 3);
     }
 
     @Override 
     public void draw(Graphics g) {
-        g.setColor(color);
+        g.setColor(color.getActualColor());
         g.fillOval(pos.getX()-size/2, pos.getY()-(size+5)/2, size, size+5);        
         update();
     }
