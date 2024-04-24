@@ -91,6 +91,10 @@ public class ListLevel {
         return listLevel.get(actualLevel).levelCleared();
     }
 
+    public void addTargets(Target... c) {
+        listLevel.get(actualLevel).addTargets(c);
+    }
+
     public void nextLevel(){
         actualLevel++;
         actualLevel=actualLevel%listLevel.size();
