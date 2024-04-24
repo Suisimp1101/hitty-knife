@@ -5,6 +5,17 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Level {
+    // d'avoir une liste de level sur laquelle on bouclera h24 jusqua que l'user perde ou quitte (ou a la limite quand il atteind un certain nombre de point)
+    // La classe level contiendra l'information de toute les cibles présent dans le level et de leurs comportements (vitesse et trajectoire différentes)
+    // les levels doivent etre exprimés sous forme de fichier
+
+    //
+
+
+
+
+
+
     private int levelNum;       //correspond au numero attribué au level
     private List<Target> targets;   //liste des cibles présentes dans le niveau
 
@@ -35,15 +46,5 @@ public class Level {
         return this.targets.isEmpty();
     }
 
-
-    public static Level Level1_1 = new Level(1);
-    public static Level Level1_2 = new Level(2);
-    public static Level Level1_3 = new Level(3);
-    public static Level Level2_1 = new Level(1);
-    public static Level Level2_2 = new Level(2);
-    public static Level Level2_3 = new Level(3);
-    public static Level Level3_1 = new Level(1);
-    public static Level Level3_2 = new Level(2);
-    public static Level Level3_3 = new Level(3);
 
 }
