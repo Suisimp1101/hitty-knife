@@ -99,4 +99,8 @@ public class ListLevel {
         actualLevel++;
         actualLevel=actualLevel%listLevel.size();
     }
+
+    public void clearTarget(){
+        listLevel.get(actualLevel).clearTarget();
+    }
 }

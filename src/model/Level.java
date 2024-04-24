@@ -46,5 +46,9 @@ public class Level {
         return this.targets.isEmpty();
     }
 
+    public void clearTarget(){
+        targets.clear();
+    }
+
 
 }
