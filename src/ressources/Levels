@@ -1,0 +1,4 @@
+nbr_cible||deplacement_type(0=no movement, 1=straight movement, 2=curved movement)||deplacement_speed
+2||0||0
+3||0||0
+2||1||1
