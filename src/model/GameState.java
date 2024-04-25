@@ -64,7 +64,9 @@ public class GameState {
      */
      
      public void addTargets(Target... c) {
-        listLevel.addTargets(c);
+        for (int i=0; i<c.length; i++){
+            ciblesActives.add(c[i]);
+        }
     }
     
 
@@ -74,14 +76,13 @@ public class GameState {
      */
     
     public void removeTarget(Target c) {
-        listLevel.removeTarget(c);
+        ciblesActives.remove(c);
     }
 
     public GameState (GameMode mode) {
         try {
             Scanner scanData = new Scanner(new File(Window.BASE+"Data/ScoreData"));
             for (GameMode g : GameMode.values()){
-                System.out.println(g);
                 if (g==mode){
                     maxScore = Integer.valueOf(scanData.nextLine().split(":")[1]); // récupération de la valeur max du mode de jeu actuel
                     break;
@@ -98,6 +99,10 @@ public class GameState {
         gameMode = mode;
         listLevel = new ListLevel();
         ciblesActives = new ArrayList<Target>();
+        for (Target t : listLevel.getTargets()){
+            t.setGameState(this);
+            ciblesActives.add(t);
+        }
         actualPlayers = new Players[gameMode.getNbKnife()];
         for (int i=0; i<gameMode.getNbKnife(); i++){
             actualPlayers[i] = new Players(0, 0, mode.getLives());
@@ -314,32 +319,13 @@ public class GameState {
         double h = Board.tailleEcran.getHeight();
         switch(getGameMode()){
             case SOLO :
-                for(Target i : ciblesActives){
-                    spawnTarget((int)(w/19.2)+((int) w/3),((int) w/3) - (int)(w/19.2),(int)(h/10.8), (int)(h/2.45));
-                }
-                /* 
-                if(getCiblesActives().isEmpty()){
-                    setLevel(getLevel()+1);
-                    if(getLevel()%3!=0){
-                        if(getLevel()%3==1){
-                            actualPlayers[0].setLives(3);
-                        }
-                        for(int i = 0 ; i<3 ; i++){
-                            spawnTarget((int)(w/19.2)+i*((int) w/3),(i+1)*((int) w/3) - (int)(w/19.2),(int)(h/10.8), (int)(h/2.45));
-                        }
-                        if(getLevel()%3==2){
-                            for(int i = 0 ; i<3 ; i+=2){
-                                spawnTarget((int)(w/19.2)+i*((int) w/3), (i+1)*((int) w/3) - (int)(w/19.2),(int) (h/1.69), (int)(h/1.1));
-                            }
-                        }
-                    }
-                    else{
-                        Target boss = Target.Boss1.clone();
-                        boss.setGameState(this);
-                        addTargets(boss);
+                if (ciblesActives.isEmpty()){
+                    listLevel.nextLevel();
+                    for (Target t : listLevel.getTargets()){
+                        t.setGameState(this);
+                        ciblesActives.add(t);
                     }
                 }
-                */
                 break;
 
             case COOP :
@@ -419,9 +405,6 @@ public class GameState {
                     Scanner scanData = new Scanner(new File(Window.BASE+"Data/ScoreData"));
                     int[] tabScoreMax = {Integer.valueOf(scanData.nextLine().split(":")[1]), Integer.valueOf(scanData.nextLine().split(":")[1]), Integer.valueOf(scanData.nextLine().split(":")[1]), Integer.valueOf(scanData.nextLine().split(":")[1])};
                     scanData.close();
-                    for (int i:tabScoreMax){
-                        System.out.println(i);
-                    }
                     PrintWriter writerDataScore = new PrintWriter(Window.BASE+"Data/ScoreData");
                     for (int i = 0; i<tabScoreMax.length; i++){
                         if (GameMode.values()[i]==gameMode){

@@ -23,7 +23,7 @@ public class ListLevel {
             
             String[] line; // list containing information on the number of targets(pos 0), their movement type (pos 1) and movement speed (pos 2)
             while(scan.hasNextLine()){
-                line = scan.nextLine().split("||");
+                line = scan.nextLine().split("_");
                 Level tempLevel = new Level(listLevel.size()+1);
 
                 int initX=(int)(Board.tailleEcran.getWidth()/19.2); int initY=(int) (Board.tailleEcran.getHeight()/10.8); int endX=0; int endY=(int)(2.45); int sizeZone= (int)Board.tailleEcran.getWidth()/Integer.valueOf(line[0]);
@@ -66,7 +66,7 @@ public class ListLevel {
                 listLevel.add(tempLevel);
             }
         } catch (Exception e) {
-            System.out.println("level file not found \n"+e.getMessage());
+            System.out.println("error with level file : "+e.getMessage());
         }
     }
 
