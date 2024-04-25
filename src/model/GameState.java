@@ -101,7 +101,7 @@ public class GameState {
         ciblesActives = new ArrayList<Target>();
         for (Target t : listLevel.getTargets()){
             t.setGameState(this);
-            ciblesActives.add(t);
+            ciblesActives.add(t.clone());
         }
         actualPlayers = new Players[gameMode.getNbKnife()];
         for (int i=0; i<gameMode.getNbKnife(); i++){
@@ -323,7 +323,7 @@ public class GameState {
                     listLevel.nextLevel();
                     for (Target t : listLevel.getTargets()){
                         t.setGameState(this);
-                        ciblesActives.add(t);
+                        ciblesActives.add(t.clone());
                     }
                 }
                 break;
