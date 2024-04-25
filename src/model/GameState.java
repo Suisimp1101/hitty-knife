@@ -19,6 +19,7 @@ public class GameState {
     private Players[] actualPlayers;
     private GameMode gameMode;
     private int maxScore;
+    private static ListLevel listLevel;
     private static List<Target> ciblesActives;
     //private Stage[] stages;
 
@@ -61,38 +62,27 @@ public class GameState {
      * Adds targets in game
      * @param c : an array of Targets to add in-game
      */
-    public void addTargets(Target... c) {
-        for(int i = 0; i < c.length; i++) {
+     
+     public void addTargets(Target... c) {
+        for (int i=0; i<c.length; i++){
             ciblesActives.add(c[i]);
         }
     }
+    
 
     /**
      * Removes a target from the list
      * @param c : the destroyed target
      */
+    
     public void removeTarget(Target c) {
         ciblesActives.remove(c);
     }
-
-    /**
-     *
-     * @return the actual level
-     */
-    public int getLevel() { return level; }
-
-    /**
-     *
-     * sets level to @param lvl
-     */
-    public void setLevel(int lvl) { level = lvl; }
-
 
     public GameState (GameMode mode) {
         try {
             Scanner scanData = new Scanner(new File(Window.BASE+"Data/ScoreData"));
             for (GameMode g : GameMode.values()){
-                System.out.println(g);
                 if (g==mode){
                     maxScore = Integer.valueOf(scanData.nextLine().split(":")[1]); // récupération de la valeur max du mode de jeu actuel
                     break;
@@ -107,7 +97,12 @@ public class GameState {
             System.out.println(e.getMessage());
         }
         gameMode = mode;
+        listLevel = new ListLevel();
         ciblesActives = new ArrayList<Target>();
+        for (Target t : listLevel.getTargets()){
+            t.setGameState(this);
+            ciblesActives.add(t);
+        }
         actualPlayers = new Players[gameMode.getNbKnife()];
         for (int i=0; i<gameMode.getNbKnife(); i++){
             actualPlayers[i] = new Players(0, 0, mode.getLives());
@@ -139,6 +134,7 @@ public class GameState {
             case COOP :
                 //Knife k1 = new Knife(mode.getOriginsVect()[0].clone(), LoadImage.redKnife, 2, 2, 0, this);
                 //Knife k2 = new Knife(mode.getOriginsVect()[1].clone(), LoadImage.blueKnife, 2, 2, 1, this);
+                listLevel.clearTarget();
                 Knife k1 = Knife.firstKnife.clone(mode.getOriginsVect()[0].clone(), 0, this);
                 Knife k2 = Knife.firstKnife.clone(mode.getOriginsVect()[1].clone(), 1, this);
                 switch(tmp1){
@@ -149,11 +145,13 @@ public class GameState {
                     case 6 : {k2 = Knife.speedyKnife.clone(mode.getOriginsVect()[0].clone(), 1, this);break;}
                     default : {k2 = Knife.firstKnife.clone(mode.getOriginsVect()[0].clone(), 1, this);break;}
                 }
+
                 actualPlayers[0].setKnife(k1);
                 actualPlayers[1].setKnife(k2);
                 break;
 
             case VERSUS :
+                listLevel.clearTarget();
                 Knife k1bis = Knife.firstKnife.clone(mode.getOriginsVect()[0].clone(), 0, this);
                 Knife k2bis = Knife.firstKnife.clone(mode.getOriginsVect()[1].clone(), 1, this);
                 switch(tmp1){
@@ -173,7 +171,7 @@ public class GameState {
                 /*
                  * J'attribue une valeur de OriginVect arbitraire pour le mode follow, il sera changé plus tard en fonction de la classe GameMode
                 */
-
+                listLevel.clearTarget();
                 Straight temporaryOriginStraight = new Straight(new Coord((int) Board.tailleEcran.getWidth()/2-LoadImage.couteau.getSprite().getWidth()/2, (int) Board.tailleEcran.getHeight()-LoadImage.couteau.getSprite().getHeight()), new Coord((int) Board.tailleEcran.getWidth()/2-LoadImage.couteau.getSprite().getWidth()/2, (int) Board.tailleEcran.getHeight()-LoadImage.couteau.getSprite().getWidth()));
                 Knife kbis = Knife.speedyKnife.clone(temporaryOriginStraight, 0, this);
                 switch(tmp1){
@@ -321,25 +319,11 @@ public class GameState {
         double h = Board.tailleEcran.getHeight();
         switch(getGameMode()){
             case SOLO :
-                if(getCiblesActives().isEmpty()){
-                    setLevel(getLevel()+1);
-                    if(getLevel()%3!=0){
-                        if(getLevel()%3==1){
-                            actualPlayers[0].setLives(3);
-                        }
-                        for(int i = 0 ; i<3 ; i++){
-                            spawnTarget((int)(w/19.2)+i*((int) w/3),(i+1)*((int) w/3) - (int)(w/19.2),(int)(h/10.8), (int)(h/2.45));
-                        }
-                        if(getLevel()%3==2){
-                            for(int i = 0 ; i<3 ; i+=2){
-                                spawnTarget((int)(w/19.2)+i*((int) w/3), (i+1)*((int) w/3) - (int)(w/19.2),(int) (h/1.69), (int)(h/1.1));
-                            }
-                        }
-                    }
-                    else{
-                        Target boss = Target.Boss1.clone();
-                        boss.setGameState(this);
-                        addTargets(boss);
+                if (ciblesActives.isEmpty()){
+                    listLevel.nextLevel();
+                    for (Target t : listLevel.getTargets()){
+                        t.setGameState(this);
+                        ciblesActives.add(t);
                     }
                 }
                 break;
@@ -421,9 +405,6 @@ public class GameState {
                     Scanner scanData = new Scanner(new File(Window.BASE+"Data/ScoreData"));
                     int[] tabScoreMax = {Integer.valueOf(scanData.nextLine().split(":")[1]), Integer.valueOf(scanData.nextLine().split(":")[1]), Integer.valueOf(scanData.nextLine().split(":")[1]), Integer.valueOf(scanData.nextLine().split(":")[1])};
                     scanData.close();
-                    for (int i:tabScoreMax){
-                        System.out.println(i);
-                    }
                     PrintWriter writerDataScore = new PrintWriter(Window.BASE+"Data/ScoreData");
                     for (int i = 0; i<tabScoreMax.length; i++){
                         if (GameMode.values()[i]==gameMode){
