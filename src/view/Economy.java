@@ -6,7 +6,7 @@ import java.io.*;
 import java.util.Scanner;
 
 public class Economy {
-    public static int shopAction(int ind, int cur){
+    public static boolean shopAction(int ind, int cur){
         int count = 0;
         try{
             Scanner scanData = new Scanner(new File(Window.BASE+"Data/ShopData"));
@@ -28,27 +28,29 @@ public class Economy {
         } catch (Exception e){
             System.out.println(e.getMessage());
         }
-        if(purchases[ind]==1 && ind>4){Economy.equip(ind,purchases);}
-        else{count = Economy.buy(ind,cur,purchases);}
-        return count;
+        boolean success = true;
+        if(purchases[ind]==1 && ind>4){
+            Economy.equip(ind,purchases);
+        }
+        else{success = Economy.buy(ind,cur,purchases);}
+        return success;
     }
-    private static int buy(int ind, int cur, int[] purchases) {
-        int price = 0;
+    private static boolean buy(int ind, int cur, int[] purchases) {
         switch(ind){
             case 6 : {
-                if(cur >= 4000){price = -4000;GameState.updateCurrency(price);purchases[ind]++;equip(ind,purchases);}
+                if(cur >= 4000){GameState.updateCurrency(-4000);purchases[ind]++;equip(ind,purchases);}
                 else{
                     //Erreur
-                    return 0;
+                    return false;
                 }
                 break;
             }
             //Add cases for each buyable object
             default : { //Améliorations
-                if(cur >= 1000*(purchases[ind]+1) && purchases[ind]<5){price =-1000*(purchases[ind]+1); GameState.updateCurrency(price);purchases[ind]++;}
+                if(cur >= 1000*(purchases[ind]+1) && purchases[ind]<5){GameState.updateCurrency(-1000*(purchases[ind]+1));purchases[ind]++;}
                 else{
                     //Erreur
-                    return 0;
+                    return false;
                 }
                 break;
             }
@@ -67,7 +69,7 @@ public class Economy {
         } catch (Exception error){
             System.out.println(error.getMessage());
         }
-        return price;
+        return true;
     }
 
     private static void equip(int ind, int[] purchases){

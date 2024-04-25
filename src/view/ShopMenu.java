@@ -13,6 +13,8 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.PrintWriter;
 import java.util.Scanner;
+import java.util.Timer;
+import java.util.TimerTask;
 
 import javax.swing.ImageIcon;
 import javax.swing.JLabel;
@@ -20,7 +22,7 @@ import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
 
 public class ShopMenu extends JPanel {
-    private JLabel retour,targetsize,knifesize,moneygain,firstknife,speedyknife,shopText,currencyText;
+    private JLabel retour,targetsize,knifesize,moneygain,firstknife,speedyknife,shopText;
 
     final private ImageIcon targetSizeIcon = new ImageIcon(LoadImage.couteau.getSprite());
     final private ImageIcon knifeSizeIcon = new ImageIcon(LoadImage.couteau.getSprite());
@@ -36,6 +38,11 @@ public class ShopMenu extends JPanel {
     private int firstknifeAvailable;
     private int speedyknifeAvailable;
     private int currency;
+    private String textTargetSize = (targetSizeLevel!=5)?targetSizeLevel+"/5 "+(targetSizeLevel+1)*1000+"$":"5/5 MAX";
+    private String textKnifeSize = (knifeSizeLevel!=5)?knifeSizeLevel+"/5 "+(knifeSizeLevel+1)*1000+"$":"5/5 MAX";
+    private String textMoneyGain = (moneyGainLevel!=5)?moneyGainLevel+"/5 "+(moneyGainLevel+1)*1000+"$":"5/5 MAX";
+    private String textFirstKnife = ((currentKnife1==5)?"Joueur1":"Disponible")+(((currentKnife2==5)?"|Joueur2":"|Disponible"));
+    private String textSpeedyKnife = (speedyknifeAvailable==1)?((((currentKnife1==6)?"Joueur1":"Disponible")+((currentKnife2==6)?"|Joueur2":"|Disponible"))):"4000$";
 
     public ShopMenu(int width, int height) {
 
@@ -57,6 +64,11 @@ public class ShopMenu extends JPanel {
             firstknifeAvailable = Integer.valueOf(scanData.nextLine().split(":")[1]);
             speedyknifeAvailable = Integer.valueOf(scanData.nextLine().split(":")[1]);
             scanData.close();
+            textTargetSize = (targetSizeLevel!=5)?targetSizeLevel+"/5 "+(targetSizeLevel+1)*1000+"$":"5/5 MAX";
+            textKnifeSize = (knifeSizeLevel!=5)?knifeSizeLevel+"/5 "+(knifeSizeLevel+1)*1000+"$":"5/5 MAX";
+            textMoneyGain = (moneyGainLevel!=5)?moneyGainLevel+"/5 "+(moneyGainLevel+1)*1000+"$":"5/5 MAX";
+            textFirstKnife = ((currentKnife1==5)?"Joueur1":"Disponible")+(((currentKnife2==5)?"|Joueur2":"|Disponible"));
+            textSpeedyKnife = (speedyknifeAvailable==1)?((((currentKnife1==6)?"Joueur1":"Disponible")+((currentKnife2==6)?"|Joueur2":"|Disponible"))):"4000$";
         } catch (FileNotFoundException e){
             try{
                 (new File(Window.BASE+"Data/ShopData")).createNewFile();
@@ -114,9 +126,23 @@ public class ShopMenu extends JPanel {
         targetsize.setVisible(true);
         targetsize.addMouseListener(new MouseAdapter() {
             public void mouseClicked(MouseEvent e) {
-                currency -= Economy.shopAction(2,currency);
+                if(Economy.shopAction(2,currency)){
+                    targetSizeLevel++;
+                    currency -= targetSizeLevel*1000;
+                    textTargetSize = (targetSizeLevel!=5)?targetSizeLevel+"/5 "+(targetSizeLevel+1)*1000+"$":"5/5 MAX";
+                    repaint();
+                }
+                else{
+                    textTargetSize = "ERREUR";
+                    repaint();
+                    new Timer().schedule(new TimerTask() {
+                        public void run() {
+                            textTargetSize = (targetSizeLevel!=5)?targetSizeLevel+"/5 "+(targetSizeLevel+1)*1000+"$":"5/5 MAX";
+                            repaint();
+                        }
+                    }, 1000);
+                }
                 //Sounds.playSelectedSound(); mettre son "acheté"
-                //Rafraichir le magasin
             }
         });
 
@@ -124,9 +150,23 @@ public class ShopMenu extends JPanel {
         knifesize.setVisible(true);
         knifesize.addMouseListener(new MouseAdapter() {
             public void mouseClicked(MouseEvent e) {
-                currency -= Economy.shopAction(3,currency);
+                if(Economy.shopAction(3,currency)){
+                    knifeSizeLevel++;
+                    currency -= knifeSizeLevel*1000;
+                    textKnifeSize = (knifeSizeLevel!=5)?knifeSizeLevel+"/5 "+(knifeSizeLevel+1)*1000+"$":"5/5 MAX";
+                    repaint();
+                }
+                else{
+                    textKnifeSize = "ERREUR";
+                    repaint();
+                    new Timer().schedule(new TimerTask() {
+                        public void run() {
+                            textKnifeSize = (knifeSizeLevel!=5)?knifeSizeLevel+"/5 "+(knifeSizeLevel+1)*1000+"$":"5/5 MAX";
+                            repaint();
+                        }
+                    }, 1000);
+                }
                 //Sounds.playSelectedSound(); mettre son "acheté"
-                //Rafraichir le magasin
             }
         });
 
@@ -134,9 +174,24 @@ public class ShopMenu extends JPanel {
         moneygain.setVisible(true);
         moneygain.addMouseListener(new MouseAdapter() {
             public void mouseClicked(MouseEvent e) {
-                currency -= Economy.shopAction(4,currency);
+                if(Economy.shopAction(4,currency)){
+                    moneyGainLevel++;
+                    currency -= moneyGainLevel*1000;
+                    textMoneyGain = (moneyGainLevel!=5)?moneyGainLevel+"/5 "+(moneyGainLevel+1)*1000+"$":"5/5 MAX";
+                    repaint();
+                }
+                else{
+                    textMoneyGain = "ERREUR";
+                    repaint();
+                    new Timer().schedule(new TimerTask() {
+                        public void run() {
+                            textMoneyGain = (moneyGainLevel!=5)?moneyGainLevel+"/5 "+(moneyGainLevel+1)*1000+"$":"5/5 MAX";
+                            repaint();
+                        }
+                    }, 1000);
+                }
+                repaint();
                 //Sounds.playSelectedSound(); mettre son "acheté"
-                //Rafraichir le magasin
             }
         });
 
@@ -144,9 +199,15 @@ public class ShopMenu extends JPanel {
         firstknife.setVisible(true);
         firstknife.addMouseListener(new MouseAdapter() {
             public void mouseClicked(MouseEvent e) {
-                currency -= Economy.shopAction(5,currency);
+                if(Economy.shopAction(5,currency)){
+                    currentKnife1 = 5;
+                    currentKnife2 = 5;
+                    firstknifeAvailable=1;
+                    textFirstKnife = ((currentKnife1==5)?"Joueur1":"Disponible")+(((currentKnife2==5)?"|Joueur2":"|Disponible"));
+                    textSpeedyKnife = (speedyknifeAvailable==1)?((((currentKnife1==6)?"Joueur1":"Disponible")+((currentKnife2==6)?"|Joueur2":"|Disponible"))):"4000$";
+                }
+                repaint();
                 //Sounds.playSelectedSound(); mettre son "acheté"
-                //Rafraichir le magasin
             }
         });
 
@@ -154,9 +215,27 @@ public class ShopMenu extends JPanel {
         speedyknife.setVisible(true);
         speedyknife.addMouseListener(new MouseAdapter() {
             public void mouseClicked(MouseEvent e) {
-                Economy.shopAction(6,currency);
+                if(Economy.shopAction(6,currency)){
+                    currentKnife1 = 6;
+                    currentKnife2 = 6;
+                    currency -= 4000;
+                    speedyknifeAvailable=1;
+                    textSpeedyKnife = (speedyknifeAvailable==1)?((((currentKnife1==6)?"Joueur1":"Disponible")+((currentKnife2==6)?"|Joueur2":"|Disponible"))):"4000$";
+                    textFirstKnife = ((currentKnife1==5)?"Joueur1":"Disponible")+(((currentKnife2==5)?"|Joueur2":"|Disponible"));
+                    repaint();
+                }
+                else{
+                    textSpeedyKnife = "ERREUR";
+                    repaint();
+                    new Timer().schedule(new TimerTask() {
+                        public void run() {
+                            textSpeedyKnife = (speedyknifeAvailable==1)?((((currentKnife1==6)?"Joueur1":"Disponible")+((currentKnife2==6)?"|Joueur2":"|Disponible"))):"4000$";
+                            repaint();
+                        }
+                    }, 1000);
+                }
+                repaint();
                 //Sounds.playSelectedSound(); mettre son "acheté"
-                //Rafraichir le magasin
             }
         });
 
@@ -186,12 +265,6 @@ public class ShopMenu extends JPanel {
         shopText.setBounds(3*width/8, (int)(height/30), (int)(width/3), height/12);
         shopText.setFont(font);
         add(shopText);
-
-        currencyText = new JLabel("Vous avez : " + currency);
-        currencyText.setForeground(Color.WHITE);
-        currencyText.setBounds(3*width/10, (int)(height/11), (int)(width/2), height/12);
-        currencyText.setFont(font);
-        add(currencyText);
     }
 
     @Override
@@ -204,10 +277,11 @@ public class ShopMenu extends JPanel {
     public void drawShop(Graphics g){
         g.setColor(Color.WHITE);
         g.setFont(font.deriveFont(30.0f));
-        g.drawString(targetSizeLevel+"/5", (int)Math.round(targetsize.getBounds().getLocation().getX()+targetsize.getWidth()/10), (int)Math.round(targetsize.getBounds().getLocation().getY() + targetsize.getHeight()));
-        g.drawString(knifeSizeLevel+"/5", (int)Math.round(knifesize.getBounds().getLocation().getX()+knifesize.getWidth()/10), (int)Math.round(knifesize.getBounds().getLocation().getY() + knifesize.getHeight()));
-        g.drawString(moneyGainLevel+"/5", (int)Math.round(moneygain.getBounds().getLocation().getX()+moneygain.getWidth()/10), (int)Math.round(moneygain.getBounds().getLocation().getY() + moneygain.getHeight()));
-        g.drawString(((currentKnife1==5)?"Joueur1":"Disponible")+(((currentKnife2==5)?"|Joueur2":"|Disponible")), (int)Math.round(firstknife.getBounds().getLocation().getX()+firstknife.getWidth()/10), (int)Math.round(firstknife.getBounds().getLocation().getY() + firstknife.getHeight()));
-        g.drawString((speedyknifeAvailable==1)?((((currentKnife1==6)?"Joueur1":"Disponible")+((currentKnife2==6)?"|Joueur2":"|Disponible"))):"4000$", (int)Math.round(speedyknife.getBounds().getLocation().getX()+speedyknife.getWidth()/10), (int)Math.round(speedyknife.getBounds().getLocation().getY() + speedyknife.getHeight()));
+        g.drawString("Vous avez : " + currency, 3*Board.tailleEcran.width/7, (int)(Board.tailleEcran.height/8));
+        g.drawString(textTargetSize, (int)Math.round(targetsize.getBounds().getLocation().getX()+targetsize.getWidth()/10), (int)Math.round(targetsize.getBounds().getLocation().getY() + targetsize.getHeight()));
+        g.drawString(textKnifeSize, (int)Math.round(knifesize.getBounds().getLocation().getX()+knifesize.getWidth()/10), (int)Math.round(knifesize.getBounds().getLocation().getY() + knifesize.getHeight()));
+        g.drawString(textMoneyGain, (int)Math.round(moneygain.getBounds().getLocation().getX()+moneygain.getWidth()/10), (int)Math.round(moneygain.getBounds().getLocation().getY() + moneygain.getHeight()));
+        g.drawString(textFirstKnife, (int)Math.round(firstknife.getBounds().getLocation().getX()+firstknife.getWidth()/10), (int)Math.round(firstknife.getBounds().getLocation().getY() + firstknife.getHeight()));
+        g.drawString(textSpeedyKnife, (int)Math.round(speedyknife.getBounds().getLocation().getX()+speedyknife.getWidth()/10), (int)Math.round(speedyknife.getBounds().getLocation().getY() + speedyknife.getHeight()));
     }
 }
