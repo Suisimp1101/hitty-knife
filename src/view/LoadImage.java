@@ -19,7 +19,7 @@ public class LoadImage {
         try {
             temp=ImageIO.read(new File(path));
         } catch (Exception e) {
-            if(path.equals(Window.BASE+"Image/erreur.png")){
+            if(path.equals(Window.BASE+Window.TEXTUREPACK+"Image/erreur.png")){
                 System.exit(0);
             }
             System.out.println(e.getMessage());
@@ -44,7 +44,7 @@ public class LoadImage {
 
     public static BufferedImage resize(BufferedImage img, int width, int height){
         if (img == null){
-            try {img= ImageIO.read(new File(Window.BASE+"Image/erreur.png"));} catch (Exception e) {System.out.println(e.getMessage());}
+            try {img= ImageIO.read(new File(Window.BASE+Window.TEXTUREPACK+"Image/erreur.png"));} catch (Exception e) {System.out.println(e.getMessage());}
         }
         if (width == -1){width = img.getWidth();} 
         if (height == -1){height = img.getHeight();}
@@ -59,32 +59,32 @@ public class LoadImage {
     }
 
 
-    public static LoadImage erreur = new LoadImage(Window.BASE+"Image/erreur.png", (int)(width/6.4), (int)(height/3.6));
-    public static LoadImage couteau = new LoadImage(Window.BASE+"Image/BlueKnife.png", (int)(width/15), (int)(height/8.44));
-    public static LoadImage redKnife = new LoadImage(Window.BASE+"Image/RedKnife.png", (int)(width/15),(int)(height/8.44));
-    public static LoadImage blueKnife = new LoadImage(Window.BASE+"Image/BlueKnife.png", (int)(width/15),(int)(height/8.44));
-    public static LoadImage lifeKnife = new LoadImage(Window.BASE+"Image/LifeKnife.png", -1, -1);
-    public static LoadImage cible = new LoadImage(Window.BASE+"Image/Target.png", (int)(width/15.36), (int)(height/8.64));
-    public static LoadImage blueTarget = new LoadImage(Window.BASE+"Image/BlueTarget.png", (int)(width/15.36), (int)(height/8.64));
-    public static LoadImage goldenTarget = new LoadImage(Window.BASE+"Image/GoldenTarget.png", (int)(width/15.36), (int)(height/8.64));
-    public static LoadImage background1 = new LoadImage(Window.BASE+"Image/background2.png", (int)(width), (int)(height));
-    public static LoadImage menuPrincipal = new LoadImage(Window.BASE+"Image/menu_principal.png", (int)(width), (int)(height));
-    public static LoadImage soloButton = new LoadImage(Window.BASE+"Buttons/SoloButton.png", (int)(width/5.49), (int)(height/4.32));
-    public static LoadImage coopButton = new LoadImage(Window.BASE+"Buttons/CoopButton.png", (int)(width/5.49), (int)(height/4.32));
-    public static LoadImage versusButton = new LoadImage(Window.BASE+"Buttons/VSButton.png", (int)(width/5.49), (int)(height/4.32));
-    public static LoadImage followButton = new LoadImage(Window.BASE+"Buttons/FollowButton.png", (int)(width/5.49), (int)(height/4.32));
-    public static LoadImage imgBOSS1 = new LoadImage(Window.BASE+"Image/boss1.png", (int)(width/9.6),  (int)(height/5.4));
-    public static LoadImage imgHeart = new LoadImage(Window.BASE+"Image/coeur.png", -1, -1);
-    //public static LoadImage endMenu = new LoadImage(Window.BASE+"endscreen.jpg", (int)(width),  (int)(height));
-    public static LoadImage resumeButton = new LoadImage(Window.BASE+"Buttons/Resume.png", (int)(width/10.21), (int)(height/23.48));
-    public static LoadImage selectedResumeButton = new LoadImage(Window.BASE+"Buttons/selectedResume.png", (int)(width/8.9), (int)(height/23.48));
-    public static LoadImage menuButton = new LoadImage(Window.BASE+"Buttons/Menu.png", (int)(width/16), (int)(height/23.48));
-    public static LoadImage selectedMenuButton = new LoadImage(Window.BASE+"Buttons/selectedMenu.png", (int)(width/12.97), (int)(height/23.48));
-    public static LoadImage exitButton = new LoadImage(Window.BASE+"Buttons/exit.png", (int)(width/16), (int)(height/23.48));
-    public static LoadImage selectedExitButton = new LoadImage(Window.BASE+"Buttons/selectedExit.png", (int)(width/12.97), (int)(height/23.48));
-    public static LoadImage endMenuSolo = new LoadImage(Window.BASE+"Image/endscreenSolo.jpg", (int)(width),  (int)(height));               //image de fond de l'écran de fin du mode Solo
-    public static LoadImage endMenuCoop = new LoadImage(Window.BASE+"Image/endscreenCoop.png", (int)(width),  (int)(height));               //image de fond de l'écran de fin du mode Coop
-    public static LoadImage endMenuVs = new LoadImage(Window.BASE+"Image/endscreenVS.png", (int)(width),  (int)(height));                   //image de fond de l'écran de fin du mode Versus
-    public static LoadImage endMenuFollow = new LoadImage(Window.BASE+"Image/endscreenFollow.png", (int)(width),  (int)(height));           //image de fond de l'écran de fin du mode Follow
-    public static LoadImage menuSelection = new LoadImage(Window.BASE+"MenuSelection.png", (int)(width), (int)(height));
+    public static LoadImage erreur = new LoadImage(Window.BASE+Window.TEXTUREPACK+"Image/erreur.png", (int)(width/6.4), (int)(height/3.6));
+    public static LoadImage couteau = new LoadImage(Window.BASE+Window.TEXTUREPACK+"Image/BlueKnife.png", (int)(width/15), (int)(height/8.44));
+    public static LoadImage redKnife = new LoadImage(Window.BASE+Window.TEXTUREPACK+"Image/RedKnife.png", (int)(width/15),(int)(height/8.44));
+    public static LoadImage blueKnife = new LoadImage(Window.BASE+Window.TEXTUREPACK+"Image/BlueKnife.png", (int)(width/15),(int)(height/8.44));
+    public static LoadImage lifeKnife = new LoadImage(Window.BASE+Window.TEXTUREPACK+"Image/LifeKnife.png", -1, -1);
+    public static LoadImage cible = new LoadImage(Window.BASE+Window.TEXTUREPACK+"Image/Target.png", (int)(width/15.36), (int)(height/8.64));
+    public static LoadImage blueTarget = new LoadImage(Window.BASE+Window.TEXTUREPACK+"Image/BlueTarget.png", (int)(width/15.36), (int)(height/8.64));
+    public static LoadImage goldenTarget = new LoadImage(Window.BASE+Window.TEXTUREPACK+"Image/GoldenTarget.png", (int)(width/15.36), (int)(height/8.64));
+    public static LoadImage background1 = new LoadImage(Window.BASE+Window.TEXTUREPACK+"Image/background2.png", (int)(width), (int)(height));
+    public static LoadImage menuPrincipal = new LoadImage(Window.BASE+Window.TEXTUREPACK+"Image/menu_principal.png", (int)(width), (int)(height));
+    public static LoadImage soloButton = new LoadImage(Window.BASE+Window.TEXTUREPACK+"Buttons/SoloButton.png", (int)(width/5.49), (int)(height/4.32));
+    public static LoadImage coopButton = new LoadImage(Window.BASE+Window.TEXTUREPACK+"Buttons/CoopButton.png", (int)(width/5.49), (int)(height/4.32));
+    public static LoadImage versusButton = new LoadImage(Window.BASE+Window.TEXTUREPACK+"Buttons/VSButton.png", (int)(width/5.49), (int)(height/4.32));
+    public static LoadImage followButton = new LoadImage(Window.BASE+Window.TEXTUREPACK+"Buttons/FollowButton.png", (int)(width/5.49), (int)(height/4.32));
+    public static LoadImage imgBOSS1 = new LoadImage(Window.BASE+Window.TEXTUREPACK+"Image/boss1.png", (int)(width/9.6),  (int)(height/5.4));
+    public static LoadImage imgHeart = new LoadImage(Window.BASE+Window.TEXTUREPACK+"Image/coeur.png", -1, -1);
+    //public static LoadImage endMenu = new LoadImage(Window.BASE+Window.TEXTUREPACK+"endscreen.jpg", (int)(width),  (int)(height));
+    public static LoadImage resumeButton = new LoadImage(Window.BASE+Window.TEXTUREPACK+"Buttons/Resume.png", (int)(width/10.21), (int)(height/23.48));
+    public static LoadImage selectedResumeButton = new LoadImage(Window.BASE+Window.TEXTUREPACK+"Buttons/selectedResume.png", (int)(width/8.9), (int)(height/23.48));
+    public static LoadImage menuButton = new LoadImage(Window.BASE+Window.TEXTUREPACK+"Buttons/Menu.png", (int)(width/16), (int)(height/23.48));
+    public static LoadImage selectedMenuButton = new LoadImage(Window.BASE+Window.TEXTUREPACK+"Buttons/selectedMenu.png", (int)(width/12.97), (int)(height/23.48));
+    public static LoadImage exitButton = new LoadImage(Window.BASE+Window.TEXTUREPACK+"Buttons/exit.png", (int)(width/16), (int)(height/23.48));
+    public static LoadImage selectedExitButton = new LoadImage(Window.BASE+Window.TEXTUREPACK+"Buttons/selectedExit.png", (int)(width/12.97), (int)(height/23.48));
+    public static LoadImage endMenuSolo = new LoadImage(Window.BASE+Window.TEXTUREPACK+"Image/endscreenSolo.jpg", (int)(width),  (int)(height));               //image de fond de l'écran de fin du mode Solo
+    public static LoadImage endMenuCoop = new LoadImage(Window.BASE+Window.TEXTUREPACK+"Image/endscreenCoop.png", (int)(width),  (int)(height));               //image de fond de l'écran de fin du mode Coop
+    public static LoadImage endMenuVs = new LoadImage(Window.BASE+Window.TEXTUREPACK+"Image/endscreenVS.png", (int)(width),  (int)(height));                   //image de fond de l'écran de fin du mode Versus
+    public static LoadImage endMenuFollow = new LoadImage(Window.BASE+Window.TEXTUREPACK+"Image/endscreenFollow.png", (int)(width),  (int)(height));           //image de fond de l'écran de fin du mode Follow
+    public static LoadImage menuSelection = new LoadImage(Window.BASE+Window.TEXTUREPACK+"Image/MenuSelection.png", (int)(width), (int)(height));
 }

@@ -17,7 +17,6 @@ public class BetterColor {
     }
 
     public Color getActualColor(){
-        System.out.println(actualColor.getGreen() + ", " + actualColor.getGreen() + ", " + actualColor.getRed());
         return actualColor;
     }   
     

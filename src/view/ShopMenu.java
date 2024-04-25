@@ -53,7 +53,7 @@ public class ShopMenu extends JPanel {
         ShopMenu shop = this;
 
         try{
-            font = Font.createFont(Font.TRUETYPE_FONT, Thread.currentThread().getContextClassLoader().getResourceAsStream(Window.BASE+"Fonts/upheavtt.ttf"));
+            font = Font.createFont(Font.TRUETYPE_FONT, Thread.currentThread().getContextClassLoader().getResourceAsStream(Window.BASE+Window.TEXTUREPACK+"Fonts/upheavtt.ttf"));
             font = font.deriveFont(80.0f);
             Scanner scanData = new Scanner(new File(Window.BASE+"Data/ShopData"));
             currentKnife1 = Integer.valueOf(scanData.nextLine().split(":")[1]);
@@ -90,7 +90,7 @@ public class ShopMenu extends JPanel {
 
 
         try{
-            font = Font.createFont(Font.TRUETYPE_FONT, Thread.currentThread().getContextClassLoader().getResourceAsStream(Window.BASE+"Fonts/upheavtt.ttf"));
+            font = Font.createFont(Font.TRUETYPE_FONT, Thread.currentThread().getContextClassLoader().getResourceAsStream(Window.BASE+Window.TEXTUREPACK+"Fonts/upheavtt.ttf"));
             font = font.deriveFont(80.0f);
             Scanner scanData = new Scanner(new File(Window.BASE+"Data/CurrencyData"));
             currency = Integer.valueOf(scanData.nextLine().split(":")[1]);

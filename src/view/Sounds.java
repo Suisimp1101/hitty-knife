@@ -28,7 +28,7 @@ public class Sounds {
     }
 
     private static Clip loadClip(String path) throws LineUnavailableException, UnsupportedAudioFileException, IOException {
-        File file = new File(Window.BASE + path);
+        File file = new File(Window.BASE + Window.TEXTUREPACK + path);
         AudioInputStream audioStream = AudioSystem.getAudioInputStream(file);
         Clip clip = AudioSystem.getClip();
         clip.open(audioStream);

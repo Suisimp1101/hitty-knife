@@ -13,6 +13,10 @@ import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import java.awt.event.MouseListener;
 import java.awt.event.MouseMotionListener;
+import java.nio.file.DirectoryStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
@@ -43,7 +47,7 @@ public class Board extends JPanel{
     int countdownFrameRate = 0;
     boolean slow = false;
     boolean stopped = false;
-    Image animation = Toolkit.getDefaultToolkit().createImage(Window.BASE+"Image/TargetDestroyed.gif");
+    Image animation = Toolkit.getDefaultToolkit().createImage(Window.BASE+Window.TEXTUREPACK+"Image/TargetDestroyed.gif");
     private boolean paused = false;
     private PauseMenu pauseMenu;
     private ListParticle particle; 
@@ -59,7 +63,7 @@ public class Board extends JPanel{
 
     public Board(GameMode mode){
         try{
-            font = Font.createFont(Font.TRUETYPE_FONT, Thread.currentThread().getContextClassLoader().getResourceAsStream(Window.BASE+"Fonts/upheavtt.ttf"));
+            font = Font.createFont(Font.TRUETYPE_FONT, Thread.currentThread().getContextClassLoader().getResourceAsStream(Window.BASE+Window.TEXTUREPACK+"Fonts/upheavtt.ttf"));
             font = font.deriveFont(30.0f);
         } catch (Exception e){
             System.out.println(e.getMessage());
@@ -112,6 +116,15 @@ public class Board extends JPanel{
     }
 
     public void update() {
+        /*Path dir = Paths.get(Window.BASE);
+
+        try (DirectoryStream<Path> stream = Files.newDirectoryStream(dir)) {
+            for (Path file : stream) {
+                System.out.println(file);
+            }
+        } catch(Exception e) {
+            System.out.println(e);
+        }*/
         new Timer().schedule(new TimerTask() {
           public void run() {
             countdownFrameRate++;

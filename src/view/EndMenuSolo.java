@@ -16,12 +16,12 @@ import src.model.GameMode;
 import src.model.GameState;
 
 public class EndMenuSolo extends JPanel{
-    private final ImageIcon retryIcon = new ImageIcon(Window.BASE+"Buttons/Retry.png");
-    private final ImageIcon retrySelectedIcon = new ImageIcon(Window.BASE+"Buttons/selectedRetry.png");
-    private final ImageIcon menuIcon = new ImageIcon(Window.BASE+"Buttons/Menu.png");
-    private final ImageIcon menuSelectedIcon = new ImageIcon(Window.BASE+"Buttons/selectedMenu.png");
-    private final ImageIcon exitIcon = new ImageIcon(Window.BASE+"Buttons/exit.png");
-    private final ImageIcon exitSelectedIcon = new ImageIcon(Window.BASE+"Buttons/selectedExit.png");
+    private final ImageIcon retryIcon = new ImageIcon(Window.BASE+Window.TEXTUREPACK+"Buttons/Retry.png");
+    private final ImageIcon retrySelectedIcon = new ImageIcon(Window.BASE+Window.TEXTUREPACK+"Buttons/selectedRetry.png");
+    private final ImageIcon menuIcon = new ImageIcon(Window.BASE+Window.TEXTUREPACK+"Buttons/Menu.png");
+    private final ImageIcon menuSelectedIcon = new ImageIcon(Window.BASE+Window.TEXTUREPACK+"Buttons/selectedMenu.png");
+    private final ImageIcon exitIcon = new ImageIcon(Window.BASE+Window.TEXTUREPACK+"Buttons/exit.png");
+    private final ImageIcon exitSelectedIcon = new ImageIcon(Window.BASE+Window.TEXTUREPACK+"Buttons/selectedExit.png");
 
     private final JLabel retry = new JLabel(retryIcon);
     private final JLabel menu = new JLabel(menuIcon);
@@ -37,7 +37,7 @@ public class EndMenuSolo extends JPanel{
 
         EndMenuSolo end = this;
         try{
-            font= Font.createFont(Font.TRUETYPE_FONT, Thread.currentThread().getContextClassLoader().getResourceAsStream(Window.BASE+"Fonts/upheavtt.ttf"));
+            font= Font.createFont(Font.TRUETYPE_FONT, Thread.currentThread().getContextClassLoader().getResourceAsStream(Window.BASE+Window.TEXTUREPACK+"Fonts/upheavtt.ttf"));
             font = font.deriveFont(80.0f);
         } catch(Exception e){
             System.out.println(e.getMessage());
