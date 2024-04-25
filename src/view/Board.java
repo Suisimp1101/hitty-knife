@@ -116,15 +116,6 @@ public class Board extends JPanel{
     }
 
     public void update() {
-        /*Path dir = Paths.get(Window.BASE);
-
-        try (DirectoryStream<Path> stream = Files.newDirectoryStream(dir)) {
-            for (Path file : stream) {
-                System.out.println(file);
-            }
-        } catch(Exception e) {
-            System.out.println(e);
-        }*/
         new Timer().schedule(new TimerTask() {
           public void run() {
             countdownFrameRate++;
