@@ -378,11 +378,11 @@ public class GameState {
             case FOLLOWMODE:
                 p.incrementCombo(1);
                 p.incrementScore(p.getCombo());
-                //il faut rajouter la perte de points quand une cible sort de l'écran
                 break;
         }
-
-        p.incrementCurrency(p.getCombo()>3 ? 2+p.getCombo()*2 : p.getCombo());
+        if (getGameMode() != GameMode.FOLLOWMODE) {
+            p.incrementCurrency(p.getCombo()>3 ? 2+p.getCombo()*2 : p.getCombo());
+        }
         updateCurrency(p.getCurrency()); 
     }
     
