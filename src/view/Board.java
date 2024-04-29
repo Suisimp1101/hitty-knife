@@ -6,17 +6,12 @@ import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.Image;
-import java.awt.List;
 import java.awt.Toolkit;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import java.awt.event.MouseListener;
 import java.awt.event.MouseMotionListener;
-import java.nio.file.DirectoryStream;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
 
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
@@ -262,7 +257,7 @@ public class Board extends JPanel{
             Knife c = p.getKnife();
             g.setColor(Color.BLACK);
             //((Graphics2D)g).draw(c.getHitbox().getContenu());
-            g.drawImage(LoadImage.rotate(c.getImgChar().getSprite(), c.getActualRotation()), c.getActualPos().getX(), c.getActualPos().getY(), null);
+            g.drawImage(LoadImage.rotate(c.getImgChar().getSprite(), c.getAngle()), c.getPosition().getX(), c.getPosition().getY(), null);
             drawParticle(g, c);
             g.setColor(Color.RED);
             //((Graphics2D)g).drawLine(c.getVect().getOrigine().getX(), c.getVect().getOrigine().getY(), c.getVect().getArrive().getX(), c.getVect().getArrive().getY());
@@ -272,10 +267,10 @@ public class Board extends JPanel{
 
 
     public void drawParticle(Graphics g, Knife k){
-        int cos = (int)Math.round(Math.cos(Math.toRadians(k.getActualRotation()))*60);
-        int sin = (int)Math.round(Math.sin(Math.toRadians(k.getActualRotation()))*60);
-        int x = k.getActualPos().getX() + k.getImgChar().getSprite().getWidth()/2;
-        int y = k.getActualPos().getY() + k.getImgChar().getSprite().getHeight()/2;
+        int cos = (int)Math.round(Math.cos(Math.toRadians(k.getAngle()))*60);
+        int sin = (int)Math.round(Math.sin(Math.toRadians(k.getAngle()))*60);
+        int x = k.getPosition().getX() + k.getImgChar().getSprite().getWidth()/2;
+        int y = k.getPosition().getY() + k.getImgChar().getSprite().getHeight()/2;
         Coord coordParticle = new Coord(x-cos, y-sin);
         if (!k.isRotating()){
             particle.addParticle(coordParticle);
@@ -290,7 +285,7 @@ public class Board extends JPanel{
 
     public void animationDestruction(Graphics g){
         if (toDestroy != null){
-            g.drawImage(animation, toDestroy.getActualPos().getX(), toDestroy.getActualPos().getY(), null);
+            g.drawImage(animation, toDestroy.getPosition().getX(), toDestroy.getPosition().getY(), null);
             slow = true;
             if (!threadAlive){
                 threadAlive = true;
@@ -316,7 +311,7 @@ public class Board extends JPanel{
         for(Target c : game.getCiblesActives()) {
             //((Graphics2D)g).draw(c.getHitbox().getContenu());
 
-            g.drawImage(c.getImgChar().getSprite(), c.getActualPos().getX(), c.getActualPos().getY(), null);
+            g.drawImage(c.getImgChar().getSprite(), c.getPosition().getX(), c.getPosition().getY(), null);
 
             
             g.setColor(Color.RED);
@@ -357,8 +352,8 @@ public class Board extends JPanel{
 
         // draw life of target
         for (int i=0; i<game.getCiblesActives().size(); i++){
-            int xTarget = game.getCiblesActives().get(i).getActualPos().getX() + (game.getCiblesActives().get(i).getImgChar().getSprite().getWidth()/2 - LoadImage.imgHeart.getSprite().getWidth()*game.getCiblesActives().get(i).getPv()/2);
-            int yTarget = game.getCiblesActives().get(i).getActualPos().getY() - LoadImage.imgHeart.getSprite().getHeight() ;
+            int xTarget = game.getCiblesActives().get(i).getPosition().getX() + (game.getCiblesActives().get(i).getImgChar().getSprite().getWidth()/2 - LoadImage.imgHeart.getSprite().getWidth()*game.getCiblesActives().get(i).getPv()/2);
+            int yTarget = game.getCiblesActives().get(i).getPosition().getY() - LoadImage.imgHeart.getSprite().getHeight() ;
             for (int j=0; j<game.getCiblesActives().get(i).getPv(); j++){
                 g.drawImage(LoadImage.imgHeart.getSprite(), xTarget, yTarget, null);
                 xTarget+=LoadImage.imgHeart.getSprite().getWidth();

@@ -2,7 +2,6 @@ package src.model.Entite;
 
 import java.awt.geom.Rectangle2D;
 import java.util.ArrayList;
-import java.util.Collections;
 
 import src.model.*;
 import src.view.Board;
@@ -19,7 +18,7 @@ public abstract class AncestorEntity implements Moveable {
     protected int typeDeplacement;
     private final int playerNumber;
     protected Hitbox hitbox;
-    protected Coord actualPos;
+    protected Coord position;
     protected ArrayList<Coord> direction;
     protected ArrayList<Coord> originDirection;
     protected GameState game;
@@ -28,9 +27,11 @@ public abstract class AncestorEntity implements Moveable {
     public static final int lowerCurvedDeplacement = 2;
 
     protected int rotationSpeed;
-    protected int actualRotation;
+    protected int angle;
     protected boolean isRotating;
     protected int originalSpeed;
+
+    protected boolean isMoving;
     
     public AncestorEntity(Straight v, LoadImage img, int vitesse, int typeDeplacement, int player, GameState game, int rotationSpeed, boolean isRotating){
         listVectDeplacement = new ArrayList<>();
@@ -41,11 +42,11 @@ public abstract class AncestorEntity implements Moveable {
         playerNumber = player;
         this.game = game;
         this.typeDeplacement = typeDeplacement;
-        actualPos = (listVectDeplacement.get(0) != null) ? listVectDeplacement.get(0).getOrigine().clone() : null;
+        position = (listVectDeplacement.get(0) != null) ? listVectDeplacement.get(0).getOrigine().clone() : null;
         hitbox = new Hitbox(this);
 
         this.rotationSpeed = rotationSpeed;
-        actualRotation = 0;
+        angle = 0;
         this.isRotating = isRotating;
         originalSpeed = vitesse;
     }
@@ -58,11 +59,11 @@ public abstract class AncestorEntity implements Moveable {
         playerNumber = player;
         this.game = game;
         this.typeDeplacement = typeDeplacement;
-        actualPos = (listVectDeplacement.get(0) != null) ? listVectDeplacement.get(0).getOrigine().clone() : null;
+        position = (listVectDeplacement.get(0) != null) ? listVectDeplacement.get(0).getOrigine().clone() : null;
         hitbox = new Hitbox(this);
 
         this.rotationSpeed = rotationSpeed;
-        actualRotation = 0;
+        angle = 0;
         this.isRotating = isRotating;
         originalSpeed = vitesse;
     }
@@ -123,33 +124,44 @@ public abstract class AncestorEntity implements Moveable {
         this.hitbox = hitbox;
     }
 
-    public Coord getActualPos(){
-        return actualPos;
+    public Coord getPosition(){
+        return position;
     }
 
-    public void setActualPos(Coord coord){
-        actualPos = coord;
+    public void setPosition(Coord coord){
+        position = coord;
     }
 
     public boolean objectifAtteint(){
-        return (actualPos.nextTo(listVectDeplacement.get(0).getArrive(), deplacementSpeed));
+        if(listVectDeplacement.isEmpty()) {
+            return false;
+        }
+        return (position.nextTo(listVectDeplacement.get(0).getArrive(), deplacementSpeed));
     }
 
     public boolean isMoving() {
-        if(direction == null) {
+        if(direction == null || !isMoving) {
             return false;
         }
         return !direction.isEmpty();
+    }
+
+    public void startMoving() {
+        isMoving = true;
+    }
+
+    public void stopMoving() {
+        isMoving = false;
     }
 
     public ArrayList<Coord> getNextPositions() {
         return direction;
     }
 
-    public void reset() {
+    public void reverse() {
         Straight.reverseList(originalListVectDeplacement);
         listVectDeplacement = new ArrayList<>(originalListVectDeplacement);
-        initBezier();
+        init();
     }
 
     public int getRotationSpeed() {
@@ -160,14 +172,14 @@ public abstract class AncestorEntity implements Moveable {
         this.rotationSpeed = rotationSpeed;
     }
 
-    public int getActualRotation() {
-        return actualRotation;
+    public int getAngle() {
+        return angle;
     }
 
-    public void addRotation() {
+    public void moveRotation() {
         if (isRotating()){
-            actualRotation+=rotationSpeed;
-            actualRotation = actualRotation%360;
+            angle +=rotationSpeed;
+            angle = angle%360;
         }
     }
 
@@ -181,7 +193,7 @@ public abstract class AncestorEntity implements Moveable {
         deplacementSpeed=originalSpeed;
     }
 
-    public void negateRotation(){
+    public void reverseRotation(){
         isRotating=!isRotating;
     }
 
@@ -190,7 +202,7 @@ public abstract class AncestorEntity implements Moveable {
     }
 
     public void setAngle(int a) {
-        actualRotation = Math.floorMod(a, 360);
+        angle = Math.floorMod(a, 360);
     } 
 
     /*
@@ -227,12 +239,8 @@ public abstract class AncestorEntity implements Moveable {
         return Math.sqrt(Math.pow((b.getX() - a.getX()), 2) + Math.pow((b.getY() - a.getY()), 2));
     }
 
-    public void initBezier() {
+    public void init() {
         if (listVectDeplacement != null && deplacementSpeed > 0) {
-            /*if (listVectDeplacement.isEmpty()) {
-                Straight.reverseList(originalListVectDeplacement);
-                listVectDeplacement = new ArrayList<>(originalListVectDeplacement);
-            }*/
             Straight vectDeplacement = listVectDeplacement.get(0);
             double progression = 0;
             int distanceBetweenOriginEnd = (int) euclidianDistance(vectDeplacement.getOrigine(), vectDeplacement.getArrive());
@@ -276,7 +284,7 @@ public abstract class AncestorEntity implements Moveable {
         }
     }
 
-    public void nextPos() {
+    public void move() {
         if (direction != null) {
             if (objectifAtteint() || direction.isEmpty()) {
                 listVectDeplacement.remove(0);
@@ -287,17 +295,17 @@ public abstract class AncestorEntity implements Moveable {
                     } else if (typeDeplacement == lowerCurvedDeplacement) {
                         typeDeplacement = upperCurvedDeplacement;
                     }
-                    reset();
+                    reverse();
                 } else {
-                    initBezier();
+                    init();
                 }
                 return;
             }
-            hitbox.translate(direction.get(0).getX() - actualPos.getX(), direction.get(0).getY() - actualPos.getY(), 0);
-            actualPos.translate(direction.get(0).getX() - actualPos.getX(), direction.get(0).getY() - actualPos.getY());
+            hitbox.translate(direction.get(0).getX() - position.getX(), direction.get(0).getY() - position.getY(), 0);
+            position.translate(direction.get(0).getX() - position.getX(), direction.get(0).getY() - position.getY());
             direction.remove(0);
         } else {
-            initBezier();
+            init();
         }
     }
 

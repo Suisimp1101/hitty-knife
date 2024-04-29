@@ -85,20 +85,23 @@ public class Target extends AncestorEntity {
             if(this.pv==2) {
                 this.setVect(new Straight(new Coord((int)(Board.tailleEcran.getWidth()/4), 4*(int)(Board.tailleEcran.getHeight()/5)), new Coord((int)(Board.tailleEcran.getWidth()/2), (int)(Board.tailleEcran.getHeight()/6))));
                 this.setTypeDeplacement(upperCurvedDeplacement);
-                initBezier();
+                init();
             }
             else{
                 this.setVect(new Straight(new Coord((int)(Board.tailleEcran.getWidth()/6), (int)(Board.tailleEcran.getHeight()/2)), new Coord(5*(int)(Board.tailleEcran.getWidth()/6), (int)(Board.tailleEcran.getHeight()/2))));
                 this.setTypeDeplacement(upperCurvedDeplacement);
-                initBezier();
+                init();
             }
         }
     }
 
     @Override
-    public void nextPos() {
-        super.nextPos();
+    public void move() {
+        super.move();
         if (isOut()) {
+            if(game.getGameMode() == GameMode.FOLLOWMODE) {
+                game.getPlayers()[0].setLives(game.getPlayers()[0].getLives() - 1);
+            }
             this.destroy();
         }
     }

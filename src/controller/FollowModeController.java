@@ -45,7 +45,7 @@ public class FollowModeController implements MouseListener,MouseMotionListener {
     @Override
     public void mouseDragged(MouseEvent mouseEvent) {
         if (!game.getPlayers()[0].getKnife().isMoving()) {
-            Straight fromKnifeToMouse = new Straight(game.getPlayers()[0].getKnife().getActualPos().clone(), Coord.fromPoint(mouseEvent.getPoint()));
+            Straight fromKnifeToMouse = new Straight(game.getPlayers()[0].getKnife().getPosition().clone(), Coord.fromPoint(mouseEvent.getPoint()));
             int angle = fromKnifeToMouse.angleBetweenTwoStraight(new Straight(new Coord(0, 0), new Coord(1000, 0)));
             game.getPlayers()[0].getKnife().setAngle(angle);
         }
@@ -54,7 +54,7 @@ public class FollowModeController implements MouseListener,MouseMotionListener {
     @Override
     public void mouseMoved(MouseEvent mouseEvent) {
         if (!game.getPlayers()[0].getKnife().isMoving()) {
-            Straight fromKnifeToMouse = new Straight(game.getPlayers()[0].getKnife().getActualPos().clone(), Coord.fromPoint(mouseEvent.getPoint()));
+            Straight fromKnifeToMouse = new Straight(game.getPlayers()[0].getKnife().getPosition().clone(), Coord.fromPoint(mouseEvent.getPoint()));
             int angle = fromKnifeToMouse.angleBetweenTwoStraight(new Straight(new Coord(0, 0), new Coord(1000, 0)));
             game.getPlayers()[0].getKnife().setAngle(angle);
         }

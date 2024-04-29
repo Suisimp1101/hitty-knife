@@ -2,35 +2,26 @@ package src.model;
 
 
 public interface Moveable {
-    void init();  // init neutre
-    void move(); // fait les deux
+    void init();
+
+    void move();
+    void moveRotation();
     
-    int getActualRotation();
-    int getActualPosition();
+    int getAngle();
+    Coord getPosition();
 
-    
-    //centre, question... appele le move, envisage qu'il ne soit pas void
-    // moveAngle + pos ?
-    // idem pour nextangle, le nom doit ressembler
+    void setAngle(int i); // pour le mode follow uniquement
+    void setPosition(Coord coord);
 
-    void reset(); // reverse ?
-    void negateRotation(); // trouver un nom de mp=ême nature
+    void reverse();
+    void reverseRotation();
 
-
-    //void addRotation();
     void stopRotation();
     void startRotation();
-    // idem pour position
+
+    void stopMoving();
+    void startMoving();
+
     boolean isRotating();
-    // idem pour moving
-
-    void setAngle(int i); // mode follow
-// alors il faut un setPos
-// discuter vav de init ?
-
-
-
-    int getRotationSpeed(); // utily=té ??
-    void setRotationSpeed(int i);
-       
+    boolean isMoving();
 }

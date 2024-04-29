@@ -1,7 +1,6 @@
 package src.view;
 
 import java.awt.Color;
-import java.util.ArrayList;
 
 public class BetterColor {
     private Color actualColor;

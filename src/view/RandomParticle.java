@@ -1,14 +1,7 @@
 package src.view;
 
-import java.awt.BasicStroke;
-import java.awt.Color;
 import java.awt.Graphics;
-import java.awt.Graphics2D;
-import java.awt.geom.Arc2D;
-import java.awt.geom.QuadCurve2D;
-
 import src.model.Coord;
-import src.model.GameMode;
 
 public class RandomParticle implements Particle {
     private final int lifeTime;
@@ -16,7 +9,6 @@ public class RandomParticle implements Particle {
     private Coord pos;
     private int size;
     private BetterColor color;
-    private int colored;
 
     public RandomParticle(int life, Coord p, BetterColor c){
         lifeTime=life;
@@ -24,7 +16,6 @@ public class RandomParticle implements Particle {
         pos=p;
         size = 15;
         color = c;
-        colored=0;
     }
 
     @Override

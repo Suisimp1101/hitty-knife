@@ -193,8 +193,8 @@ public class GameState {
     public void update() {
         for(int i = 0; i < actualPlayers.length; i++) {
             //déplace les couteaux (mise à jour des coord)
-            actualPlayers[i].getKnife().addRotation();
-            actualPlayers[i].getKnife().nextPos();
+            actualPlayers[i].getKnife().moveRotation();
+            actualPlayers[i].getKnife().move();
             for(int j = 0; j < ciblesActives.size(); j++) {
                 //vérifie les collisions couteau/cible
                 if(actualPlayers[i].getKnife().collision(ciblesActives.get(j)) && !(ciblesActives.get(j).getTouched())){
@@ -217,7 +217,7 @@ public class GameState {
 
         for(int i = 0; i < ciblesActives.size(); i++) {
             //déplace les cibles
-            ciblesActives.get(i).nextPos();
+            ciblesActives.get(i).move();
         }
         newTargets();
     }
@@ -228,7 +228,7 @@ public class GameState {
      */
     public void partielUpdate(){
         for (Players p : actualPlayers){
-            p.getKnife().addRotation();
+            p.getKnife().moveRotation();
         }
     }
 

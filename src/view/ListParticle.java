@@ -1,6 +1,5 @@
 package src.view;
 
-import java.awt.Color;
 import java.awt.Graphics;
 import java.util.ArrayList;
 import src.model.Coord;

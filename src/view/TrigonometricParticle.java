@@ -1,15 +1,10 @@
 package src.view;
 
-import java.awt.BasicStroke;
-import java.awt.Color;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.Polygon;
-import java.awt.geom.Arc2D;
-import java.awt.geom.QuadCurve2D;
 
 import src.model.Coord;
-import src.model.GameMode;
 
 public class TrigonometricParticle implements Particle {
     private final int lifeTime;
@@ -18,7 +13,6 @@ public class TrigonometricParticle implements Particle {
     private Polygon shape;
     private int size;
     private BetterColor color;
-    private int colored;
     private int randint;
 
     public TrigonometricParticle(int life, Coord p, BetterColor c){
@@ -27,7 +21,6 @@ public class TrigonometricParticle implements Particle {
         pos=p;
         size = 15;
         color = c;
-        colored=0;
         shape = new Polygon();
         randint = (int)(Math.random()*10);
         for (int i=0; i<randint; i++){

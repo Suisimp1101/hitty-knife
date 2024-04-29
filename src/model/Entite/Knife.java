@@ -47,19 +47,19 @@ public class Knife extends AncestorEntity {
         if (game.getGameMode() != GameMode.FOLLOWMODE) {
             this.stopRotation();
         }
-        int x = (int)Math.round( this.getActualPos().getX()+(this.getHitbox().getContenu().getBounds2D().getWidth()/2) );
-        int y = (int)Math.round( this.getActualPos().getY() + (this.getHitbox().getContenu().getBounds2D().getHeight()/2) );
-        Coord pointe=new Coord(getCos(this.actualRotation)+x,getSin(this.actualRotation)+y);
+        int x = (int)Math.round( this.getPosition().getX()+(this.getHitbox().getContenu().getBounds2D().getWidth()/2) );
+        int y = (int)Math.round( this.getPosition().getY() + (this.getHitbox().getContenu().getBounds2D().getHeight()/2) );
+        Coord pointe=new Coord(getCos(this.angle)+x,getSin(this.angle)+y);
         listVectDeplacement = new ArrayList<>();
-        listVectDeplacement.add(new Straight(this.getActualPos(), pointe));
-        initBezier();
+        listVectDeplacement.add(new Straight(this.getPosition(), pointe));
+        init();
     } 
 
     //public static Coord debugPoint = new Coord(0,0); //debug
     @Override
-    public void nextPos() {
-        super.nextPos();
-        hitbox.translate(0, 0, this.actualRotation);
+    public void move() {
+        super.move();
+        hitbox.translate(0, 0, this.angle);
         if (isOut()){
             if (game.getGameMode() == GameMode.COOP){
                 for (Players p:game.getPlayers()){
@@ -84,36 +84,30 @@ public class Knife extends AncestorEntity {
                     listVectDeplacement.add(game.getGameMode().getOriginsVect()[this.getPlayerNumber()].clone());
                 }
                 this.updatePos(game);
-                initBezier();
+                init();
             }
         }
     }
 
     public void knifeCollision(){
-        if (game.getGameMode() == GameMode.SOLO){
+        if (game.getGameMode() != GameMode.FOLLOWMODE) {
+            if (game.getGameMode() == GameMode.SOLO){
+                    this.startRotation();
+                    init();
+            } else {
+                listVectDeplacement = new ArrayList<>();
+                listVectDeplacement.add(game.getGameMode().getOriginsVect()[this.getPlayerNumber()].clone());
+                this.updatePos(game);
                 this.startRotation();
-                initBezier();
-        } else if (game.getGameMode() == GameMode.FOLLOWMODE) {
-            /* VALEUR DE ORIGINSTRAIGHT TEMPORAIRE, A CHANGER DANS LE GAMEMODE */
-            Straight temporaryOriginStraight = new Straight(new Coord((int) Board.tailleEcran.getWidth()/2-LoadImage.couteau.getSprite().getWidth()/2, (int) Board.tailleEcran.getHeight()-LoadImage.couteau.getSprite().getHeight()), new Coord((int) Board.tailleEcran.getWidth()/2-LoadImage.couteau.getSprite().getWidth()/2, (int) Board.tailleEcran.getHeight()-LoadImage.couteau.getSprite().getWidth()));
-            listVectDeplacement = new ArrayList<>();
-            listVectDeplacement.add(temporaryOriginStraight);
-            this.updatePos(game);
-            initBezier();
-        } else {
-            listVectDeplacement = new ArrayList<>();
-            listVectDeplacement.add(game.getGameMode().getOriginsVect()[this.getPlayerNumber()].clone());
-            this.updatePos(game);
-            this.startRotation();
-            initBezier();
+                init();
+            }
         }
-
     }
 
     @Override
     public void updatePos(GameState game){
         super.updatePos(game);
-        actualPos = game.getGameMode().getOriginsVect()[getPlayerNumber()].getOrigine().clone();
+        position = game.getGameMode().getOriginsVect()[getPlayerNumber()].getOrigine().clone();
     }
 
     public Knife clone(Straight strai, int playerNumber, GameState game){
