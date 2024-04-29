@@ -26,41 +26,20 @@ public class ListLevel {
                 line = scan.nextLine().split("_");
                 Level tempLevel = new Level(listLevel.size()+1);
 
-                int initX=(int)(Board.tailleEcran.getWidth()/19.2); int initY=(int) (Board.tailleEcran.getHeight()/10.8); int endX=0; int endY=(int)(2.45); int sizeZone= (int)Board.tailleEcran.getWidth()/Integer.valueOf(line[0]);
+                int initX=(int)(Board.tailleEcran.getWidth()/19.2); 
+                int initY=(int) (Board.tailleEcran.getHeight()/10.8); 
+                int endX=0; int endY=(int)(2.45); 
+                int sizeZone= (int)Board.tailleEcran.getWidth()/Math.max(Integer.valueOf(line[0]),1);
                 
-                switch (Integer.valueOf(line[1])) {
-                    case 0: // no movement
-                        for (int i = 0; i<Integer.valueOf(line[0]); i++){ // target spawn
-                            Coord tempCoord = new Coord(GameState.getRandomNumber(initX, endX), GameState.getRandomNumber(initY, endY));
-                            tempLevel.addTargets(new Target(new Straight(tempCoord.clone(), tempCoord.clone()), LoadImage.cible, Integer.valueOf(line[2]), 0, 1, 0, null));
-                            initX+=sizeZone;
-                            endX+=sizeZone;
-                        }
-                        break;
-                    case 1: // straight movement
-                        for (int i = 0; i<Integer.valueOf(line[0]); i++){ // target spawn
-                            Coord tempCoord = new Coord(GameState.getRandomNumber(initX, endX), GameState.getRandomNumber(initY, endY));
-                            tempLevel.addTargets(new Target(GameState.randomStraight(initX, endX, initY, endY), LoadImage.cible, Integer.valueOf(line[2]), AncestorEntity.straightDeplacement, 1, 0, null));
-                            initX+=sizeZone;
-                            endX+=sizeZone;
-                        }
-                        break;
-                    case 2: // curved movement
-                        for (int i = 0; i<Integer.valueOf(line[0]); i++){ // target spawn
-                            Coord tempCoord = new Coord(GameState.getRandomNumber(initX, endX), GameState.getRandomNumber(initY, endY));
-                            tempLevel.addTargets(new Target(GameState.randomStraight(initX, endX, initY, endY), LoadImage.cible, Integer.valueOf(line[2]), (int)Math.round(Math.random()+1), 1, 0, null));
-                            initX+=sizeZone;
-                            endX+=sizeZone;
-                        }
-                        break;
-                    default:
-                        for (int i = 0; i<Integer.valueOf(line[0]); i++){ // target spawn
-                            Coord tempCoord = new Coord(GameState.getRandomNumber(initX, endX), GameState.getRandomNumber(initY, endY));
-                            tempLevel.addTargets(new Target(new Straight(tempCoord.clone(), tempCoord.clone()), LoadImage.cible, Integer.valueOf(line[2]), 0, 1, 0, null));
-                            initX+=sizeZone;
-                            endX+=sizeZone;
-                        }
-                        break;
+
+                if (line[0].equals("0")){
+                    tempLevel.addBoss();
+                } else {
+                    for (int i=0; i<Integer.valueOf(line[0]); i++){
+                        tempLevel.addRandomTargets(Integer.valueOf(line[1]), Integer.valueOf(line[2]), initX, endX, initY, endY);
+                        initX+=sizeZone;
+                        endX+=sizeZone;
+                    }
                 }
 
                 listLevel.add(tempLevel);
@@ -89,10 +68,6 @@ public class ListLevel {
 
     public boolean levelCleared(){
         return listLevel.get(actualLevel).levelCleared();
-    }
-
-    public void addTargets(Target... c) {
-        listLevel.get(actualLevel).addTargets(c);
     }
 
     public void nextLevel(){

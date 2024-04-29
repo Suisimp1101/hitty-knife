@@ -1,5 +1,7 @@
 package src.model;
+import src.model.Entite.AncestorEntity;
 import src.model.Entite.Target;
+import src.view.LoadImage;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -10,10 +12,6 @@ public class Level {
     // les levels doivent etre exprimés sous forme de fichier
 
     //
-
-
-
-
 
 
     private int levelNum;       //correspond au numero attribué au level
@@ -36,12 +34,26 @@ public class Level {
         this.targets.remove(c);
     }
 
-    public void addTargets(Target... c) {
-        for(int i = 0; i < c.length; i++) {
-            this.targets.add(c[i]);
+    public void addRandomTargets(int typeDeplacement, int vitesse, int initX, int endX, int initY, int endY) {
+        Coord tempCoord = new Coord(GameState.getRandomNumber(initX, endX), GameState.getRandomNumber(initY, endY));
+        switch (typeDeplacement) {
+            case 0 : // no movement
+                targets.add(new Target(new Straight(tempCoord.clone(), tempCoord.clone()), LoadImage.cible, Integer.valueOf(vitesse), 0, 1, 0, null));
+                break;
+            case 1 : // straight movement
+                targets.add(new Target(GameState.randomStraight(initX, endX, initY, endY), LoadImage.cible, Integer.valueOf(vitesse), AncestorEntity.straightDeplacement, 1, 0, null));
+                break;
+            case 2 : //curved movement
+                targets.add(new Target(GameState.randomStraight(initX, endX, initY, endY), LoadImage.cible, Integer.valueOf(vitesse), (int)Math.round(Math.random()+1), 1, 0, null));
+            default:
+                targets.add(new Target(new Straight(tempCoord.clone(), tempCoord.clone()), LoadImage.cible, Integer.valueOf(vitesse), 0, 1, 0, null));
+                break;
         }
     }
 
+    public void addBoss(){
+        targets.add(Target.Boss1.clone());
+    }
     public boolean levelCleared(){
         return this.targets.isEmpty();
     }
