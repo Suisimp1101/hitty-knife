@@ -98,11 +98,6 @@ public class GameState {
         }
         gameMode = mode;
         listLevel = new ListLevel();
-        ciblesActives = new ArrayList<Target>();
-        for (Target t : listLevel.getTargets()){
-            t.setGameState(this);
-            ciblesActives.add(t.clone());
-        }
         actualPlayers = new Players[gameMode.getNbKnife()];
         for (int i=0; i<gameMode.getNbKnife(); i++){
             actualPlayers[i] = new Players(0, 0, mode.getLives());
@@ -142,8 +137,8 @@ public class GameState {
                     default : {k1 = Knife.firstKnife.clone(mode.getOriginsVect()[0].clone(), 0, this);break;}
                 }
                 switch(tmp2){
-                    case 6 : {k2 = Knife.speedyKnife.clone(mode.getOriginsVect()[0].clone(), 1, this);break;}
-                    default : {k2 = Knife.firstKnife.clone(mode.getOriginsVect()[0].clone(), 1, this);break;}
+                    case 6 : {k2 = Knife.speedyKnife.clone(mode.getOriginsVect()[1].clone(), 1, this);break;}
+                    default : {k2 = Knife.firstKnife.clone(mode.getOriginsVect()[1].clone(), 1, this);break;}
                 }
 
                 actualPlayers[0].setKnife(k1);
@@ -159,9 +154,10 @@ public class GameState {
                     default : {k1bis = Knife.firstKnife.clone(mode.getOriginsVect()[0].clone(), 0, this);break;}
                 }
                 switch(tmp2){
-                    case 6 : {k2bis = Knife.speedyKnife.clone(mode.getOriginsVect()[0].clone(), 1, this);break;}
-                    default : {k2bis = Knife.firstKnife.clone(mode.getOriginsVect()[0].clone(), 1, this);break;}
+                    case 6 : {k2bis = Knife.speedyKnife.clone(mode.getOriginsVect()[1].clone(), 1, this);break;}
+                    default : {k2bis = Knife.firstKnife.clone(mode.getOriginsVect()[1].clone(), 1, this);break;}
                 }
+
                 actualPlayers[0].setKnife(k1bis);
                 actualPlayers[1].setKnife(k2bis);
                 Target.initialiseGoldenTarget(this);
@@ -181,6 +177,11 @@ public class GameState {
                 actualPlayers[0].setKnife(kbis);
                 kbis.stopRotation();
                 break;
+        }
+        ciblesActives = new ArrayList<Target>();
+        for (Target t : listLevel.getTargets()){
+            t.setGameState(this);
+            ciblesActives.add(t.clone());
         }
     }
 
