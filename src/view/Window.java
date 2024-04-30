@@ -4,7 +4,7 @@ import javax.swing.JFrame;
 
 public class Window extends JFrame{
     public static String BASE = "src/ressources/";
-    public static String TEXTUREPACK = "PackOriginal/";
+    public static String TEXTUREPACK = "TexturePacks/PackOriginal/";
     public Window(){
         this.setExtendedState(JFrame.MAXIMIZED_BOTH); 
         this.setUndecorated(true);
