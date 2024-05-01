@@ -1,3 +1,6 @@
 *.class
-src/ressources/Data/ScoreDate
+src/ressources/Data/ScoreData
 src/ressources/Data/CurrencyData
+src/ressources/Data/ShopData
+out/
+.idea/
