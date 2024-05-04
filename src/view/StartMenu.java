@@ -19,7 +19,7 @@ public class StartMenu extends JPanel{
     private final ImageIcon exitIcon = new ImageIcon(Window.BASE+Window.TEXTUREPACK+"Buttons/exit.png");
     private final ImageIcon exitSelectedIcon = new ImageIcon(Window.BASE+Window.TEXTUREPACK+"Buttons/selectedExit.png");
     private final ImageIcon soundIcon = new ImageIcon(Window.BASE+Window.TEXTUREPACK+"Buttons/Volume.png");
-    private final ImageIcon soundSelectedIcon = new ImageIcon(Window.BASE+Window.TEXTUREPACK+"Buttons/selectedVolume.png");
+    private final ImageIcon soundSelectedIcon = new ImageIcon(Window.BASE+Window.TEXTUREPACK+"Buttons/SelectedVolume.png");
 
     private final ImageIcon texturePackIcon = new ImageIcon(Window.BASE+Window.TEXTUREPACK+"Buttons/play.png");
     private final ImageIcon texturePackSelectedIcon = new ImageIcon(Window.BASE+Window.TEXTUREPACK+"Buttons/selectedPlay.png");
