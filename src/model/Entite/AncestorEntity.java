@@ -2,7 +2,6 @@ package src.model.Entite;
 
 import java.awt.geom.Rectangle2D;
 import java.util.ArrayList;
-import java.util.Collections;
 
 import src.model.*;
 import src.view.Board;

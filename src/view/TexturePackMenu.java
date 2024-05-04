@@ -1,6 +1,7 @@
 package src.view;
 
 import java.awt.*;
+import java.awt.event.ActionEvent;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.io.IOException;
@@ -13,11 +14,9 @@ import java.util.ArrayList;
 import javax.swing.*;
 
 public class TexturePackMenu extends JPanel {
-
-    private ArrayList<Path> dirList = new ArrayList<>();
     private final JLabel retour = new JLabel("Retour");
+    private JComboBox<Path> change = new JComboBox<>();
     private Font font;
-
 
     public TexturePackMenu () {
         setVisible(true);
@@ -25,7 +24,6 @@ public class TexturePackMenu extends JPanel {
         setLayout(null);
         setPreferredSize(new Dimension(Board.tailleEcran.width, Board.tailleEcran.height));
         dirUpdate();
-        printDirectories();
 
         int width = Board.tailleEcran.width;
         int height = Board.tailleEcran.height;
@@ -59,8 +57,18 @@ public class TexturePackMenu extends JPanel {
             }
         });
 
+        change.addActionListener(
+            (ActionEvent e) ->
+            {
+                setTexturePack((Path)change.getSelectedItem());
+            }
+        );  
+ 
         retour.setBounds((int)(width/38.4), (int)(height/1.16), width/14, (int)(height/10.8));
         add(retour);
+
+        change.setBounds(width / 2, height / 2, 500, 30);
+        add(change);
     }
 
     @Override
@@ -68,29 +76,73 @@ public class TexturePackMenu extends JPanel {
         super.paintComponent(g);
     }
 
+    /**
+     * updates the JComboBox with all the texture packs directories
+     */
     public void dirUpdate() {
-        dirList = new ArrayList<>();
+        change.removeAllItems(); //on vide les éléments contenus dans le comboBox pour rajouter tous les éléments
+        Path dir = Paths.get(Window.BASE+"TexturePacks"); //On garde le chemin relatif du dossier contenant les packs de textures
 
-        Path dir = Paths.get(Window.BASE+"TexturePacks");setVisible(true);
+        ArrayList<Path> dirList = new ArrayList<>(); //on crée une liste qui conserve tous les dossiers sauf le dossier du pack actuellement utilisé
 
         try (DirectoryStream<Path> stream = Files.newDirectoryStream(dir)) {
-            for (Path file : stream) {
-                dirList.add(file);
+            for(Path file : stream) {
+                if (file.toString().contains(getTexturePack(Window.TEXTUREPACK))) {
+                    change.addItem(file); //on ajoute comme premier élément le texture pack actuellement utilisé
+                } else {
+                    dirList.add(file);
+                }
             }
         } catch (IOException e) {
             System.out.println("Problème à la lecture des dossiers de packs de texture (dans TexturePackMenu)");
             System.out.println(e);
         }
-    }
 
-    public void printDirectories() {
-        for(Path dir : dirList) {
-            System.out.println(dir.getFileName());
+        for (Path file : dirList) {
+            //on rajoute ensuite tous les autres dossiers détectés sauvegardés dans la liste
+            change.addItem(file);
         }
     }
 
+    /**
+     * changes the current texture path
+     * @param dir the path to the new texture path
+     */
     public void setTexturePack(Path dir) {
-        Window.TEXTUREPACK = "TexturePacks/" + dir.toString() + "/";
+        Window.TEXTUREPACK = "TexturePacks/" + getTexturePack(dir) + "/";
         //LoadImage.reload(); à définir pour recharger toutes les textures
+    }
+
+    /**
+     * 
+     * @param path path of a texture pack with a String
+     * @return the name of the texture pack
+     */
+    public String getTexturePack(String path) {
+        String texturePack = "";
+        for(int i = path.length()-2; i > -1; i--) {
+            if(path.charAt(i) == '/' || path.charAt(i) == '\\') {
+                break;
+            }
+            texturePack = path.charAt(i) + texturePack;
+        }
+        return texturePack;
+    }
+
+    /**
+     * 
+     * @param p path of a texture pack with a Path object
+     * @return the name of the texture pack
+     */
+    public String getTexturePack(Path p) {
+        String texturePack = "";
+        String path = p.toString();
+        for(int i = path.length()-1; i > -1; i--) {
+            if(path.charAt(i) == '/' || path.charAt(i) == '\\') {
+                break;
+            }
+            texturePack = path.charAt(i) + texturePack;
+        }
+        return texturePack;
     }
 }
