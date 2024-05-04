@@ -6,11 +6,12 @@ import java.awt.geom.AffineTransform;
 import java.awt.image.AffineTransformOp;
 import java.awt.image.BufferedImage;
 import java.io.File;
+import java.io.IOException;
 
 import javax.imageio.ImageIO;
 
 public class LoadImage {
-    private final BufferedImage sprite;
+    private BufferedImage sprite;
     private static final double width = Board.tailleEcran.getWidth();
     private static final double height = Board.tailleEcran.getHeight();
 
@@ -28,6 +29,28 @@ public class LoadImage {
         }
         temp = resize(temp, width, height);
         sprite=temp;
+    }
+
+
+    //Renvoie une image d'un autre dossier
+    public BufferedImage LoadNewImage(String newPath){
+        try {
+            return ImageIO.read(new File(newPath));
+        } catch (IOException e) {
+            System.out.println(e.getMessage());
+            System.out.println("erreur, le chemin "+newPath+" est invalide, impossible de charger l'image, elle sera remplacée par une image erreur");
+            return (erreur.getSprite());
+        }        
+    }
+
+    //Charge la nouvelle image
+    public void reloadImage(String newPath, int width, int height) {
+        BufferedImage newSprite = LoadNewImage(newPath);
+        if (newSprite != null) {
+            this.sprite = resize(newSprite, width, height);
+        } else {
+            System.out.println("erreur, le chemin "+newPath+" est invalide, impossible de charger l'image, elle sera remplacée par une image erreur");
+        }
     }
 
     public BufferedImage getSprite(){
