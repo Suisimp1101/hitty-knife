@@ -26,11 +26,11 @@ public class ListLevel {
                 line = scan.nextLine().split("_");
                 Level tempLevel = new Level(listLevel.size()+1);
 
-                int initX=(int)(Board.tailleEcran.getWidth()/19.2); 
-                int initY=(int) (Board.tailleEcran.getHeight()/10.8); 
-                int endX=0; int endY=(int)(2.45); 
                 int sizeZone= (int)Board.tailleEcran.getWidth()/Math.max(Integer.valueOf(line[0]),1);
-                
+                int initX = 0;
+                int initY= 2; 
+                int endX=initX+sizeZone;
+                int endY=(int)Board.tailleEcran.getHeight()/2;
 
                 if (line[0].equals("0")){
                     tempLevel.addBoss();
