@@ -30,11 +30,14 @@ public class EndMenuVs extends JPanel{
     private JLabel score1Text, score2Text, HighscoreText, winnerText;
     private Font font;
     private String winnerS;
+    private int numWinner;
 
     public EndMenuVs(int width, int height, GameState game, int winner){
         setLayout(null);
         setPreferredSize(new Dimension(width, height));
         setVisible(true);
+
+        numWinner = winner;
 
         if(winner==(-1)){
             winnerS = "Tie";
@@ -172,6 +175,12 @@ public class EndMenuVs extends JPanel{
     @Override
     public void paintComponent(Graphics g){
         super.paintComponent(g);
-        g.drawImage(LoadImage.endMenuVs.getSprite(), 0, 0, null);
+        if(numWinner == 1){
+            g.drawImage(LoadImage.endMenuVs1.getSprite(), 0, 0, null);
+        }else if(numWinner == 2){
+            g.drawImage(LoadImage.endMenuVs2.getSprite(), 0, 0, null);
+        }else{
+            g.drawImage(LoadImage.endMenuCoop.getSprite(), 0, 0, null);
+        }
     }
 }
