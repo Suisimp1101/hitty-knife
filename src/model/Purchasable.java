@@ -1,17 +1,19 @@
 package src.model;
 
+import src.view.Board;
 import src.view.LoadImage;
+import src.view.Window;
 
 public enum Purchasable {
-    TRIGOPARTICLE(100, null, "rectangular particle"), 
-    ROUNDPARTICLE(100, null, "round particle"), 
-    RANDOMPARTICLE(100, null, "random particle"), 
-    RANDOMCOLOR(100, null, "random color"), 
-    REDCOLOR(100, null, "red color"), 
-    BLUECOLOR(100, null, "blue color"), 
-    GREENCOLOR(100, null, "green color"),
-    SPEEDYKNIFE(100, null, "speedyKnife"),
-    DEFAULTKNIFE(0, null, "default knife");
+    TRIGOPARTICLE(100, new LoadImage(Window.BASE+Window.TEXTUREPACK+"Buttons/exit.png", (int)(Board.tailleEcran.getWidth()/16), (int)(Board.tailleEcran.getHeight()/23.48)), "rectangular particle"),
+    ROUNDPARTICLE(100, new LoadImage(Window.BASE+Window.TEXTUREPACK+"Buttons/exit.png", (int)(Board.tailleEcran.getWidth()/16), (int)(Board.tailleEcran.getHeight()/23.48)), "round particle"),
+    RANDOMPARTICLE(100, new LoadImage(Window.BASE+Window.TEXTUREPACK+"Buttons/exit.png", (int)(Board.tailleEcran.getWidth()/16), (int)(Board.tailleEcran.getHeight()/23.48)), "random particle"),
+    RANDOMCOLOR(100, new LoadImage(Window.BASE+Window.TEXTUREPACK+"Buttons/exit.png", (int)(Board.tailleEcran.getWidth()/16), (int)(Board.tailleEcran.getHeight()/23.48)), "random color"),
+    REDCOLOR(100, new LoadImage(Window.BASE+Window.TEXTUREPACK+"Buttons/exit.png", (int)(Board.tailleEcran.getWidth()/16), (int)(Board.tailleEcran.getHeight()/23.48)), "red color"),
+    BLUECOLOR(100, new LoadImage(Window.BASE+Window.TEXTUREPACK+"Buttons/exit.png", (int)(Board.tailleEcran.getWidth()/16), (int)(Board.tailleEcran.getHeight()/23.48)), "blue color"),
+    GREENCOLOR(100, new LoadImage(Window.BASE+Window.TEXTUREPACK+"Buttons/exit.png", (int)(Board.tailleEcran.getWidth()/16), (int)(Board.tailleEcran.getHeight()/23.48)), "green color"),
+    SPEEDYKNIFE(100, new LoadImage(Window.BASE+Window.TEXTUREPACK+"Buttons/exit.png", (int)(Board.tailleEcran.getWidth()/16), (int)(Board.tailleEcran.getHeight()/23.48)), "speedyKnife"),
+    DEFAULTKNIFE(0, new LoadImage(Window.BASE+Window.TEXTUREPACK+"Buttons/exit.png", (int)(Board.tailleEcran.getWidth()/16), (int)(Board.tailleEcran.getHeight()/23.48)), "default knife");
 
     private int price;
     private LoadImage purchasableImage;

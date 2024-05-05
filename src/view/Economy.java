@@ -1,89 +1,45 @@
 package src.view;
 
 import src.model.GameState;
+import src.model.Purchasable;
 
 import java.io.*;
 import java.util.Scanner;
 
 public class Economy {
-    public static boolean shopAction(int ind, int cur){
-        int count = 0;
-        try{
-            Scanner scanData = new Scanner(new File(Window.BASE+"Data/ShopData"));
-            while (scanData.hasNextLine()) {
-                count++;
-                scanData.nextLine();
-            }
-            scanData.close();
-        } catch (Exception e){
-            System.out.println(e.getMessage());
-        }
-        int[] purchases = new int[count];
-        try{
-            Scanner scanData = new Scanner(new File(Window.BASE+"Data/ShopData"));
-            for(int i=0;i<count;i++){
-                purchases[i] = Integer.valueOf(scanData.nextLine().split(":")[1]);
-            }
-            scanData.close();
-        } catch (Exception e){
-            System.out.println(e.getMessage());
-        }
+    public static boolean shopAction(int ind, int cur, int[] availableList, Purchasable[] products,int choosingPlayer){
         boolean success = true;
-        if(purchases[ind]==1 && ind>4){
-            Economy.equip(ind,purchases);
+        if(availableList[ind+6]==1){
+            Economy.equip(ind,availableList,products,choosingPlayer);
         }
-        else{success = Economy.buy(ind,cur,purchases);}
+        else{success = Economy.buy(ind,cur,availableList,products,choosingPlayer);}
         return success;
     }
-    private static boolean buy(int ind, int cur, int[] purchases) {
-        switch(ind){
-            case 6 : {
-                if(cur >= 4000){GameState.updateCurrency(-4000);purchases[ind]++;equip(ind,purchases);}
-                else{
-                    //Erreur
-                    return false;
-                }
-                break;
-            }
-            //Add cases for each buyable object
-            default : { //Améliorations
-                if(cur >= 1000*(purchases[ind]+1) && purchases[ind]<5){GameState.updateCurrency(-1000*(purchases[ind]+1));purchases[ind]++;}
-                else{
-                    //Erreur
-                    return false;
-                }
-                break;
-            }
-        }
-        try{
-            (new File(Window.BASE+"Data/ShopData")).createNewFile();
-            PrintWriter writerDataShop = new PrintWriter(Window.BASE+"Data/ShopData");
-            writerDataShop.println("CURRENT1:"+purchases[0]);
-            writerDataShop.println("CURRENT2:"+purchases[0]);
-            writerDataShop.println("TARGETSIZE:"+purchases[2]);
-            writerDataShop.println("KNIFESIZE:"+purchases[3]);
-            writerDataShop.println("MONEYGAIN:"+purchases[4]);
-            writerDataShop.println("FIRSTKNIFE:"+purchases[5]);
-            writerDataShop.println("SPEEDYKNIFE:"+purchases[6]);
-            writerDataShop.close();
-        } catch (Exception error){
-            System.out.println(error.getMessage());
-        }
+    private static boolean buy(int ind, int cur,int[] availableList, Purchasable[] products,int choosingPlayer) {
+        if(cur >= products[ind].getPrice()) {
+            GameState.updateCurrency(-products[ind].getPrice());
+            availableList[ind] = 1;
+            equip(ind, availableList, products,choosingPlayer);
+        }else{return false;}
         return true;
     }
 
-    private static void equip(int ind, int[] purchases){
-        purchases[0] = ind;
+    private static void equip(int ind, int[] availableList,Purchasable[] products,int choosingPlayer){
+        if(ind<=2){availableList[2+choosingPlayer]=ind;}
+        else{if(ind<=6){availableList[4+choosingPlayer]=ind;}
+        else{availableList[choosingPlayer]=ind;}}
         try{
             (new File(Window.BASE+"Data/ShopData")).createNewFile();
             PrintWriter writerDataShop = new PrintWriter(Window.BASE+"Data/ShopData");
-            writerDataShop.println("CURRENT1:"+purchases[0]);
-            writerDataShop.println("CURRENT2:"+purchases[0]);
-            writerDataShop.println("TARGETSIZE:"+purchases[2]);
-            writerDataShop.println("KNIFESIZE:"+purchases[3]);
-            writerDataShop.println("MONEYGAIN:"+purchases[4]);
-            writerDataShop.println("FIRSTKNIFE:"+purchases[5]);
-            writerDataShop.println("SPEEDYKNIFE:"+purchases[6]);
+            writerDataShop.println("CURRENTKNIFE1:" + availableList[0]);
+            writerDataShop.println("CURRENTKNIFE2:" + availableList[1]);
+            writerDataShop.println("CURRENTPARTICLE1:" + availableList[2]);
+            writerDataShop.println("CURRENTPARTICLE2:" + availableList[3]);
+            writerDataShop.println("CURRENTCOLOR1:" + availableList[4]);
+            writerDataShop.println("CURRENTCOLOR2:" + availableList[5]);
+            for(int i = 6 ; i<availableList.length;i++){
+                writerDataShop.println(products[i-6].getName()+":" + availableList[i]);
+            }
             writerDataShop.close();
         } catch (Exception error){
             System.out.println(error.getMessage());
