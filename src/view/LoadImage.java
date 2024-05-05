@@ -118,7 +118,8 @@ public class LoadImage {
     public static LoadImage selectedExitButton = new LoadImage("Buttons/selectedExit.png", (int)(screenWidth/12.97), (int)(screenHeight/23.48));
     public static LoadImage endMenuSolo = new LoadImage("Image/endscreenSolo.jpg", (int)(screenWidth),  (int)(screenHeight));               //image de fond de l'écran de fin du mode Solo
     public static LoadImage endMenuCoop = new LoadImage("Image/endscreenCoop.png", (int)(screenWidth),  (int)(screenHeight));               //image de fond de l'écran de fin du mode Coop
-    public static LoadImage endMenuVs = new LoadImage("Image/endscreenVS.png", (int)(screenWidth),  (int)(screenHeight));                   //image de fond de l'écran de fin du mode Versus
+    public static LoadImage endMenuVs1 = new LoadImage("Image/endscreenVS1.png", (int)(screenWidth),  (int)(screenHeight));                   //image de fond de l'écran de fin du mode Versus
+    public static LoadImage endMenuVs2 = new LoadImage("Image/endscreenVS2.png", (int)(screenWidth),  (int)(screenHeight)); 
     public static LoadImage endMenuFollow = new LoadImage("Image/endscreenFollow.png", (int)(screenWidth),  (int)(screenHeight));           //image de fond de l'écran de fin du mode Follow
     public static LoadImage menuSelection = new LoadImage("Image/MenuSelection.png", (int)(screenWidth), (int)(screenHeight));
 }
