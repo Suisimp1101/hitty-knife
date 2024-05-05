@@ -2,6 +2,7 @@ package src.model.Entite;
 
 import java.awt.geom.Rectangle2D;
 import java.util.ArrayList;
+import java.util.List;
 
 import src.model.*;
 import src.view.Board;
@@ -9,9 +10,8 @@ import src.view.LoadImage;
 
 
 public abstract class AncestorEntity implements Moveable {
-    //protected Straight vectDeplacement;
-    protected ArrayList<Straight> listVectDeplacement;
-    protected  ArrayList<Straight> originalListVectDeplacement;
+    protected List<Straight> listVectDeplacement;
+    protected List<Straight> originalListVectDeplacement;
     protected boolean touched = false; //Invulnérabilité
     protected LoadImage imgChar;
     protected int deplacementSpeed;
@@ -132,7 +132,11 @@ public abstract class AncestorEntity implements Moveable {
         position = coord;
     }
 
-    public boolean objectifAtteint(){
+    /**
+     * 
+     * @return boolean wether the entity arrived to its destination
+     */
+    public boolean hasArrived() {
         if(listVectDeplacement.isEmpty()) {
             return false;
         }
@@ -158,6 +162,10 @@ public abstract class AncestorEntity implements Moveable {
         return direction;
     }
 
+
+    /**
+     * reverses the path of the entity
+     */
     public void reverse() {
         Straight.reverseList(originalListVectDeplacement);
         listVectDeplacement = new ArrayList<>(originalListVectDeplacement);
@@ -205,8 +213,9 @@ public abstract class AncestorEntity implements Moveable {
         angle = Math.floorMod(a, 360);
     } 
 
-    /*
-     * return true if all the image of the entity is out of the bounds of the screen
+    /**
+     * 
+     * @return true if all the image of the entity is out of the bounds of the screen
      */
     public boolean isOut(){
         Rectangle2D bordure = this.hitbox.getContenu().getBounds2D();
@@ -239,6 +248,12 @@ public abstract class AncestorEntity implements Moveable {
         return Math.sqrt(Math.pow((b.getX() - a.getX()), 2) + Math.pow((b.getY() - a.getY()), 2));
     }
 
+    /**
+     * initialize the ArrayList direction which will contain all the points through which the entity will go.
+     * We calculate these points thanks to the formula of Bezier.
+     * Each time an entity moves we remove the point from direction
+     * originDirection contains all the points without removing any point
+     */
     public void init() {
         if (listVectDeplacement != null && deplacementSpeed > 0) {
             Straight vectDeplacement = listVectDeplacement.get(0);
@@ -284,9 +299,12 @@ public abstract class AncestorEntity implements Moveable {
         }
     }
 
+    /**
+     * moves the entity
+     */
     public void move() {
         if (direction != null) {
-            if (objectifAtteint() || direction.isEmpty()) {
+            if (hasArrived() || direction.isEmpty()) {
                 listVectDeplacement.remove(0);
                 if (listVectDeplacement.isEmpty()) {
                     if (typeDeplacement == upperCurvedDeplacement) {
@@ -309,6 +327,11 @@ public abstract class AncestorEntity implements Moveable {
         }
     }
 
+    /**
+     * 
+     * @param d any entity
+     * @return true if d and the current object has collided
+     */
     public boolean collision(AncestorEntity d){
         return(this.getHitbox().getContenu().intersects(d.getHitbox().getContenu().getBounds2D()));
     }

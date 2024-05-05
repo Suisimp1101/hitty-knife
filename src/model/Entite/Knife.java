@@ -43,6 +43,10 @@ public class Knife extends AncestorEntity {
         return (int) Math.round(Math.sin(a)*10000);
     }
 
+
+    /**
+     * launches the knife in a straight direction 
+     */
     public void launchKnife(){
         if (game.getGameMode() != GameMode.FOLLOWMODE) {
             this.stopRotation();
@@ -56,6 +60,10 @@ public class Knife extends AncestorEntity {
     } 
 
     //public static Coord debugPoint = new Coord(0,0); //debug
+
+    /**
+     * 
+     */
     @Override
     public void move() {
         super.move();
@@ -89,6 +97,9 @@ public class Knife extends AncestorEntity {
         }
     }
 
+    /**
+     * 
+     */
     public void knifeCollision(){
         if (game.getGameMode() != GameMode.FOLLOWMODE) {
             if (game.getGameMode() == GameMode.SOLO){

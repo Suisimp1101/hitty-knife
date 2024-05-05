@@ -105,12 +105,12 @@ public class TexturePackMenu extends JPanel {
     }
 
     /**
-     * changes the current texture path
+     * changes the current texture path and reloads all the images
      * @param dir the path to the new texture path
      */
     public void setTexturePack(Path dir) {
         Window.TEXTUREPACK = "TexturePacks/" + getTexturePack(dir) + "/";
-        //LoadImage.reload(); à définir pour recharger toutes les textures
+        LoadImage.reloadAll();
     }
 
     /**
