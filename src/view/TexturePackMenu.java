@@ -54,7 +54,45 @@ public class TexturePackMenu extends JPanel {
         }
     }
 
+    /**
+     * changes the current texture path and reloads all the images
+     * @param dir the path to the new texture path
+     */
     public void setTexturePack(Path dir) {
-        Window.TEXTUREPACK = dir.toString();
+        Window.TEXTUREPACK = "TexturePacks/" + getTexturePack(dir) + "/";
+        LoadImage.reloadAll();
+    }
+
+    /**
+     * 
+     * @param path path of a texture pack with a String
+     * @return the name of the texture pack
+     */
+    public String getTexturePack(String path) {
+        String texturePack = "";
+        for(int i = path.length()-2; i > -1; i--) {
+            if(path.charAt(i) == '/' || path.charAt(i) == '\\') {
+                break;
+            }
+            texturePack = path.charAt(i) + texturePack;
+        }
+        return texturePack;
+    }
+
+    /**
+     * 
+     * @param p path of a texture pack with a Path object
+     * @return the name of the texture pack
+     */
+    public String getTexturePack(Path p) {
+        String texturePack = "";
+        String path = p.toString();
+        for(int i = path.length()-1; i > -1; i--) {
+            if(path.charAt(i) == '/' || path.charAt(i) == '\\') {
+                break;
+            }
+            texturePack = path.charAt(i) + texturePack;
+        }
+        return texturePack;
     }
 }

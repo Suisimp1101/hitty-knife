@@ -2,6 +2,7 @@ package src.model;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.List;
 
 
 /*
@@ -62,7 +63,7 @@ public class Straight {
         return (int) Math.round(Math.acos((x1 * y1 + x2 * y2) / (distanceA * distanceB)) * (180/Math.PI));
     }
 
-    public static void reverseList(ArrayList<Straight> l) {
+    public static void reverseList(List<Straight> l) {
         for(int i = 0; i < l.size(); i++) {
             l.set(i, l.get(i).getVecteurInverse());
         }
