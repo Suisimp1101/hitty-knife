@@ -12,13 +12,13 @@ import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import java.awt.event.MouseListener;
 import java.awt.event.MouseMotionListener;
-
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
 
 import java.util.Timer;
 import java.util.TimerTask;
 
+import src.model.Players;
 import src.controller.FollowModeController;
 import src.controller.SoloController;
 import src.controller.TwoPlayerController;
@@ -273,7 +273,7 @@ public class Board extends JPanel{
         int y = k.getPosition().getY() + k.getImgChar().getSprite().getHeight()/2;
         Coord coordParticle = new Coord(x-cos, y-sin);
         if (!k.isRotating()){
-            particle.addParticle(coordParticle);
+            particle.addParticle(coordParticle, k.getOwner());
             particle.draw(g);
         } else {
             particle.update();

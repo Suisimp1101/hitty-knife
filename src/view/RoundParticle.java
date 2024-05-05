@@ -26,9 +26,14 @@ public class RoundParticle implements Particle{
     @Override
     public void update(){
         age--;
-        if (age%5 == 0){
+        if (age%5 == 0 && size>0){
             size--;
         }
+    }
+
+    @Override
+    public RoundParticle clone(Coord position, BetterColor col){
+        return new RoundParticle(lifeTime, position, col);
     }
 
     @Override

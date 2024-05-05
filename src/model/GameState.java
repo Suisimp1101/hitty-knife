@@ -10,8 +10,10 @@ import java.io.PrintWriter;
 
 import src.model.Entite.Target;
 import src.model.Entite.Knife;
+import src.view.BetterColor;
 import src.view.Board;
 import src.view.LoadImage;
+import src.view.TrigonometricParticle;
 import src.view.Window;
 
 public class GameState {
@@ -182,6 +184,11 @@ public class GameState {
         for (Target t : listLevel.getTargets()){
             t.setGameState(this);
             ciblesActives.add(t.clone());
+        }
+
+        for (Players p : actualPlayers){
+            p.setColor(new BetterColor(true, null));
+            p.setParticle(new TrigonometricParticle(100, p.getKnife().getPosition(), null));
         }
     }
 

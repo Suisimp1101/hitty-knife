@@ -2,7 +2,11 @@ package src.view;
 
 import java.awt.Graphics;
 import java.util.ArrayList;
+
+import javax.swing.text.PlainDocument;
+
 import src.model.Coord;
+import src.model.Players;
 
 public class ListParticle {
     public static int red = 255;
@@ -17,9 +21,10 @@ public class ListParticle {
     }
 
 
-    public void addParticle(Coord pos){
+    public void addParticle(Coord pos, Players p){
         pos = pos.clone();
-        streak.add(new TrigonometricParticle(lifeParticles, pos.clone(), new BetterColor(true, null)));
+        streak.add(p.getParticle().clone(pos, p.getColor().update()));
+            //new TrigonometricParticle(lifeParticles, pos.clone(), new BetterColor(true, null)));
     }
 
     public void update(){

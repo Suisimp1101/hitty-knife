@@ -1,6 +1,8 @@
 package src.model;
 
 import src.model.Entite.Knife;
+import src.view.BetterColor;
+import src.view.Particle;
 
 public class Players {
     private int score;
@@ -9,6 +11,8 @@ public class Players {
     private Knife knife;
     private int playerNumber;
     private int currency;
+    private Particle particle;
+    private BetterColor color;
 
 
     public Players(int score, int combo, int lives){
@@ -17,6 +21,19 @@ public class Players {
         this.lives=lives;
     }
 
+
+    public BetterColor getColor(){
+        return color;
+    }
+    public void setColor(BetterColor c){
+        color = c;
+    }
+    public Particle getParticle(){
+        return particle;
+    }
+    public void setParticle(Particle p){
+        particle = p;
+    }
     public int getScore() {
         return score;
     }

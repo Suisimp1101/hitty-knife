@@ -35,7 +35,7 @@ public class TrigonometricParticle implements Particle {
     @Override
     public void update(){
         age--;
-        if (age%5 == 0){
+        if (age%5 == 0 && size>0){
             size--;
         }
         shape.reset();
@@ -43,6 +43,11 @@ public class TrigonometricParticle implements Particle {
             shape.addPoint(pos.getX() + (int) Math.round(Math.cos(i*(2* Math.PI / randint)))*size, pos.getY() + (int) Math.round(Math.sin(i*(2* Math.PI / randint))*size));
         }
         //pos.translate((int)Math.round(Math.random()*6) - 3, (int)Math.round(Math.random()*6) - 3);
+    }
+
+    @Override
+    public TrigonometricParticle clone(Coord position, BetterColor col){
+        return new TrigonometricParticle(lifeTime, position, col);
     }
 
     @Override 
