@@ -8,7 +8,7 @@ public class RoundParticle implements Particle{
     private int age;
     private Coord pos;
     private int size;
-    private BetterColor color;
+    private BetterColor color;    
 
     public RoundParticle(int life, Coord p, BetterColor c){
         lifeTime=life;
@@ -37,4 +37,5 @@ public class RoundParticle implements Particle{
         g.fillOval(pos.getX()-size/2, pos.getY()-(size+5)/2, size, size+5);
         update();
     }
+
 }

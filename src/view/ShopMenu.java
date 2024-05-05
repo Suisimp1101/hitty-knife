@@ -18,6 +18,7 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
 
+
 public class ShopMenu extends JPanel {
     private JLabel retour,targetsize,knifesize,moneygain,firstknife,speedyknife,shopText;
 

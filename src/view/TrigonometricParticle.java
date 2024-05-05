@@ -3,7 +3,6 @@ package src.view;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.Polygon;
-
 import src.model.Coord;
 
 public class TrigonometricParticle implements Particle {
@@ -53,5 +52,4 @@ public class TrigonometricParticle implements Particle {
         //g.fillOval(pos.getX()-size/2, pos.getY()-(size+5)/2, size, size+5);        
         update();
     }
-    
 }
