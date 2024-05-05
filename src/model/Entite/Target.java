@@ -117,7 +117,7 @@ public class Target extends AncestorEntity {
     public Target clone(){
         return new Target (new ArrayList<>(listVectDeplacement), this.imgChar, this.deplacementSpeed, this.typeDeplacement, this.basePv, getPlayerNumber(), getGameState());
     }
-    
+
     public static Target defaultTarget = new Target(new Straight(new Coord((int)Board.tailleEcran.getWidth(),0), new Coord(0,0)), LoadImage.cible, 1, straightDeplacement, 1, 0, null);
     public static Target blueTarget = new Target(new Straight(new Coord((int)Board.tailleEcran.getWidth(),0), new Coord(0,0)), LoadImage.blueTarget, 1, straightDeplacement, 1, 1, null); //cible pour le second joueur
     public static Target goldTarget = new Target(new Straight(new Coord((int)Board.tailleEcran.getWidth(),0), new Coord(0,0)), LoadImage.goldenTarget, 1, straightDeplacement, 1, -1, null); //cible pour les deux joueurs
