@@ -388,10 +388,8 @@ public class GameState {
     }
     
 
-    /*
-     * returns true and set the max score of player's if a player has no more lives.
-     * 
-     * @return true if a player has no more lives.
+    /**
+     * @return true and sets the max score of player's if a player has no more lives.
      */
     public boolean getFinished(){
         for (Players p:actualPlayers){
@@ -399,9 +397,50 @@ public class GameState {
                 return false;
             }
         }
-        
-        for (Players p:actualPlayers){
-            if (p.getScore() > maxScore){
+        if (gameMode != GameMode.COOP) {
+            for (Players p:actualPlayers){
+                if (p.getScore() > maxScore){
+                    try {
+                        Scanner scanData = new Scanner(new File(Window.BASE+"Data/ScoreData"));
+                        int[] tabScoreMax = {Integer.valueOf(scanData.nextLine().split(":")[1]), Integer.valueOf(scanData.nextLine().split(":")[1]), Integer.valueOf(scanData.nextLine().split(":")[1]), Integer.valueOf(scanData.nextLine().split(":")[1])};
+                        scanData.close();
+                        PrintWriter writerDataScore = new PrintWriter(Window.BASE+"Data/ScoreData");
+                        for (int i = 0; i<tabScoreMax.length; i++){
+                            if (GameMode.values()[i]==gameMode){
+                                writerDataScore.println(gameMode+":"+p.getScore());
+                            } else {
+                                writerDataScore.println(GameMode.values()[i] + ":" + tabScoreMax[i]);
+                            }
+                        }
+                        writerDataScore.close();
+                        maxScore = p.getScore();
+                    } catch (NoSuchElementException|FileNotFoundException e){
+                        try{
+                            (new File(Window.BASE+"Data/ScoreData")).createNewFile();
+                            PrintWriter writerDataScore = new PrintWriter(Window.BASE+"Data/ScoreData");
+                            for (GameMode g:GameMode.values()){
+                                if (g==gameMode){
+                                    writerDataScore.println(gameMode+":"+p.getScore());
+                                } else {
+                                    writerDataScore.println(g + ":" + 0);
+                                }
+                            }
+                            writerDataScore.close();
+                        } catch (Exception error){
+                            System.out.println(e.getMessage());
+                        } 
+                    } catch (Exception e){
+                        System.out.println(e.getMessage());
+                        System.out.println("fichier de sauvegarde non trouvé");
+                    }
+                }
+            }
+        } else {
+            int n = 0;
+            for(Players p : actualPlayers) {
+                n += p.getScore();
+            }
+            if (n > maxScore) {
                 try {
                     Scanner scanData = new Scanner(new File(Window.BASE+"Data/ScoreData"));
                     int[] tabScoreMax = {Integer.valueOf(scanData.nextLine().split(":")[1]), Integer.valueOf(scanData.nextLine().split(":")[1]), Integer.valueOf(scanData.nextLine().split(":")[1]), Integer.valueOf(scanData.nextLine().split(":")[1])};
@@ -409,20 +448,20 @@ public class GameState {
                     PrintWriter writerDataScore = new PrintWriter(Window.BASE+"Data/ScoreData");
                     for (int i = 0; i<tabScoreMax.length; i++){
                         if (GameMode.values()[i]==gameMode){
-                            writerDataScore.println(gameMode+":"+p.getScore());
+                            writerDataScore.println(gameMode+":"+n);
                         } else {
                             writerDataScore.println(GameMode.values()[i] + ":" + tabScoreMax[i]);
                         }
                     }
                     writerDataScore.close();
-                    maxScore = p.getScore();
+                    maxScore = n;
                 } catch (NoSuchElementException|FileNotFoundException e){
                     try{
                         (new File(Window.BASE+"Data/ScoreData")).createNewFile();
                         PrintWriter writerDataScore = new PrintWriter(Window.BASE+"Data/ScoreData");
                         for (GameMode g:GameMode.values()){
                             if (g==gameMode){
-                                writerDataScore.println(gameMode+":"+p.getScore());
+                                writerDataScore.println(gameMode+":"+n);
                             } else {
                                 writerDataScore.println(g + ":" + 0);
                             }

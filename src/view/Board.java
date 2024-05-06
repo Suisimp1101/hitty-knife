@@ -253,7 +253,8 @@ public class Board extends JPanel{
      * fonction s'occupant de draw le couteau 
      */
     public void drawCut(Graphics g){
-        for(Players p : game.getPlayers()) {
+        for(int i = 0; i < game.getPlayers().length; i++) {
+            Players p = game.getPlayers()[i];
             Knife c = p.getKnife();
             g.setColor(Color.BLACK);
             //((Graphics2D)g).draw(c.getHitbox().getContenu());
@@ -308,7 +309,8 @@ public class Board extends JPanel{
 
 
     public void drawTargets(Graphics g) {
-        for(Target c : game.getCiblesActives()) {
+        for(int i = 0; i < game.getCiblesActives().size(); i++){
+            Target c = game.getCiblesActives().get(i);
             //((Graphics2D)g).draw(c.getHitbox().getContenu());
 
             g.drawImage(c.getImgChar().getSprite(), c.getPosition().getX(), c.getPosition().getY(), null);

@@ -81,7 +81,6 @@ public class Knife extends AncestorEntity {
 
             if(owner.getLives()>0){
                 if (getGameState().getGameMode() == GameMode.FOLLOWMODE) {
-                    /* VALEUR DE ORIGINSTRAIGHT TEMPORAIRE, A CHANGER DANS LE GAMEMODE */
                     Straight temporaryOriginStraight = new Straight(new Coord((int) Board.tailleEcran.getWidth()/2-LoadImage.couteau.getSprite().getWidth()/2, (int) Board.tailleEcran.getHeight()-LoadImage.couteau.getSprite().getHeight()), new Coord((int) Board.tailleEcran.getWidth()/2-LoadImage.couteau.getSprite().getWidth()/2, (int) Board.tailleEcran.getHeight()-LoadImage.couteau.getSprite().getWidth()));
                     listVectDeplacement = new ArrayList<>();
                     listVectDeplacement.add(temporaryOriginStraight);
@@ -93,6 +92,9 @@ public class Knife extends AncestorEntity {
                 }
                 this.updatePos(game);
                 init();
+            } else {
+                setPosition(new Coord(-1000, -1000));
+                stopMoving();
             }
         }
     }
@@ -122,11 +124,11 @@ public class Knife extends AncestorEntity {
     }
 
     public Knife clone(Straight strai, int playerNumber, GameState game){
-        return new Knife(strai, (playerNumber == 0 ? LoadImage.blueKnife : LoadImage.redKnife), this.rotationSpeed, deplacementSpeed, playerNumber, game);
+        return new Knife(strai, (playerNumber == 1 ? LoadImage.blueKnife : LoadImage.redKnife), this.rotationSpeed, deplacementSpeed, playerNumber, game);
     }
 
     public Knife clone(ArrayList<Straight> strai, int playerNumber, GameState game){
-        return new Knife(strai, (playerNumber == 0 ? LoadImage.blueKnife : LoadImage.redKnife), this.rotationSpeed, deplacementSpeed, playerNumber, game);
+        return new Knife(strai, (playerNumber == 1 ? LoadImage.blueKnife : LoadImage.redKnife), this.rotationSpeed, deplacementSpeed, playerNumber, game);
     }
 
     public static Knife firstKnife = new Knife(new Straight(new Coord(0, 0), new Coord(0, 0)), LoadImage.couteau, 2, 2, 0, null);
