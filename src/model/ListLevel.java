@@ -24,6 +24,8 @@ public class ListLevel {
             scan.nextLine(); // do not delete, it allows you to ignore the first line of explanation of the Level file
             int indice = 0;
             String[] line; // list containing information on the number of targets(pos 0), their movement type (pos 1) and movement speed (pos 2)
+            testInitX.clear();
+            testEndX.clear();
 
             while(scan.hasNextLine()){
                 line = scan.nextLine().split("_");
