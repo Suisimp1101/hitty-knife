@@ -6,6 +6,7 @@ import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.Image;
+import java.awt.List;
 import java.awt.Toolkit;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
@@ -16,6 +17,7 @@ import java.awt.event.MouseMotionListener;
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
 
+import java.util.ArrayList;
 import java.util.Timer;
 import java.util.TimerTask;
 
@@ -23,6 +25,7 @@ import src.controller.FollowModeController;
 import src.controller.SoloController;
 import src.controller.TwoPlayerController;
 import src.model.GameState;
+import src.model.ListLevel;
 import src.model.Players;
 import src.model.Coord;
 import src.model.GameMode;
@@ -237,7 +240,7 @@ public class Board extends JPanel{
         HUD(g);
         animationDestruction(g);
         drawControls(g);
-
+        drawTest(g);
         //g.drawOval(AncestorEntity.debugPoint.getX()-10, AncestorEntity.debugPoint.getY()-10, 20, 20); //debug Bezier
 
         if (paused) {
@@ -280,6 +283,19 @@ public class Board extends JPanel{
             particle.update();
         }
         
+    }
+
+    public void drawTest(Graphics g){
+        int y = 50;
+        for (int i=0; i<ListLevel.testInitX.size(); i++){
+            y+=20;
+            g.drawLine(ListLevel.testInitX.get(i), 0, ListLevel.testInitX.get(i), 10000);
+            g.drawString(""+i, ListLevel.testInitX.get(i), y);
+            g.setColor(Color.red);
+            g.drawLine(ListLevel.testEndX.get(i), 0, ListLevel.testEndX.get(i),10000);
+            g.drawString(""+i, ListLevel.testEndX.get(i), y);
+            g.setColor(Color.black);
+        }
     }
 
     
