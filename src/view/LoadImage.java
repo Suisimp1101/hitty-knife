@@ -102,6 +102,7 @@ public class LoadImage {
     public static LoadImage cible = new LoadImage("Image/Target.png", (int)(screenWidth/15.36), (int)(screenHeight/8.64));
     public static LoadImage blueTarget = new LoadImage("Image/BlueTarget.png", (int)(screenWidth/15.36), (int)(screenHeight/8.64));
     public static LoadImage goldenTarget = new LoadImage("Image/GoldenTarget.png", (int)(screenWidth/15.36), (int)(screenHeight/8.64));
+    public static LoadImage defaultBackground = new LoadImage("Image/DefaultBackground.png", (int)screenWidth, (int)screenHeight);
     public static LoadImage background1 = new LoadImage("Image/background2.png", (int)(screenWidth), (int)(screenHeight));
     public static LoadImage menuPrincipal = new LoadImage("Image/menu_principal.png", (int)(screenWidth), (int)(screenHeight));
     public static LoadImage soloButton = new LoadImage("Buttons/SoloButton.png", (int)(screenWidth/5.49), (int)(screenHeight/4.32));

@@ -267,7 +267,7 @@ public class ShopMenu extends JPanel {
     @Override
     public void paintComponent(Graphics g) {
         super.paintComponent(g);
-        setBackground(new Color(22, 34, 201));
+        g.drawImage(LoadImage.defaultBackground.getSprite(), 0, 0, null);
         drawShop(g);
     }
 
