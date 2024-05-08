@@ -31,11 +31,14 @@ public class ShopMenu extends JPanel {
     private int[] availableList = new int[products.length+6];
     int choosingPlayer = 0;
     private String textPlace1name = products[index].getName();
-    private String textPlace1 = (availableList[index+6]==0)?String.valueOf(products[index].getPrice()):(((availableList[0]==index+6||availableList[2]==index+6||availableList[4]==index+6)?"Joueur1|":"Disponible|")+((availableList[1]==index+6||availableList[3]==index+6||availableList[5]==index+6)?"Joueur2":"Disponible"));
+    private String textPlace11 = (availableList[index+6]==0)?products[index].getPrice()+"$":((availableList[0]==index+6||availableList[2]==index+6||availableList[4]==index+6)?"Joueur 1: équipé":"Joueur 1: disponible");
+    private String textPlace12 = (availableList[index+6]==0)?"":((availableList[1]==index+6||availableList[3]==index+6||availableList[5]==index+6)?"Joueur 2: équipe":"Joueur 2: disponible");
     private String textPlace2name = products[(index+1)% products.length].getName();
-    private String textPlace2 = (availableList[(index+1)% products.length+6]==0)?String.valueOf(products[(index+1)% products.length].getPrice()):(((availableList[0]==(index+1)% products.length+6||availableList[2]==(index+1)% products.length+6||availableList[4]==(index+1)% products.length+6)?"Joueur1|":"Disponible|")+((availableList[1]==(index+1)%products.length+6||availableList[3]==(index+1)% products.length+6||availableList[5]==(index+1)% products.length+6)?"Joueur2":"Disponible"));
+    private String textPlace21 = (availableList[(index+1)% products.length+6]==0)?products[(index+1)% products.length].getPrice()+"$":((availableList[0]==(index+1)% products.length+6||availableList[2]==(index+1)% products.length+6||availableList[4]==(index+1)% products.length+6)?"Joueur 1: équipé":"Joueur 1: disponible");
+    private String textPlace22 = (availableList[(index+1)% products.length+6]==0)?"":((availableList[1]==(index+1)%products.length+6||availableList[3]==(index+1)% products.length+6||availableList[5]==(index+1)% products.length+6)?"Joueur 2: équipé":"Joueur 2: disponible");
     private String textPlace3name = products[(index+2)% products.length].getName();
-    private String textPlace3 = (availableList[(index+2)% products.length+6]==0)?String.valueOf(products[(index+2)% products.length].getPrice()):(((availableList[0]==(index+2)% products.length+6||availableList[2]==(index+2)% products.length+6||availableList[4]==(index+2)% products.length+6)?"Joueur1|":"Disponible|")+((availableList[1]==(index+2)%products.length+6||availableList[3]==(index+2)% products.length+6||availableList[5]==(index+2)% products.length+6)?"Joueur2":"Disponible"));
+    private String textPlace31 = (availableList[(index+2)% products.length+6]==0)?products[(index+2)% products.length].getPrice()+"$":((availableList[0]==(index+2)% products.length+6||availableList[2]==(index+2)% products.length+6||availableList[4]==(index+2)% products.length+6)?"Joueur 1: équipé":"Joueur 1: disponible");
+    private String textPlace32 = (availableList[(index+2)% products.length+6]==0)?"":((availableList[1]==(index+2)%products.length+6||availableList[3]==(index+2)% products.length+6||availableList[5]==(index+2)% products.length+6)?"Joueur 2: équipé":"Joueur 2: disponible");
 
     public ShopMenu(int width, int height) {
 
@@ -56,11 +59,14 @@ public class ShopMenu extends JPanel {
             }
             scanData.close();
             textPlace1name = products[index].getName();
-            textPlace1 = (availableList[index+6]==0)?String.valueOf(products[index].getPrice()):(((availableList[0]==index+6||availableList[2]==index+6||availableList[4]==index+6)?"Joueur1|":"Disponible|")+((availableList[1]==index+6||availableList[3]==index+6||availableList[5]==index+6)?"Joueur2":"Disponible"));
+            textPlace11 = (availableList[index+6]==0)?products[index].getPrice()+"$":((availableList[0]==index+6||availableList[2]==index+6||availableList[4]==index+6)?"Joueur 1: équipé":"Joueur 1: disponible");
+            textPlace12 = (availableList[index+6]==0)?"":((availableList[1]==index+6||availableList[3]==index+6||availableList[5]==index+6)?"Joueur 2: équipe":"Joueur 2: disponible");
             textPlace2name = products[(index+1)% products.length].getName();
-            textPlace2 = (availableList[(index+1)% products.length+6]==0)?String.valueOf(products[(index+1)% products.length].getPrice()):(((availableList[0]==(index+1)% products.length+6||availableList[2]==(index+1)% products.length+6||availableList[4]==(index+1)% products.length+6)?"Joueur1|":"Disponible|")+((availableList[1]==(index+1)%products.length+6||availableList[3]==(index+1)% products.length+6||availableList[5]==(index+1)% products.length+6)?"Joueur2":"Disponible"));
+            textPlace21 = (availableList[(index+1)% products.length+6]==0)?products[(index+1)% products.length].getPrice()+"$":((availableList[0]==(index+1)% products.length+6||availableList[2]==(index+1)% products.length+6||availableList[4]==(index+1)% products.length+6)?"Joueur 1: équipé":"Joueur 1: disponible");
+            textPlace22 = (availableList[(index+1)% products.length+6]==0)?"":((availableList[1]==(index+1)%products.length+6||availableList[3]==(index+1)% products.length+6||availableList[5]==(index+1)% products.length+6)?"Joueur 2: équipé":"Joueur 2: disponible");
             textPlace3name = products[(index+2)% products.length].getName();
-            textPlace3 = (availableList[(index+2)% products.length+6]==0)?String.valueOf(products[(index+2)% products.length].getPrice()):(((availableList[0]==(index+2)% products.length+6||availableList[2]==(index+2)% products.length+6||availableList[4]==(index+2)% products.length+6)?"Joueur1|":"Disponible|")+((availableList[1]==(index+2)%products.length+6||availableList[3]==(index+2)% products.length+6||availableList[5]==(index+2)% products.length+6)?"Joueur2":"Disponible"));
+            textPlace31 = (availableList[(index+2)% products.length+6]==0)?products[(index+2)% products.length].getPrice()+"$":((availableList[0]==(index+2)% products.length+6||availableList[2]==(index+2)% products.length+6||availableList[4]==(index+2)% products.length+6)?"Joueur 1: équipé":"Joueur 1: disponible");
+            textPlace32 = (availableList[(index+2)% products.length+6]==0)?"":((availableList[1]==(index+2)%products.length+6||availableList[3]==(index+2)% products.length+6||availableList[5]==(index+2)% products.length+6)?"Joueur 2: équipé":"Joueur 2: disponible");
         } catch (FileNotFoundException e){
             try{
                 (new File(Window.BASE+"Data/ShopData")).createNewFile();
@@ -69,10 +75,10 @@ public class ShopMenu extends JPanel {
                 writerDataScore.println("CURRENTKNIFE2:" + 14);
                 writerDataScore.println("CURRENTPARTICLE1:" + 6);
                 writerDataScore.println("CURRENTPARTICLE2:" + 6);
-                writerDataScore.println("CURRENTCOLOR1:" + 12);
-                writerDataScore.println("CURRENTCOLOR2:" + 12);
+                writerDataScore.println("CURRENTCOLOR1:" + 10);
+                writerDataScore.println("CURRENTCOLOR2:" + 10);
                 for(Purchasable i : products){
-                    if(i==Purchasable.DEFAULTKNIFE){
+                    if(i==Purchasable.DEFAULTKNIFE || i==Purchasable.REDCOLOR ||i==Purchasable.TRIGOPARTICLE){
                         writerDataScore.println(i.getName()+":" + 1);
                     }else{
                         writerDataScore.println(i.getName()+":" + 0);
@@ -124,7 +130,16 @@ public class ShopMenu extends JPanel {
         leftarrow.setVisible(true);
         leftarrow.addMouseListener(new MouseAdapter() {
             public void mouseClicked(MouseEvent e) {
-                index=(index-1)%products.length;
+                index=((index-1)+products.length)%products.length;
+                textPlace1name = products[index].getName();
+                textPlace11 = (availableList[index+6]==0)?products[index].getPrice()+"$":((availableList[0]==index+6||availableList[2]==index+6||availableList[4]==index+6)?"Joueur 1: équipé":"Joueur 1: disponible");
+                textPlace12 = (availableList[index+6]==0)?"":((availableList[1]==index+6||availableList[3]==index+6||availableList[5]==index+6)?"Joueur 2: équipe":"Joueur 2: disponible");
+                textPlace2name = products[(index+1)% products.length].getName();
+                textPlace21 = (availableList[(index+1)% products.length+6]==0)?products[(index+1)% products.length].getPrice()+"$":((availableList[0]==(index+1)% products.length+6||availableList[2]==(index+1)% products.length+6||availableList[4]==(index+1)% products.length+6)?"Joueur 1: équipé":"Joueur 1: disponible");
+                textPlace22 = (availableList[(index+1)% products.length+6]==0)?"":((availableList[1]==(index+1)%products.length+6||availableList[3]==(index+1)% products.length+6||availableList[5]==(index+1)% products.length+6)?"Joueur 2: équipé":"Joueur 2: disponible");
+                textPlace3name = products[(index+2)% products.length].getName();
+                textPlace31 = (availableList[(index+2)% products.length+6]==0)?products[(index+2)% products.length].getPrice()+"$":((availableList[0]==(index+2)% products.length+6||availableList[2]==(index+2)% products.length+6||availableList[4]==(index+2)% products.length+6)?"Joueur 1: équipé":"Joueur 1: disponible");
+                textPlace32 = (availableList[(index+2)% products.length+6]==0)?"":((availableList[1]==(index+2)%products.length+6||availableList[3]==(index+2)% products.length+6||availableList[5]==(index+2)% products.length+6)?"Joueur 2: équipé":"Joueur 2: disponible");
                 repaint();
             }
         });
@@ -133,22 +148,26 @@ public class ShopMenu extends JPanel {
         place1.setVisible(true);
         place1.addMouseListener(new MouseAdapter() {
             public void mouseClicked(MouseEvent e) {
+                int tmp = availableList[index+6];
                 if(Economy.shopAction(index,currency,availableList,products,choosingPlayer)){
-                    if(index<=2){availableList[2+choosingPlayer]=index;}else{
-                    if(index<=6){availableList[4+choosingPlayer]=index;}else{
-                    availableList[choosingPlayer]=index;}}
-                    currency -= products[index].getPrice();
+                    if(index<=2){availableList[2+choosingPlayer]=index+6;}else{
+                        if(index<=6){availableList[4+choosingPlayer]=index+6;}else{
+                            availableList[choosingPlayer]=index+6;}}
+                    if(tmp==0){currency -= products[index].getPrice();}
                     availableList[index+6]=1;
-                    textPlace1 = (availableList[index+6]==0)?String.valueOf(products[index].getPrice()):(((availableList[0]==index+6||availableList[2]==index+6||availableList[4]==index+6)?"Joueur1|":"Disponible|")+((availableList[1]==index+6||availableList[3]==index+6||availableList[5]==index+6)?"Joueur2":"Disponible"));
-                    textPlace2 = (availableList[(index+1)% products.length+6]==0)?String.valueOf(products[(index+1)% products.length].getPrice()):(((availableList[0]==(index+1)% products.length+6||availableList[2]==(index+1)% products.length+6||availableList[4]==(index+1)% products.length+6)?"Joueur1|":"Disponible|")+((availableList[1]==(index+1)%products.length+6||availableList[3]==(index+1)% products.length+6||availableList[5]==(index+1)% products.length+6)?"Joueur2":"Disponible"));
-                    textPlace3 = (availableList[(index+2)% products.length+6]==0)?String.valueOf(products[(index+2)% products.length].getPrice()):(((availableList[0]==(index+2)% products.length+6||availableList[2]==(index+2)% products.length+6||availableList[4]==(index+2)% products.length+6)?"Joueur1|":"Disponible|")+((availableList[1]==(index+2)%products.length+6||availableList[3]==(index+2)% products.length+6||availableList[5]==(index+2)% products.length+6)?"Joueur2":"Disponible"));
+                    textPlace11 = (availableList[index+6]==0)?products[index].getPrice()+"$":((availableList[0]==index+6||availableList[2]==index+6||availableList[4]==index+6)?"Joueur 1: équipé":"Joueur 1: disponible");
+                    textPlace12 = (availableList[index+6]==0)?"":((availableList[1]==index+6||availableList[3]==index+6||availableList[5]==index+6)?"Joueur 2: équipe":"Joueur 2: disponible");
+                    textPlace21 = (availableList[(index+1)% products.length+6]==0)?products[(index+1)% products.length].getPrice()+"$":((availableList[0]==(index+1)% products.length+6||availableList[2]==(index+1)% products.length+6||availableList[4]==(index+1)% products.length+6)?"Joueur 1: équipé":"Joueur 1: disponible");
+                    textPlace22 = (availableList[(index+1)% products.length+6]==0)?"":((availableList[1]==(index+1)%products.length+6||availableList[3]==(index+1)% products.length+6||availableList[5]==(index+1)% products.length+6)?"Joueur 2: équipé":"Joueur 2: disponible");
+                    textPlace31 = (availableList[(index+2)% products.length+6]==0)?products[(index+2)% products.length].getPrice()+"$":((availableList[0]==(index+2)% products.length+6||availableList[2]==(index+2)% products.length+6||availableList[4]==(index+2)% products.length+6)?"Joueur 1: équipé":"Joueur 1: disponible");
+                    textPlace32 = (availableList[(index+2)% products.length+6]==0)?"":((availableList[1]==(index+2)%products.length+6||availableList[3]==(index+2)% products.length+6||availableList[5]==(index+2)% products.length+6)?"Joueur 2: équipé":"Joueur 2: disponible");
                     repaint();
                 }else{
-                    textPlace1 = "ERREUR";
+                    textPlace11 = "ARGENT MANQUANT";
                     repaint();
                     new Timer().schedule(new TimerTask() {
                         public void run() {
-                            textPlace1 = (availableList[index+6]==0)?String.valueOf(products[index].getPrice()):(((availableList[0]==index+6||availableList[2]==index+6||availableList[4]==index+6)?"Joueur1|":"Disponible|")+((availableList[1]==index+6||availableList[3]==index+6||availableList[5]==index+6)?"Joueur2":"Disponible"));
+                            textPlace11 = products[index].getPrice()+"$";
                             repaint();
                         }
                     }, 1000);
@@ -161,22 +180,26 @@ public class ShopMenu extends JPanel {
         place2.setVisible(true);
         place2.addMouseListener(new MouseAdapter() {
             public void mouseClicked(MouseEvent e) {
+                int tmp = availableList[(index+1)%products.length+6];
                 if(Economy.shopAction((index+1)%products.length,currency,availableList,products,choosingPlayer)){
-                    if((index+1)%products.length<=2){availableList[2+choosingPlayer]=(index+1)%products.length;}else{
-                        if((index+1)%products.length<=6){availableList[4+choosingPlayer]=(index+1)%products.length;}else{
-                            availableList[choosingPlayer]=(index+1)%products.length;}}
-                    currency -= products[(index+1)%products.length].getPrice();
+                    if((index+1)%products.length<=2){availableList[2+choosingPlayer]=(index+1)%products.length+6;}else{
+                        if((index+1)%products.length<=6){availableList[4+choosingPlayer]=(index+1)%products.length+6;}else{
+                            availableList[choosingPlayer]=(index+1)%products.length+6;}}
+                    if(tmp==0){currency -= products[(index+1)%products.length].getPrice();}
                     availableList[(index+1)%products.length+6]=1;
-                    textPlace1 = (availableList[index+6]==0)?String.valueOf(products[index].getPrice()):(((availableList[0]==index+6||availableList[2]==index+6||availableList[4]==index+6)?"Joueur1|":"Disponible|")+((availableList[1]==index+6||availableList[3]==index+6||availableList[5]==index+6)?"Joueur2":"Disponible"));
-                    textPlace2 = (availableList[(index+1)% products.length+6]==0)?String.valueOf(products[(index+1)% products.length].getPrice()):(((availableList[0]==(index+1)% products.length+6||availableList[2]==(index+1)% products.length+6||availableList[4]==(index+1)% products.length+6)?"Joueur1|":"Disponible|")+((availableList[1]==(index+1)%products.length+6||availableList[3]==(index+1)% products.length+6||availableList[5]==(index+1)% products.length+6)?"Joueur2":"Disponible"));
-                    textPlace3 = (availableList[(index+2)% products.length+6]==0)?String.valueOf(products[(index+2)% products.length].getPrice()):(((availableList[0]==(index+2)% products.length+6||availableList[2]==(index+2)% products.length+6||availableList[4]==(index+2)% products.length+6)?"Joueur1|":"Disponible|")+((availableList[1]==(index+2)%products.length+6||availableList[3]==(index+2)% products.length+6||availableList[5]==(index+2)% products.length+6)?"Joueur2":"Disponible"));
+                    textPlace11 = (availableList[index+6]==0)?products[index].getPrice()+"$":((availableList[0]==index+6||availableList[2]==index+6||availableList[4]==index+6)?"Joueur 1: équipé":"Joueur 1: disponible");
+                    textPlace12 = (availableList[index+6]==0)?"":((availableList[1]==index+6||availableList[3]==index+6||availableList[5]==index+6)?"Joueur 2: équipe":"Joueur 2: disponible");
+                    textPlace21 = (availableList[(index+1)% products.length+6]==0)?products[(index+1)% products.length].getPrice()+"$":((availableList[0]==(index+1)% products.length+6||availableList[2]==(index+1)% products.length+6||availableList[4]==(index+1)% products.length+6)?"Joueur 1: équipé":"Joueur 1: disponible");
+                    textPlace22 = (availableList[(index+1)% products.length+6]==0)?"":((availableList[1]==(index+1)%products.length+6||availableList[3]==(index+1)% products.length+6||availableList[5]==(index+1)% products.length+6)?"Joueur 2: équipé":"Joueur 2: disponible");
+                    textPlace31 = (availableList[(index+2)% products.length+6]==0)?products[(index+2)% products.length].getPrice()+"$":((availableList[0]==(index+2)% products.length+6||availableList[2]==(index+2)% products.length+6||availableList[4]==(index+2)% products.length+6)?"Joueur 1: équipé":"Joueur 1: disponible");
+                    textPlace32 = (availableList[(index+2)% products.length+6]==0)?"":((availableList[1]==(index+2)%products.length+6||availableList[3]==(index+2)% products.length+6||availableList[5]==(index+2)% products.length+6)?"Joueur 2: équipé":"Joueur 2: disponible");
                     repaint();
                 }else{
-                    textPlace2 = "ERREUR";
+                    textPlace21 = "ARGENT MANQUANT";
                     repaint();
                     new Timer().schedule(new TimerTask() {
                         public void run() {
-                            textPlace2 = (availableList[(index+1)% products.length+6]==0)?String.valueOf(products[(index+1)% products.length].getPrice()):(((availableList[0]==(index+1)% products.length+6||availableList[2]==(index+1)% products.length+6||availableList[4]==(index+1)% products.length+6)?"Joueur1|":"Disponible|")+((availableList[1]==(index+1)%products.length+6||availableList[3]==(index+1)% products.length+6||availableList[5]==(index+1)% products.length+6)?"Joueur2":"Disponible"));
+                            textPlace21 = products[(index+1)% products.length].getPrice()+"$";
                             repaint();
                         }
                     }, 1000);
@@ -189,22 +212,26 @@ public class ShopMenu extends JPanel {
         place3.setVisible(true);
         place3.addMouseListener(new MouseAdapter() {
             public void mouseClicked(MouseEvent e) {
+                int tmp = availableList[(index+2)%products.length+6];
                 if(Economy.shopAction((index+2)%products.length,currency,availableList,products,choosingPlayer)){
-                    if((index+2)%products.length<=2){availableList[2+choosingPlayer]=(index+2)%products.length;}else{
-                        if((index+2)%products.length<=6){availableList[4+choosingPlayer]=(index+2)%products.length;}else{
-                            availableList[choosingPlayer]=(index+2)%products.length;}}
-                    currency -= products[(index+2)%products.length].getPrice();
+                    if((index+2)%products.length<=2){availableList[2+choosingPlayer]=(index+2)%products.length+6;}else{
+                        if((index+2)%products.length<=6){availableList[4+choosingPlayer]=(index+2)%products.length+6;}else{
+                            availableList[choosingPlayer]=(index+2)%products.length+6;}}
+                    if(tmp==0){currency -= products[(index+2)%products.length].getPrice();}
                     availableList[(index+2)%products.length+6]=1;
-                    textPlace1 = (availableList[index+6]==0)?String.valueOf(products[index].getPrice()):(((availableList[0]==index+6||availableList[2]==index+6||availableList[4]==index+6)?"Joueur1|":"Disponible|")+((availableList[1]==index+6||availableList[3]==index+6||availableList[5]==index+6)?"Joueur2":"Disponible"));
-                    textPlace2 = (availableList[(index+1)% products.length+6]==0)?String.valueOf(products[(index+1)% products.length].getPrice()):(((availableList[0]==(index+1)% products.length+6||availableList[2]==(index+1)% products.length+6||availableList[4]==(index+1)% products.length+6)?"Joueur1|":"Disponible|")+((availableList[1]==(index+1)%products.length+6||availableList[3]==(index+1)% products.length+6||availableList[5]==(index+1)% products.length+6)?"Joueur2":"Disponible"));
-                    textPlace3 = (availableList[(index+2)% products.length+6]==0)?String.valueOf(products[(index+2)% products.length].getPrice()):(((availableList[0]==(index+2)% products.length+6||availableList[2]==(index+2)% products.length+6||availableList[4]==(index+2)% products.length+6)?"Joueur1|":"Disponible|")+((availableList[1]==(index+2)%products.length+6||availableList[3]==(index+2)% products.length+6||availableList[5]==(index+2)% products.length+6)?"Joueur2":"Disponible"));
+                    textPlace11 = (availableList[index+6]==0)?products[index].getPrice()+"$":((availableList[0]==index+6||availableList[2]==index+6||availableList[4]==index+6)?"Joueur 1: équipé":"Joueur 1: disponible");
+                    textPlace12 = (availableList[index+6]==0)?"":((availableList[1]==index+6||availableList[3]==index+6||availableList[5]==index+6)?"Joueur 2: équipe":"Joueur 2: disponible");
+                    textPlace21 = (availableList[(index+1)% products.length+6]==0)?products[(index+1)% products.length].getPrice()+"$":((availableList[0]==(index+1)% products.length+6||availableList[2]==(index+1)% products.length+6||availableList[4]==(index+1)% products.length+6)?"Joueur 1: équipé":"Joueur 1: disponible");
+                    textPlace22 = (availableList[(index+1)% products.length+6]==0)?"":((availableList[1]==(index+1)%products.length+6||availableList[3]==(index+1)% products.length+6||availableList[5]==(index+1)% products.length+6)?"Joueur 2: équipé":"Joueur 2: disponible");
+                    textPlace31 = (availableList[(index+2)% products.length+6]==0)?products[(index+2)% products.length].getPrice()+"$":((availableList[0]==(index+2)% products.length+6||availableList[2]==(index+2)% products.length+6||availableList[4]==(index+2)% products.length+6)?"Joueur 1: équipé":"Joueur 1: disponible");
+                    textPlace32 = (availableList[(index+2)% products.length+6]==0)?"":((availableList[1]==(index+2)%products.length+6||availableList[3]==(index+2)% products.length+6||availableList[5]==(index+2)% products.length+6)?"Joueur 2: équipé":"Joueur 2: disponible");
                     repaint();
                 }else{
-                    textPlace3 = "ERREUR";
+                    textPlace31 = "ARGENT MANQUANT";
                     repaint();
                     new Timer().schedule(new TimerTask() {
                         public void run() {
-                            textPlace3 = (availableList[(index+2)% products.length+6]==0)?String.valueOf(products[(index+2)% products.length].getPrice()):(((availableList[0]==(index+2)% products.length+6||availableList[2]==(index+2)% products.length+6||availableList[4]==(index+2)% products.length+6)?"Joueur1|":"Disponible|")+((availableList[1]==(index+2)%products.length+6||availableList[3]==(index+2)% products.length+6||availableList[5]==(index+2)% products.length+6)?"Joueur2":"Disponible"));
+                            textPlace31 = products[(index+2)% products.length].getPrice()+"$";
                             repaint();
                         }
                     }, 1000);
@@ -218,6 +245,15 @@ public class ShopMenu extends JPanel {
         rightarrow.addMouseListener(new MouseAdapter() {
             public void mouseClicked(MouseEvent e) {
                 index=(index+1)%products.length;
+                textPlace1name = products[index].getName();
+                textPlace11 = (availableList[index+6]==0)?products[index].getPrice()+"$":((availableList[0]==index+6||availableList[2]==index+6||availableList[4]==index+6)?"Joueur 1: équipé":"Joueur 1: disponible");
+                textPlace12 = (availableList[index+6]==0)?"":((availableList[1]==index+6||availableList[3]==index+6||availableList[5]==index+6)?"Joueur 2: équipe":"Joueur 2: disponible");
+                textPlace2name = products[(index+1)% products.length].getName();
+                textPlace21 = (availableList[(index+1)% products.length+6]==0)?products[(index+1)% products.length].getPrice()+"$":((availableList[0]==(index+1)% products.length+6||availableList[2]==(index+1)% products.length+6||availableList[4]==(index+1)% products.length+6)?"Joueur 1: équipé":"Joueur 1: disponible");
+                textPlace22 = (availableList[(index+1)% products.length+6]==0)?"":((availableList[1]==(index+1)%products.length+6||availableList[3]==(index+1)% products.length+6||availableList[5]==(index+1)% products.length+6)?"Joueur 2: équipé":"Joueur 2: disponible");
+                textPlace3name = products[(index+2)% products.length].getName();
+                textPlace31 = (availableList[(index+2)% products.length+6]==0)?products[(index+2)% products.length].getPrice()+"$":((availableList[0]==(index+2)% products.length+6||availableList[2]==(index+2)% products.length+6||availableList[4]==(index+2)% products.length+6)?"Joueur 1: équipé":"Joueur 1: disponible");
+                textPlace32 = (availableList[(index+2)% products.length+6]==0)?"":((availableList[1]==(index+2)%products.length+6||availableList[3]==(index+2)% products.length+6||availableList[5]==(index+2)% products.length+6)?"Joueur 2: équipé":"Joueur 2: disponible");
                 repaint();
             }
         });
@@ -230,7 +266,7 @@ public class ShopMenu extends JPanel {
                 if(choosingPlayer%2==0){
                     chosenPlayerImage = new ImageIcon(Window.BASE+Window.TEXTUREPACK+"Buttons/play.png");
                 }else{
-                    chosenPlayerImage = new ImageIcon(Window.BASE+Window.TEXTUREPACK+"Buttons/exit.png");
+                    chosenPlayerImage = new ImageIcon(Window.BASE+Window.TEXTUREPACK+"Buttons/Volume.png");
                 }
                 repaint();
             }
@@ -239,22 +275,22 @@ public class ShopMenu extends JPanel {
         retour.setBounds((int)(width/38.4), (int)(height/1.16), width/14, (int)(height/10.8));
         add(retour);
 
-        place1.setBounds(5*width/22, (int)(height/3), 2*(int)(width/11), (int)(height/6));
+        place1.setBounds(5*width/42, (int)(height/3), 4*width/21, (int)(height/6));
         add(place1);
 
-        place2.setBounds(9*width/22, (int)(height/3), 2*(int)(width/11), (int)(height/6));
+        place2.setBounds(17*width/42, (int)(height/3), 4*width/21, (int)(height/6));
         add(place2);
 
-        place3.setBounds(13*width/22, (int)(height/3), 2*(int)(width/11), (int)(height/6));
+        place3.setBounds(29*width/42, (int)(height/3), 4*width/21, (int)(height/6));
         add(place3);
 
-        player.setBounds(width/11, 2*(int)(height/3), 2*(int)(width/11), (int)(height/6));
+        player.setBounds(15*width/42, 3*(int)(height/4), 4*width/21, (int)(height/12));
         add(player);
 
-        leftarrow.setBounds(width/11, (int)(height/3), 2*(int)(width/11), (int)(height/6));
+        leftarrow.setBounds(width/84, (int)(height/3), 2*(int)(width/11), (int)(height/6));
         add(leftarrow);
 
-        rightarrow.setBounds(18*width/22, (int)(height/3), 2*(int)(width/11), (int)(height/6));
+        rightarrow.setBounds(17*width/21, (int)(height/3), 2*(int)(width/11), (int)(height/6));
         add(rightarrow);
 
         shopText = new JLabel("BOUTIQUE");
@@ -269,17 +305,24 @@ public class ShopMenu extends JPanel {
         super.paintComponent(g);
         setBackground(new Color(22, 34, 201));
         drawShop(g);
+        player.setIcon(chosenPlayerImage);
+        place1.setIcon(new ImageIcon(products[index].getPurchasableImage().getSprite()));
+        place2.setIcon(new ImageIcon(products[(index+1)%products.length].getPurchasableImage().getSprite()));
+        place3.setIcon(new ImageIcon(products[(index+2)%products.length].getPurchasableImage().getSprite()));
     }
 
     public void drawShop(Graphics g){
         g.setColor(Color.WHITE);
         g.setFont(font.deriveFont(30.0f));
-        g.drawString("Vous avez : " + currency, 3*Board.tailleEcran.width/7, (int)(Board.tailleEcran.height/8));
-        g.drawString(textPlace1, (int)Math.round(place1.getBounds().getLocation().getX()+place1.getWidth()/10), (int)Math.round(place1.getBounds().getLocation().getY() + 2*place1.getHeight()));
+        g.drawString("Vous avez : " + currency, 3*Board.tailleEcran.width/7, Board.tailleEcran.height/7);
+        g.drawString(textPlace11, (int)Math.round(place1.getBounds().getLocation().getX()+place1.getWidth()/10), (int)Math.round(place1.getBounds().getLocation().getY() + 1.3*place1.getHeight()));
+        g.drawString(textPlace12, (int)Math.round(place1.getBounds().getLocation().getX()+place1.getWidth()/10), (int)Math.round(place1.getBounds().getLocation().getY() + 1.6*place1.getHeight()));
         g.drawString(textPlace1name, (int)Math.round(place1.getBounds().getLocation().getX()+place1.getWidth()/10), (int)Math.round(place1.getBounds().getLocation().getY() + place1.getHeight()));
-        g.drawString(textPlace2, (int)Math.round(place2.getBounds().getLocation().getX()+place2.getWidth()/10), (int)Math.round(place2.getBounds().getLocation().getY() + 2*place2.getHeight()));
+        g.drawString(textPlace21, (int)Math.round(place2.getBounds().getLocation().getX()+place2.getWidth()/10), (int)Math.round(place2.getBounds().getLocation().getY() + 1.3*place2.getHeight()));
+        g.drawString(textPlace22, (int)Math.round(place2.getBounds().getLocation().getX()+place2.getWidth()/10), (int)Math.round(place2.getBounds().getLocation().getY() + 1.6*place2.getHeight()));
         g.drawString(textPlace2name, (int)Math.round(place2.getBounds().getLocation().getX()+place2.getWidth()/10), (int)Math.round(place2.getBounds().getLocation().getY() + place2.getHeight()));
-        g.drawString(textPlace3, (int)Math.round(place3.getBounds().getLocation().getX()+place3.getWidth()/10), (int)Math.round(place3.getBounds().getLocation().getY() + 2*place3.getHeight()));
+        g.drawString(textPlace31, (int)Math.round(place3.getBounds().getLocation().getX()+place3.getWidth()/10), (int)Math.round(place3.getBounds().getLocation().getY() + 1.3*place3.getHeight()));
+        g.drawString(textPlace32, (int)Math.round(place3.getBounds().getLocation().getX()+place3.getWidth()/10), (int)Math.round(place3.getBounds().getLocation().getY() + 1.6*place3.getHeight()));
         g.drawString(textPlace3name, (int)Math.round(place3.getBounds().getLocation().getX()+place3.getWidth()/10), (int)Math.round(place3.getBounds().getLocation().getY() + place3.getHeight()));
     }
 }
