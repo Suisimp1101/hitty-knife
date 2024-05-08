@@ -95,7 +95,7 @@ public class LoadImage {
     }
 
     public static LoadImage erreur = new LoadImage("Image/erreur.png", (int)(screenWidth/6.4), (int)(screenHeight/3.6));
-    public static LoadImage couteau = new LoadImage("Image/BlueKnife.png", (int)(screenWidth/15), (int)(screenHeight/8.44));
+    public static LoadImage couteau = new LoadImage("Image/DefaultKnife.png", (int)(screenWidth/15), (int)(screenHeight/8.44));
     public static LoadImage redKnife = new LoadImage("Image/RedKnife.png", (int)(screenWidth/15),(int)(screenHeight/8.44));
     public static LoadImage blueKnife = new LoadImage("Image/BlueKnife.png", (int)(screenWidth/15),(int)(screenHeight/8.44));
     public static LoadImage lifeKnife = new LoadImage("Image/LifeKnife.png", -1, -1);

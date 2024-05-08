@@ -26,7 +26,7 @@ public class ShopMenu extends JPanel {
     private Font font;
     private int currency;
     private int index = 0;
-    private ImageIcon chosenPlayerImage = new ImageIcon(Window.BASE+Window.TEXTUREPACK+"Buttons/play.png");
+    private ImageIcon chosenPlayerImage = new ImageIcon(Window.BASE+Window.TEXTUREPACK+"Image/Joueur1.png");
     private Purchasable[] products = Purchasable.values();
     private int[] availableList = new int[products.length+6];
     int choosingPlayer = 0;
@@ -264,9 +264,9 @@ public class ShopMenu extends JPanel {
             public void mouseClicked(MouseEvent e) {
                 choosingPlayer= (choosingPlayer+1)%2;
                 if(choosingPlayer%2==0){
-                    chosenPlayerImage = new ImageIcon(Window.BASE+Window.TEXTUREPACK+"Buttons/play.png");
+                    chosenPlayerImage = new ImageIcon(Window.BASE+Window.TEXTUREPACK+"Image/Joueur1.png");
                 }else{
-                    chosenPlayerImage = new ImageIcon(Window.BASE+Window.TEXTUREPACK+"Buttons/Volume.png");
+                    chosenPlayerImage = new ImageIcon(Window.BASE+Window.TEXTUREPACK+"Image/Joueur2.png");
                 }
                 repaint();
             }
