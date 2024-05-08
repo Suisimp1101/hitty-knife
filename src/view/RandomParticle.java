@@ -26,10 +26,15 @@ public class RandomParticle implements Particle {
     @Override
     public void update(){
         age--;
-        if (age%5 == 0){
+        if (age%5 == 0 && size>0){
             size--;
             pos.translate((int)Math.round(Math.random()*10) - 5, (int)Math.round(Math.random()*10) - 5);
         }
+    }
+
+    @Override
+    public RandomParticle clone(Coord position, BetterColor col){
+        return new RandomParticle(lifeTime, position, col);
     }
 
     @Override 

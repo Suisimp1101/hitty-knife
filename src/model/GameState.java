@@ -1,5 +1,6 @@
 package src.model;
 
+import java.awt.*;
 import java.util.*;
 import java.io.BufferedReader;
 import java.io.File;
@@ -7,11 +8,11 @@ import java.io.FileNotFoundException;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.PrintWriter;
+import java.util.List;
 
 import src.model.Entite.Target;
 import src.model.Entite.Knife;
-import src.view.Board;
-import src.view.LoadImage;
+import src.view.*;
 import src.view.Window;
 
 public class GameState {
@@ -103,12 +104,20 @@ public class GameState {
             actualPlayers[i] = new Players(0, 0, mode.getLives());
         }
 
-        int tmp1 = 5;
-        int tmp2 = 5;
+        int cut1 = 0;
+        int cut2 = 0;
+        int particle1 = 0;
+        int particle2 = 0;
+        int color1 = 0;
+        int color2 = 0;
         try{
             Scanner scanData = new Scanner(new File(Window.BASE+"Data/ShopData"));
-            tmp1 = Integer.valueOf(scanData.nextLine().split(":")[1]);
-            tmp2 = Integer.valueOf(scanData.nextLine().split(":")[1]);
+            cut1 = Integer.valueOf(scanData.nextLine().split(":")[1]);
+            cut2 = Integer.valueOf(scanData.nextLine().split(":")[1]);
+            particle1 = Integer.valueOf(scanData.nextLine().split(":")[1]);
+            particle2 = Integer.valueOf(scanData.nextLine().split(":")[1]);
+            color1 = Integer.valueOf(scanData.nextLine().split(":")[1]);
+            color2 = Integer.valueOf(scanData.nextLine().split(":")[1]);
             scanData.close();
         } catch (Exception e){
             System.out.println(e.getMessage());
@@ -117,49 +126,121 @@ public class GameState {
         switch(mode) { // permet de définir les couteaux
             case SOLO :
                 level = 0;
-                //Knife k = new Knife(mode.getOriginsVect()[0].clone(), LoadImage.couteau, 2, 2, 0, this);
                 Knife k = Knife.firstKnife.clone(mode.getOriginsVect()[0].clone(), 0, this);
-                switch(tmp1){
-                    case 6 : {k = Knife.speedyKnife.clone(mode.getOriginsVect()[0].clone(), 0, this);break;}
+                BetterColor c = new BetterColor(false, Color.RED);
+                Particle p = new TrigonometricParticle(100, k.getPosition(), null);
+                switch(cut1){
+                    case 13 : {k = Knife.speedyKnife.clone(mode.getOriginsVect()[0].clone(), 0, this);break;}
                     default : {k = Knife.firstKnife.clone(mode.getOriginsVect()[0].clone(), 0, this);break;}
                 }
+                switch(color1){
+                    case 9 : {c= new BetterColor(true, null);break;}
+                    case 11 : {c= new BetterColor(false, Color.BLUE);break;}
+                    case 12 : {c= new BetterColor(false, Color.GREEN);break;}
+                    default : {c = new BetterColor(false, Color.RED);break;}
+                }
+                switch(particle1){
+                    case 7 : {p = new RoundParticle(100, k.getPosition(), null);break;}
+                    case 8 : {p = new RandomParticle(100, k.getPosition(), null);break;}
+                    default : {p = new TrigonometricParticle(100, k.getPosition(),null);break;}
+                }
                 actualPlayers[0].setKnife(k);
+                actualPlayers[0].setParticle(p);
+                actualPlayers[0].setColor(c);
                 break;
 
             case COOP :
-                //Knife k1 = new Knife(mode.getOriginsVect()[0].clone(), LoadImage.redKnife, 2, 2, 0, this);
-                //Knife k2 = new Knife(mode.getOriginsVect()[1].clone(), LoadImage.blueKnife, 2, 2, 1, this);
                 listLevel.clearTarget();
                 Knife k1 = Knife.firstKnife.clone(mode.getOriginsVect()[0].clone(), 0, this);
                 Knife k2 = Knife.firstKnife.clone(mode.getOriginsVect()[1].clone(), 1, this);
-                switch(tmp1){
-                    case 6 : {k1 = Knife.speedyKnife.clone(mode.getOriginsVect()[0].clone(), 0, this);break;}
+                BetterColor c1 = new BetterColor(false, Color.RED);
+                BetterColor c2 = new BetterColor(false, Color.RED);
+                Particle p1 = new TrigonometricParticle(100, k1.getPosition(),null);
+                Particle p2 = new TrigonometricParticle(100, k2.getPosition(),null);
+                switch(cut1){
+                    case 13 : {k1 = Knife.speedyKnife.clone(mode.getOriginsVect()[0].clone(), 0, this);break;}
                     default : {k1 = Knife.firstKnife.clone(mode.getOriginsVect()[0].clone(), 0, this);break;}
                 }
-                switch(tmp2){
-                    case 6 : {k2 = Knife.speedyKnife.clone(mode.getOriginsVect()[1].clone(), 1, this);break;}
+                switch(color1){
+                    case 9 : {c1= new BetterColor(true, null);break;}
+                    case 11 : {c1= new BetterColor(false, Color.BLUE);break;}
+                    case 12 : {c1= new BetterColor(false, Color.GREEN);break;}
+                    default : {c1 = new BetterColor(false, Color.RED);break;}
+                }
+                switch(particle1){
+                    case 7 : {p1 = new RoundParticle(100, k1.getPosition(), null);break;}
+                    case 8 : {p1 = new RandomParticle(100, k1.getPosition(), null);break;}
+                    default : {p1 = new TrigonometricParticle(100, k1.getPosition(),null);break;}
+                }
+                switch(cut2){
+                    case 13 : {k2 = Knife.speedyKnife.clone(mode.getOriginsVect()[1].clone(), 1, this);break;}
                     default : {k2 = Knife.firstKnife.clone(mode.getOriginsVect()[1].clone(), 1, this);break;}
+                }
+                switch(color2){
+                    case 9 : {c2= new BetterColor(true, null);break;}
+                    case 11 : {c2= new BetterColor(false, Color.BLUE);break;}
+                    case 12 : {c2= new BetterColor(false, Color.GREEN);break;}
+                    default : {c2 = new BetterColor(false, Color.RED);break;}
+                }
+                switch(particle2){
+                    case 7 : {p2 = new RoundParticle(100, k2.getPosition(), null);break;}
+                    case 8 : {p2 = new RandomParticle(100, k2.getPosition(), null);break;}
+                    default : {p2 = new TrigonometricParticle(100, k2.getPosition(),null);break;}
                 }
 
                 actualPlayers[0].setKnife(k1);
                 actualPlayers[1].setKnife(k2);
+                actualPlayers[0].setParticle(p1);
+                actualPlayers[1].setParticle(p2);
+                actualPlayers[0].setColor(c1);
+                actualPlayers[1].setColor(c2);
                 break;
 
             case VERSUS :
                 listLevel.clearTarget();
                 Knife k1bis = Knife.firstKnife.clone(mode.getOriginsVect()[0].clone(), 0, this);
                 Knife k2bis = Knife.firstKnife.clone(mode.getOriginsVect()[1].clone(), 1, this);
-                switch(tmp1){
-                    case 6 : {k1bis = Knife.speedyKnife.clone(mode.getOriginsVect()[0].clone(), 0, this);break;}
+                BetterColor c1bis = new BetterColor(false, Color.RED);
+                BetterColor c2bis = new BetterColor(false, Color.RED);
+                Particle p1bis = new TrigonometricParticle(100, k1bis.getPosition(),null);
+                Particle p2bis = new TrigonometricParticle(100, k2bis.getPosition(),null);
+                switch(cut1){
+                    case 13 : {k1bis = Knife.speedyKnife.clone(mode.getOriginsVect()[0].clone(), 0, this);break;}
                     default : {k1bis = Knife.firstKnife.clone(mode.getOriginsVect()[0].clone(), 0, this);break;}
                 }
-                switch(tmp2){
-                    case 6 : {k2bis = Knife.speedyKnife.clone(mode.getOriginsVect()[1].clone(), 1, this);break;}
+                switch(color1){
+                    case 9 : {c1bis= new BetterColor(true, null);break;}
+                    case 11 : {c1bis= new BetterColor(false, Color.BLUE);break;}
+                    case 12 : {c1bis= new BetterColor(false, Color.GREEN);break;}
+                    default : {c1bis= new BetterColor(false, Color.RED);break;}
+                }
+                switch(particle1){
+                    case 7 : {p1bis = new RoundParticle(100, k1bis.getPosition(), null);break;}
+                    case 8 : {p1bis = new RandomParticle(100, k1bis.getPosition(), null);break;}
+                    default : {p1bis = new TrigonometricParticle(100, k1bis.getPosition(),null);break;}
+                }
+                switch(cut2){
+                    case 13 : {k2bis = Knife.speedyKnife.clone(mode.getOriginsVect()[1].clone(), 1, this);break;}
                     default : {k2bis = Knife.firstKnife.clone(mode.getOriginsVect()[1].clone(), 1, this);break;}
+                }
+                switch(color2){
+                    case 9 : {c2bis= new BetterColor(true, null);break;}
+                    case 11 : {c2bis= new BetterColor(false, Color.BLUE);break;}
+                    case 12 : {c2bis= new BetterColor(false, Color.GREEN);break;}
+                    default : {c2bis = new BetterColor(false, Color.RED);break;}
+                }
+                switch(particle2){
+                    case 7 : {p2bis = new RoundParticle(100, k2bis.getPosition(), null);break;}
+                    case 8 : {p2bis = new RandomParticle(100, k2bis.getPosition(), null);break;}
+                    default : {p2bis = new TrigonometricParticle(100, k2bis.getPosition(),null);break;}
                 }
 
                 actualPlayers[0].setKnife(k1bis);
                 actualPlayers[1].setKnife(k2bis);
+                actualPlayers[0].setParticle(p1bis);
+                actualPlayers[1].setParticle(p2bis);
+                actualPlayers[0].setColor(c1bis);
+                actualPlayers[1].setColor(c2bis);
                 Target.initialiseGoldenTarget(this);
                 break;
 
@@ -170,11 +251,26 @@ public class GameState {
                 listLevel.clearTarget();
                 Straight temporaryOriginStraight = new Straight(new Coord((int) Board.tailleEcran.getWidth()/2-LoadImage.couteau.getSprite().getWidth()/2, (int) Board.tailleEcran.getHeight()-LoadImage.couteau.getSprite().getHeight()), new Coord((int) Board.tailleEcran.getWidth()/2-LoadImage.couteau.getSprite().getWidth()/2, (int) Board.tailleEcran.getHeight()-LoadImage.couteau.getSprite().getWidth()));
                 Knife kbis = Knife.speedyKnife.clone(temporaryOriginStraight, 0, this);
-                switch(tmp1){
-                    case 6 : {kbis = Knife.speedyKnife.clone(temporaryOriginStraight, 0, this);break;}
+                BetterColor cbis = new BetterColor(false, Color.RED);
+                Particle pbis = new TrigonometricParticle(100, kbis.getPosition(),null);
+                switch(cut1){
+                    case 13 : {kbis = Knife.speedyKnife.clone(temporaryOriginStraight, 0, this);break;}
                     default : {kbis = Knife.firstKnife.clone(temporaryOriginStraight, 0, this);break;}
                 }
+                switch(color1){
+                    case 9 : {cbis= new BetterColor(true, null);break;}
+                    case 11 : {cbis= new BetterColor(false, Color.BLUE);break;}
+                    case 12 : {cbis= new BetterColor(false, Color.GREEN);break;}
+                    default : {cbis = new BetterColor(false, Color.RED);break;}
+                }
+                switch(particle1){
+                    case 7 : {pbis = new RoundParticle(100, kbis.getPosition(), null);break;}
+                    case 8 : {pbis = new RandomParticle(100, kbis.getPosition(), null);break;}
+                    default : {pbis = new TrigonometricParticle(100, kbis.getPosition(),null);break;}
+                }
                 actualPlayers[0].setKnife(kbis);
+                actualPlayers[0].setParticle(pbis);
+                actualPlayers[0].setColor(cbis);
                 kbis.stopRotation();
                 break;
         }
@@ -183,6 +279,7 @@ public class GameState {
             t.setGameState(this);
             ciblesActives.add(t.clone());
         }
+
     }
 
     /**

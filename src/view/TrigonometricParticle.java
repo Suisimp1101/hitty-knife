@@ -3,7 +3,6 @@ package src.view;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.Polygon;
-
 import src.model.Coord;
 
 public class TrigonometricParticle implements Particle {
@@ -36,7 +35,7 @@ public class TrigonometricParticle implements Particle {
     @Override
     public void update(){
         age--;
-        if (age%5 == 0){
+        if (age%5 == 0 && size>0){
             size--;
         }
         shape.reset();
@@ -46,6 +45,11 @@ public class TrigonometricParticle implements Particle {
         //pos.translate((int)Math.round(Math.random()*6) - 3, (int)Math.round(Math.random()*6) - 3);
     }
 
+    @Override
+    public TrigonometricParticle clone(Coord position, BetterColor col){
+        return new TrigonometricParticle(lifeTime, position, col);
+    }
+
     @Override 
     public void draw(Graphics g) {
         g.setColor(color.getActualColor());
@@ -53,5 +57,4 @@ public class TrigonometricParticle implements Particle {
         //g.fillOval(pos.getX()-size/2, pos.getY()-(size+5)/2, size, size+5);        
         update();
     }
-    
 }

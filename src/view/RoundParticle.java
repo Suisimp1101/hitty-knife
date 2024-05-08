@@ -8,7 +8,7 @@ public class RoundParticle implements Particle{
     private int age;
     private Coord pos;
     private int size;
-    private BetterColor color;
+    private BetterColor color;    
 
     public RoundParticle(int life, Coord p, BetterColor c){
         lifeTime=life;
@@ -26,9 +26,14 @@ public class RoundParticle implements Particle{
     @Override
     public void update(){
         age--;
-        if (age%5 == 0){
+        if (age%5 == 0 && size>0){
             size--;
         }
+    }
+
+    @Override
+    public RoundParticle clone(Coord position, BetterColor col){
+        return new RoundParticle(lifeTime, position, col);
     }
 
     @Override
@@ -37,4 +42,5 @@ public class RoundParticle implements Particle{
         g.fillOval(pos.getX()-size/2, pos.getY()-(size+5)/2, size, size+5);
         update();
     }
+
 }
