@@ -71,7 +71,7 @@ public class Level {
     }
 
     public void reRandom(){
-        System.out.println(this.levelNum);
+        //System.out.println(this.levelNum);
         int taille = targets.size();
         int sizeZone = (int)Board.tailleEcran.getWidth()/Math.max(Integer.valueOf(taille),1);
         int initX = (int)((Board.tailleEcran.getWidth()/15.36)/2);

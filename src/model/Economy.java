@@ -1,10 +1,9 @@
-package src.view;
-
-import src.model.GameState;
-import src.model.Purchasable;
+package src.model;
 
 import java.io.*;
 import java.util.Scanner;
+
+import src.view.Window;
 
 public class Economy {
     public static boolean shopAction(int ind, int cur, int[] list, Purchasable[] products,int choosingPlayer){

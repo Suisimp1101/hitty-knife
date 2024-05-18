@@ -1,5 +1,6 @@
 package src.view;
 
+import src.model.Economy;
 import src.model.Purchasable;
 
 import java.awt.Color;
