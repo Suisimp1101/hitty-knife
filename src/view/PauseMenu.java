@@ -14,13 +14,14 @@ public class PauseMenu extends JPanel {
 
     public PauseMenu(Board board) {
         this.board = board;
-        
-        ImageIcon resumeIcon = new ImageIcon(LoadImage.resumeButton.getSprite());
-        ImageIcon menuIcon = new ImageIcon(LoadImage.menuButton.getSprite());
-        ImageIcon exitIcon = new ImageIcon(LoadImage.exitButton.getSprite());
-        ImageIcon selectedResumeIcon = new ImageIcon(LoadImage.selectedResumeButton.getSprite());
-        ImageIcon selectedMenuIcon = new ImageIcon(LoadImage.selectedMenuButton.getSprite());
-        ImageIcon selectedExitIcon = new ImageIcon(LoadImage.selectedExitButton.getSprite());
+        int screenHeight = (int)Board.tailleEcran.getHeight();
+        int screenWidth = (int)Board.tailleEcran.getWidth();
+        ImageIcon resumeIcon = new ImageIcon(LoadImage.resize(LoadImage.resumeButton.getSprite(), (int)(screenWidth/10.21), (int)(screenHeight/23.48)));
+        ImageIcon selectedResumeIcon = new ImageIcon(LoadImage.resize(LoadImage.selectedResumeButton.getSprite(), (int)(screenWidth/8.9), (int)(screenHeight/23.48)));
+        ImageIcon menuIcon = new ImageIcon(LoadImage.resize(LoadImage.menuButton.getSprite(), (int)(screenWidth/16), (int)(screenHeight/23.48)));
+        ImageIcon selectedMenuIcon = new ImageIcon(LoadImage.resize(LoadImage.selectedMenuButton.getSprite(), (int)(screenWidth/12.97), (int)(screenHeight/23.48)));
+        ImageIcon exitIcon = new ImageIcon(LoadImage.resize(LoadImage.exitButton.getSprite(), (int)(screenWidth/16), (int)(screenHeight/23.48)));
+        ImageIcon selectedExitIcon = new ImageIcon(LoadImage.resize(LoadImage.selectedExitButton.getSprite(), (int)(screenWidth/12.97), (int)(screenHeight/23.48)));
 
 
         resumeLabel = new JLabel(resumeIcon);

@@ -16,12 +16,12 @@ import src.model.GameMode;
 import src.model.GameState;
 
 public class EndMenuCoop extends JPanel{
-    private final ImageIcon retryIcon = new ImageIcon(Window.BASE+Window.TEXTUREPACK+"Buttons/Retry.png");
-    private final ImageIcon retrySelectedIcon = new ImageIcon(Window.BASE+Window.TEXTUREPACK+"Buttons/selectedRetry.png");
-    private final ImageIcon menuIcon = new ImageIcon(Window.BASE+Window.TEXTUREPACK+"Buttons/Menu.png");
-    private final ImageIcon menuSelectedIcon = new ImageIcon(Window.BASE+Window.TEXTUREPACK+"Buttons/selectedMenu.png");
-    private final ImageIcon exitIcon = new ImageIcon(Window.BASE+Window.TEXTUREPACK+"Buttons/exit.png");
-    private final ImageIcon exitSelectedIcon = new ImageIcon(Window.BASE+Window.TEXTUREPACK+"Buttons/selectedExit.png");
+    private final ImageIcon retryIcon = new ImageIcon(LoadImage.retryButton.getSprite());
+    private final ImageIcon retrySelectedIcon = new ImageIcon(LoadImage.selectedRetryButton.getSprite());
+    private final ImageIcon menuIcon = new ImageIcon(LoadImage.menuButton.getSprite());
+    private final ImageIcon menuSelectedIcon = new ImageIcon(LoadImage.selectedMenuButton.getSprite());
+    private final ImageIcon exitIcon = new ImageIcon(LoadImage.exitButton.getSprite());
+    private final ImageIcon exitSelectedIcon = new ImageIcon(LoadImage.selectedExitButton.getSprite());
 
     private final JLabel retry = new JLabel(retryIcon);
     private final JLabel menu = new JLabel(menuIcon);
