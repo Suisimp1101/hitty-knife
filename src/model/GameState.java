@@ -15,16 +15,17 @@ import src.model.Entite.Knife;
 import src.view.*;
 import src.view.Window;
 
+/**
+ * Class that links every class in the model
+ */
 public class GameState {
-    private int level;
-    private Players[] actualPlayers;
-    private GameMode gameMode;
-    private int maxScore;
-    private static ListLevel listLevel;
-    private static List<Target> ciblesActives;
-    //private Stage[] stages;
+    private Players[] actualPlayers; //List of players
+    private GameMode gameMode; //Chosen mode
+    private int maxScore; //Max score of the chosen mode
+    private static ListLevel listLevel; //List of levels
+    private static List<Target> ciblesActives; //List of targets in the game
 
-
+//Getters and setters
     public GameMode getGameMode(){
         return gameMode;
     }
@@ -38,10 +39,10 @@ public class GameState {
     }
 
     public int getMaxScore(){
-        return maxScore;            //renvoie le Highscore du mode concerné
+        return maxScore;
     }
 
-    public int getTotalScore(){         //renvoie le score de(s) joueur(s) 
+    public int getTotalScore(){         //returns the sum of all scores
         int score = 0;
         for(Players p : actualPlayers){
             score += p.getScore();
@@ -49,10 +50,10 @@ public class GameState {
         return score;
     }
 
-    public int getWinner(){         //renvoie le chiffre du gagnant du mode Versus
-        if(this.actualPlayers[0].getScore()>this.actualPlayers[1].getScore()){
+    public int getWinner(){         //returns the player number of the winner in versus mode
+        if(this.actualPlayers[0].getScore()>this.actualPlayers[1].getScore()){ //If player 1 has higher score
             return this.actualPlayers[0].getPlayerNumber()+1;
-        }else if(this.actualPlayers[0].getScore()<this.actualPlayers[1].getScore()){
+        }else if(this.actualPlayers[0].getScore()<this.actualPlayers[1].getScore()){ //If player 2 has higher score
             return this.actualPlayers[1].getPlayerNumber()+1;
         }else{
             return -1;
@@ -65,7 +66,7 @@ public class GameState {
      */
      
      public void addTargets(Target... c) {
-        for (int i=0; i<c.length; i++){
+        for (int i=0; i<c.length; i++){ //For all targets put in the argument c
             ciblesActives.add(c[i]);
         }
     }
@@ -84,8 +85,8 @@ public class GameState {
         try {
             Scanner scanData = new Scanner(new File(Window.BASE+"Data/ScoreData"));
             for (GameMode g : GameMode.values()){
-                if (g==mode){
-                    maxScore = Integer.valueOf(scanData.nextLine().split(":")[1]); // récupération de la valeur max du mode de jeu actuel
+                if (g==mode){ //If the gamemode is the current game mode
+                    maxScore = Integer.valueOf(scanData.nextLine().split(":")[1]); // Gets the value of the max score of the current mode
                     break;
                 } else {
                     scanData.nextLine();
@@ -93,24 +94,24 @@ public class GameState {
             }
             scanData.close();
         } catch (FileNotFoundException e){
-            maxScore=0;
+            maxScore=0; //If there is no such file, the max score is 0
         } catch (Exception e){
             System.out.println(e.getMessage());
         }
-        gameMode = mode;
-        listLevel = new ListLevel();
-        actualPlayers = new Players[gameMode.getNbKnife()];
-        for (int i=0; i<gameMode.getNbKnife(); i++){
+        gameMode = mode; //Current mode
+        listLevel = new ListLevel(); //List of levels
+        actualPlayers = new Players[gameMode.getNbKnife()]; //Either 1 or 2 players
+        for (int i=0; i<gameMode.getNbKnife(); i++){ //Fills the actualPlayers list with new players
             actualPlayers[i] = new Players(0, 0, mode.getLives());
         }
 
-        int cut1 = 0;
-        int cut2 = 0;
-        int particle1 = 0;
-        int particle2 = 0;
-        int color1 = 0;
-        int color2 = 0;
-        try{
+        int cut1 = 0; //Index of the first player knife
+        int cut2 = 0; //Index of the second player knife
+        int particle1 = 0; //Index of the first player particle
+        int particle2 = 0; //Index of the second player particle
+        int color1 = 0; //Index of the first player particle color
+        int color2 = 0; //Index of the second player particle color
+        try{ //Reads the ShopData
             Scanner scanData = new Scanner(new File(Window.BASE+"Data/ShopData"));
             cut1 = Integer.valueOf(scanData.nextLine().split(":")[1]);
             cut2 = Integer.valueOf(scanData.nextLine().split(":")[1]);
@@ -125,38 +126,40 @@ public class GameState {
 
         switch(mode) { // permet de définir les couteaux
             case SOLO :
-                level = 0;
-                Knife k = Knife.firstKnife.clone(mode.getOriginsVect()[0].clone(), 0, this);
-                BetterColor c = new BetterColor(false, Color.RED);
-                Particle p = new TrigonometricParticle(100, k.getPosition(), null);
-                switch(cut1){
+                Knife k = Knife.firstKnife.clone(mode.getOriginsVect()[0].clone(), 0, this); //Default knife
+                BetterColor c = new BetterColor(false, Color.RED); //Default color
+                Particle p = new TrigonometricParticle(100, k.getPosition(), null); //Default particle
+                switch(cut1){ //Selects the correct knife depending on the knife's index
                     case 13 : {k = Knife.speedyKnife.clone(mode.getOriginsVect()[0].clone(), 0, this);break;}
                     default : {k = Knife.firstKnife.clone(mode.getOriginsVect()[0].clone(), 0, this);break;}
                 }
-                switch(color1){
+                switch(color1){ //Selects the correct color depending on the color's index
                     case 9 : {c= new BetterColor(true, null);break;}
                     case 11 : {c= new BetterColor(false, new Color(66, 81, 245));break;}
                     case 12 : {c= new BetterColor(false, new Color(66, 245, 129));break;}
                     default : {c = new BetterColor(false, new Color(245, 66, 66));break;}
                 }
-                switch(particle1){
+                switch(particle1){ //Selects the correct particle depending on the particle's index
                     case 7 : {p = new RoundParticle(100, k.getPosition(), null);break;}
                     case 8 : {p = new RandomParticle(100, k.getPosition(), null);break;}
                     default : {p = new TrigonometricParticle(100, k.getPosition(),null);break;}
                 }
+                //Equips the knife , particle and color to the player
                 actualPlayers[0].setKnife(k);
                 actualPlayers[0].setParticle(p);
                 actualPlayers[0].setColor(c);
                 break;
 
             case COOP :
-                listLevel.clearTarget();
+                listLevel.clearTarget(); //Kills every target
+                //Default choices for knifes , colors and particles
                 Knife k1 = Knife.firstKnife.clone(mode.getOriginsVect()[0].clone(), 0, this);
                 Knife k2 = Knife.firstKnife.clone(mode.getOriginsVect()[1].clone(), 1, this);
                 BetterColor c1 = new BetterColor(false, Color.RED);
                 BetterColor c2 = new BetterColor(false, Color.RED);
                 Particle p1 = new TrigonometricParticle(100, k1.getPosition(),null);
                 Particle p2 = new TrigonometricParticle(100, k2.getPosition(),null);
+                //Select correct knife/color/particle for each player depending on their indexs
                 switch(cut1){
                     case 13 : {k1 = Knife.speedyKnife.clone(mode.getOriginsVect()[0].clone(), 0, this);break;}
                     default : {k1 = Knife.firstKnife.clone(mode.getOriginsVect()[0].clone(), 0, this);break;}
@@ -188,6 +191,7 @@ public class GameState {
                     default : {p2 = new TrigonometricParticle(100, k2.getPosition(),null);break;}
                 }
 
+                //Equips the knife/color/particle to each player
                 actualPlayers[0].setKnife(k1);
                 actualPlayers[1].setKnife(k2);
                 actualPlayers[0].setParticle(p1);
@@ -197,13 +201,15 @@ public class GameState {
                 break;
 
             case VERSUS :
-                listLevel.clearTarget();
+                listLevel.clearTarget(); //Kills every target
+                //Default knife/color/particle
                 Knife k1bis = Knife.firstKnife.clone(mode.getOriginsVect()[0].clone(), 0, this);
                 Knife k2bis = Knife.firstKnife.clone(mode.getOriginsVect()[1].clone(), 1, this);
                 BetterColor c1bis = new BetterColor(false, Color.RED);
                 BetterColor c2bis = new BetterColor(false, Color.RED);
                 Particle p1bis = new TrigonometricParticle(100, k1bis.getPosition(),null);
                 Particle p2bis = new TrigonometricParticle(100, k2bis.getPosition(),null);
+                //Select correct knife/color/particle for each player depending on their indexs
                 switch(cut1){
                     case 13 : {k1bis = Knife.speedyKnife.clone(mode.getOriginsVect()[0].clone(), 0, this);break;}
                     default : {k1bis = Knife.firstKnife.clone(mode.getOriginsVect()[0].clone(), 0, this);break;}
@@ -235,6 +241,7 @@ public class GameState {
                     default : {p2bis = new TrigonometricParticle(100, k2bis.getPosition(),null);break;}
                 }
 
+                //Equips the knife/color/particle to each player
                 actualPlayers[0].setKnife(k1bis);
                 actualPlayers[1].setKnife(k2bis);
                 actualPlayers[0].setParticle(p1bis);
@@ -245,14 +252,13 @@ public class GameState {
                 break;
 
             case FOLLOWMODE :
-                /*
-                 * J'attribue une valeur de OriginVect arbitraire pour le mode follow, il sera changé plus tard en fonction de la classe GameMode
-                */
-                listLevel.clearTarget();
-                Straight temporaryOriginStraight = new Straight(new Coord((int) Board.tailleEcran.getWidth()/2-LoadImage.couteau.getSprite().getWidth()/2, (int) Board.tailleEcran.getHeight()-LoadImage.couteau.getSprite().getHeight()), new Coord((int) Board.tailleEcran.getWidth()/2-LoadImage.couteau.getSprite().getWidth()/2, (int) Board.tailleEcran.getHeight()-LoadImage.couteau.getSprite().getWidth()));
+                listLevel.clearTarget(); //Kills every target
+                Straight temporaryOriginStraight = new Straight(new Coord((int) Board.tailleEcran.getWidth()/2-LoadImage.couteau.getSprite().getWidth()/2, (int) Board.tailleEcran.getHeight()-LoadImage.couteau.getSprite().getHeight()), new Coord((int) Board.tailleEcran.getWidth()/2-LoadImage.couteau.getSprite().getWidth()/2, (int) Board.tailleEcran.getHeight()-LoadImage.couteau.getSprite().getWidth())); //Helps to define the spawn
+                //Default knife/color/particle
                 Knife kbis = Knife.speedyKnife.clone(temporaryOriginStraight, 0, this);
                 BetterColor cbis = new BetterColor(false, Color.RED);
                 Particle pbis = new TrigonometricParticle(100, kbis.getPosition(),null);
+                //Select correct knife/color/particle for each player depending on their indexs
                 switch(cut1){
                     case 13 : {kbis = Knife.speedyKnife.clone(temporaryOriginStraight, 0, this);break;}
                     default : {kbis = Knife.firstKnife.clone(temporaryOriginStraight, 0, this);break;}
@@ -268,6 +274,8 @@ public class GameState {
                     case 8 : {pbis = new RandomParticle(100, kbis.getPosition(), null);break;}
                     default : {pbis = new TrigonometricParticle(100, kbis.getPosition(),null);break;}
                 }
+
+                //Equips the knife/color/particle to each player
                 actualPlayers[0].setKnife(kbis);
                 actualPlayers[0].setParticle(pbis);
                 actualPlayers[0].setColor(cbis);
@@ -275,7 +283,7 @@ public class GameState {
                 break;
         }
         ciblesActives = new ArrayList<Target>();
-        for (Target t : listLevel.getTargets()){
+        for (Target t : listLevel.getTargets()){ //Adds every target from the current level
             t.setGameState(this);
             ciblesActives.add(t.clone());
         }
@@ -283,29 +291,26 @@ public class GameState {
     }
 
     /**
-     * Fonction update(), qui met à jour le model du jeu, elle sera appelée dans le timer de rafraichissement
-     * doit : 
-     *  -mettre en place les déplacements (appeler les fonctions de déplacements sur tout les objets)
-     *  -
+     * Keeps the game going at every call of this function
      */ 
     public void update() {
         for(int i = 0; i < actualPlayers.length; i++) {
-            //déplace les couteaux (mise à jour des coord)
+            //Moves the knifes
             actualPlayers[i].getKnife().moveRotation();
             actualPlayers[i].getKnife().move();
             for(int j = 0; j < ciblesActives.size(); j++) {
-                //vérifie les collisions couteau/cible
-                if(actualPlayers[i].getKnife().collision(ciblesActives.get(j)) && !(ciblesActives.get(j).getTouched())){
-                    CollisionCouteauCible(actualPlayers[i] , ciblesActives.get(j));
-                    ciblesActives.get(j).targetCollision();
-                    j--;
-                    actualPlayers[i].getKnife().knifeCollision();
+                //Verifies knife/target collisions
+                if(actualPlayers[i].getKnife().collision(ciblesActives.get(j)) && !(ciblesActives.get(j).getTouched())){ //If there is a collision and the target is vulnerable
+                    CollisionCouteauCible(actualPlayers[i] , ciblesActives.get(j)); //Gives money/combo/points
+                    ciblesActives.get(j).targetCollision(); //Does the target collision
+                    j--; //Doesn't get an index out of bounds
+                    actualPlayers[i].getKnife().knifeCollision(); //Does the knife collision
                 }
             }
             for(int j = 0; j < actualPlayers.length; j++) {
-                //vérifie les collisions couteau/couteau
+                //verifies the knife/knife collision
                 if(actualPlayers[i].getKnife().collision( actualPlayers[j].getKnife())){
-                    if(i!=j){
+                    if(i!=j){ //If the knifes are different
                         actualPlayers[i].getKnife().knifeCollision();
                         actualPlayers[j].getKnife().knifeCollision();
                     }
@@ -314,14 +319,14 @@ public class GameState {
         }
 
         for(int i = 0; i < ciblesActives.size(); i++) {
-            //déplace les cibles
+            //Moves every target
             ciblesActives.get(i).move();
         }
-        newTargets();
+        newTargets(); //Adds new targets (the function sees if there are targets left)
     }
     
 
-    /*
+    /**
      * function allowing only a small part of the game to be updated (used for the slow motion effect when destroying a target)
      */
     public void partielUpdate(){
@@ -363,39 +368,54 @@ public class GameState {
         }
     }
 
+    /**
+     * @param x1 : x of the first point
+     * @param x2 : x of the second point
+     * @param y1 : y of the first point
+     * @param y2 : y of the second point
+     * @return a random straight
+     */
     public static Straight randomStraight(int x1, int x2 , int y1, int y2){
+        //Get random numbers
         int x = getRandomNumber(x1,x2);
         int y = getRandomNumber(y1,y2);
         int xbis = getRandomNumber(x1,x2);
         int ybis = getRandomNumber(y1,y2);
-        while(Math.sqrt(Math.pow((x-xbis),2)+Math.pow((y-ybis),2))<100){
+        while(Math.sqrt(Math.pow((x-xbis),2)+Math.pow((y-ybis),2))<100){ //While the straight is too small , finds a new straight
             x = getRandomNumber(x1,x2);
             y = getRandomNumber(y1,y2);
             xbis = getRandomNumber(x1,x2);
             ybis = getRandomNumber(y1,y2);
         }
-        Coord pos1 = new Coord(x,y);
+        Coord pos1 = new Coord(x,y); //Creates a new point
         Coord pos2 = new Coord(xbis,ybis);
-        return(new Straight(pos1.clone(), pos2.clone()));
+        return(new Straight(pos1.clone(), pos2.clone())); //Returns the random new straight
     }
 
+    /**
+     * Spawn the right target between the coordinates given in argument
+     * @param x1 : x of the first point
+     * @param x2 : x of the second point
+     * @param y1 : y of the first point
+     * @param y2 : y of the second point
+     */
     public void spawnTarget(int x1 , int x2 , int y1 , int y2){
-        Target newTarget;
+        Target newTarget; //Target added
         switch(getGameMode()) {
             case VERSUS :
-                newTarget = Target.initialiseTarget(selectTargetTwoPlayer(), randomStraight(x1,x2,y1,y2));
-                newTarget.setGameState(this);
-                addTargets(newTarget);
+                newTarget = Target.initialiseTarget(selectTargetTwoPlayer(), randomStraight(x1,x2,y1,y2)); //Creates a new target with right player and a random straight
+                newTarget.setGameState(this); //Gives the target this gamestate
+                addTargets(newTarget); //Adds the target to the game
                 break;
 
             case SOLO :
-                newTarget = Target.initialiseTarget(0, randomStraight(x1,x2,y1,y2));
+                newTarget = Target.initialiseTarget(0, randomStraight(x1,x2,y1,y2)); //Creates a new target with a random straight
                 newTarget.setGameState(this);
                 addTargets(newTarget);
                 break;
 
             case COOP :
-                newTarget = Target.initialiseTarget(-1, randomStraight(x1,x2,y1,y2));
+                newTarget = Target.initialiseTarget(-1, randomStraight(x1,x2,y1,y2)); //Creates a new golden target
                 newTarget.setGameState(this);
                 addTargets(newTarget);
                 break;
@@ -404,22 +424,25 @@ public class GameState {
                 int x = getRandomNumber((int)(Board.tailleEcran.getWidth()/19.2),(int)(Board.tailleEcran.getWidth()/1.05));
                 int y = getRandomNumber(0, (int)(Board.tailleEcran.getHeight()/8));
                 Coord pos1 = new Coord(x,y);
-                newTarget = Target.initialiseTarget(0, new Straight(pos1.clone(), new Coord(x, (int)Board.tailleEcran.getHeight() + 100)));
+                newTarget = Target.initialiseTarget(0, new Straight(pos1.clone(), new Coord(x, (int)Board.tailleEcran.getHeight() + 100))); //Creates a new target with a falling pattern
                 newTarget.setGameState(this);
-                newTarget.setDeplacementSpeed(1);
+                newTarget.setDeplacementSpeed(1); //Sets the speed of the target to 1
                 addTargets(newTarget);
                 break;
         }
     }
 
+    /**
+     * Adds new target to the game if needed
+     */
     public void newTargets(){
         double w = Board.tailleEcran.getWidth();
         double h = Board.tailleEcran.getHeight();
         switch(getGameMode()){
             case SOLO :
-                if (ciblesActives.isEmpty()){
+                if (ciblesActives.isEmpty()){ //If there is no target left
                     listLevel.nextLevel();
-                    for (Target t : listLevel.getTargets()){
+                    for (Target t : listLevel.getTargets()){ //Goes to the next level
                         t.setGameState(this);
                         ciblesActives.add(t.clone());
                     }
@@ -428,49 +451,54 @@ public class GameState {
 
             case COOP :
                 if(getCiblesActives().size()<1){
-                    spawnTarget((int)(w/19.2),(int) (w/1.05),(int)(h/21.6), (int)(h/3));
+                    spawnTarget((int)(w/19.2),(int) (w/1.05),(int)(h/21.6), (int)(h/3)); //Spawns a golden target
                 }
                 break;
 
             case VERSUS :
-                if(getCiblesActives().size()<3){
-                    switch(selectTargetTwoPlayer()){
-                        case 0 : spawnTarget((int)(w/19.2),(int)(w/3.56),(int)(h/21.6), (int) (h/3));break;
-                        case 1 : spawnTarget((2*(int) w/3),(int)(w/1.07),(int)(h/21.6), (int)(h/3));break;
-                        case -1 : break;
+                if(getCiblesActives().size()<3){ //If there are not enought targets for every player
+                    switch(selectTargetTwoPlayer()){ //Creates a target
+                        case 0 : spawnTarget((int)(w/19.2),(int)(w/3.56),(int)(h/21.6), (int) (h/3));break; //For the player 1
+                        case 1 : spawnTarget((2*(int) w/3),(int)(w/1.07),(int)(h/21.6), (int)(h/3));break; //For the player 2
+                        case -1 : break; //We don't create golden targets here
                     }
                 }
                 break;
 
             case FOLLOWMODE:
-                if(getCiblesActives().size() < 5) {
+                if(getCiblesActives().size() < 5) { //There are always 5 targets
                     spawnTarget(100,(int) Board.tailleEcran.getWidth() - 100, 50, (int) Board.tailleEcran.getHeight()/2-900);
                 }
                 break;
         }
     }
 
+    /**
+     * Gives points and combo the player depending on the target hit
+     * @param p : player
+     * @param t : target
+     */
     public void CollisionCouteauCible(Players p , Target t) {
         switch (getGameMode()) {
             case SOLO:
                 p.incrementCombo(1);
-                p.incrementScore(p.getCombo()>3 ? 2+p.getCombo()*2 : p.getCombo());
+                p.incrementScore(p.getCombo()>3 ? 2+p.getCombo()*2 : p.getCombo()); //The bigger the combo is , the more points we get
                 break;
             case VERSUS:
-                if (p.getPlayerNumber() == t.getPlayerNumber()){
+                if (p.getPlayerNumber() == t.getPlayerNumber()){ //If the player hit its target
                     p.incrementCombo(1);
                     p.incrementScore(p.getCombo()>3 ? 2+p.getCombo()*2 : p.getCombo());
-                } else if (t.getPlayerNumber() == -1){
+                } else if (t.getPlayerNumber() == -1){ //If the player hit a golden target
                     p.incrementCombo(1);
-                    p.incrementScore(p.getCombo()*4);
-                } else {
+                    p.incrementScore(p.getCombo()*4); //Gets a bigger combo with a golden combo
+                } else { //If the target hit an enemy's target
                     p.setCombo(0);
                     p.incrementScore(-2);
                 }
                 break;
             case COOP :
                 p.incrementCombo(1);
-                p.incrementScore(p.getCombo()*4);               
+                p.incrementScore(p.getCombo()*4);
                 break;
 
             case FOLLOWMODE:
@@ -478,28 +506,28 @@ public class GameState {
                 p.incrementScore(p.getCombo());
                 break;
         }
-        if (getGameMode() != GameMode.FOLLOWMODE) {
+        if (getGameMode() != GameMode.FOLLOWMODE) { //Gives money except in followmode
             p.incrementCurrency(p.getCombo()>3 ? 2+p.getCombo()*2 : p.getCombo());
         }
-        updateCurrency(p.getCurrency()); 
+        updateCurrency(p.getCurrency()); //Write the current money in CurrencyData
     }
     
 
     /**
-     * @return true and sets the max score of player's if a player has no more lives.
+     * @return true and sets the max score of the player if a player has no more lives.
      */
     public boolean getFinished(){
-        for (Players p:actualPlayers){
-            if (p.getLives()>0){
-                return false;
+        for (Players p:actualPlayers){ //For every player
+            if (p.getLives()>0){ //If the player is alive
+                return false; //The game isn't finished
             }
         }
-        if (gameMode != GameMode.COOP) {
+        if (gameMode != GameMode.COOP) { //In coop , the highscore is a sum of both player scores
             for (Players p:actualPlayers){
-                if (p.getScore() > maxScore){
-                    try {
+                if (p.getScore() > maxScore){ //If we beat the highest score
+                    try { //Writes it in the scoreData
                         Scanner scanData = new Scanner(new File(Window.BASE+"Data/ScoreData"));
-                        int[] tabScoreMax = {Integer.valueOf(scanData.nextLine().split(":")[1]), Integer.valueOf(scanData.nextLine().split(":")[1]), Integer.valueOf(scanData.nextLine().split(":")[1]), Integer.valueOf(scanData.nextLine().split(":")[1])};
+                        int[] tabScoreMax = {Integer.valueOf(scanData.nextLine().split(":")[1]), Integer.valueOf(scanData.nextLine().split(":")[1]), Integer.valueOf(scanData.nextLine().split(":")[1]), Integer.valueOf(scanData.nextLine().split(":")[1])}; //List of max scores by game mode
                         scanData.close();
                         PrintWriter writerDataScore = new PrintWriter(Window.BASE+"Data/ScoreData");
                         for (int i = 0; i<tabScoreMax.length; i++){
@@ -517,7 +545,7 @@ public class GameState {
                             PrintWriter writerDataScore = new PrintWriter(Window.BASE+"Data/ScoreData");
                             for (GameMode g:GameMode.values()){
                                 if (g==gameMode){
-                                    writerDataScore.println(gameMode+":"+p.getScore());
+                                    writerDataScore.println(gameMode+":"+p.getScore()); //If there is no such file , the max score is our current score
                                 } else {
                                     writerDataScore.println(g + ":" + 0);
                                 }
@@ -532,12 +560,12 @@ public class GameState {
                     }
                 }
             }
-        } else {
+        } else { //In coop game mode
             int n = 0;
             for(Players p : actualPlayers) {
-                n += p.getScore();
+                n += p.getScore(); //Sum of both player's score
             }
-            if (n > maxScore) {
+            if (n > maxScore) { //If their score beat the highest score , we write it in ScoreData
                 try {
                     Scanner scanData = new Scanner(new File(Window.BASE+"Data/ScoreData"));
                     int[] tabScoreMax = {Integer.valueOf(scanData.nextLine().split(":")[1]), Integer.valueOf(scanData.nextLine().split(":")[1]), Integer.valueOf(scanData.nextLine().split(":")[1]), Integer.valueOf(scanData.nextLine().split(":")[1])};
@@ -576,6 +604,10 @@ public class GameState {
         return true;
     }
 
+    /**
+     * Adds currency to the last saved currency and rewrites it in CurrencyData
+     * @param currency : money added to the savec currency
+     */
     public static void updateCurrency(int currency) {
         try {
 
@@ -583,22 +615,22 @@ public class GameState {
             String line = reader.readLine();
             reader.close();
 
-            int currentCurrency = 0;
+            int currentCurrency = 0; //Currency saved
             if (line != null) {
                 String[] parts = line.split(":");
                 if (parts.length == 2 && parts[0].equals("CURRENCY")) {
-                    currentCurrency = Integer.parseInt(parts[1]);
+                    currentCurrency = Integer.parseInt(parts[1]); //We get the data from CurrencyData
                 }
             }
 
-            int updatedCurrency = currentCurrency + currency;
+            int updatedCurrency = currentCurrency + currency; //New currency
 
             PrintWriter writer = new PrintWriter(new FileWriter(Window.BASE + "Data/CurrencyData"));
-            writer.println("CURRENCY:" + updatedCurrency);
+            writer.println("CURRENCY:" + updatedCurrency); //Rewrites the currency in CurrencyData
             writer.close();
             
         } catch (NoSuchElementException|FileNotFoundException e) {
-            try{
+            try{ //If there is no such file , our current currency is the currency we just added
                 (new File(Window.BASE+"Data/CurrencyData")).createNewFile();
                 PrintWriter writerDataScore = new PrintWriter(Window.BASE+"Data/CurrencyData");
                 writerDataScore.println("CURRENCY:" + currency);
