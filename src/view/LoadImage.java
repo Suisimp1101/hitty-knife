@@ -123,4 +123,13 @@ public class LoadImage {
     public static LoadImage endMenuVs2 = new LoadImage("Image/endscreenVS2.png", (int)(screenWidth),  (int)(screenHeight)); 
     public static LoadImage endMenuFollow = new LoadImage("Image/endscreenFollow.png", (int)(screenWidth),  (int)(screenHeight));           //image de fond de l'écran de fin du mode Follow
     public static LoadImage menuSelection = new LoadImage("Image/MenuSelection.png", (int)(screenWidth), (int)(screenHeight));
+    public static LoadImage previous = new LoadImage("Buttons/previous.png", (int)(screenWidth), (int)(screenHeight));                  //image pour le bouton "prev" utilisé dans la boutique
+    public static LoadImage next = new LoadImage("Buttons/next.png", (int)(screenWidth), (int)(screenHeight));                          //image pour le bouton "next" utilisé dans la boutique
+    public static LoadImage randomColor = new LoadImage("Image/randomColor.png", (int)(screenWidth), (int)(screenHeight));              //images pour indiquer les couleurs des particules dans la boutique
+    public static LoadImage blue = new LoadImage("Image/blue.png", (int)(screenWidth), (int)(screenHeight));
+    public static LoadImage red = new LoadImage("Image/red.png", (int)(screenWidth), (int)(screenHeight));
+    public static LoadImage green = new LoadImage("Image/green.png", (int)(screenWidth), (int)(screenHeight));
+    public static LoadImage trigoParticle = new LoadImage("Image/trigo.png", (int)(screenWidth), (int)(screenHeight));                  //images pour indiquer les particules dans la boutique
+    public static LoadImage roundParticle = new LoadImage("Image/round.png", (int)(screenWidth), (int)(screenHeight));
+    public static LoadImage randomParticle = new LoadImage("Image/random.png", (int)(screenWidth), (int)(screenHeight));
 }

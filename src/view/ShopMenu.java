@@ -27,6 +27,8 @@ public class ShopMenu extends JPanel {
     private int currency;
     private int index = 0;
     private ImageIcon chosenPlayerImage = new ImageIcon(Window.BASE+Window.TEXTUREPACK+"Image/Joueur1.png");
+    private ImageIcon previous = new ImageIcon(Window.BASE+Window.TEXTUREPACK+"Buttons/previous.png");
+    private ImageIcon next = new ImageIcon(Window.BASE+Window.TEXTUREPACK+"Buttons/next.png");
     private Purchasable[] products = Purchasable.values();
     private int[] availableList = new int[products.length+6];
     int choosingPlayer = 0;
@@ -126,7 +128,7 @@ public class ShopMenu extends JPanel {
             }
         });
 
-        leftarrow = new JLabel(new ImageIcon(Window.BASE+Window.TEXTUREPACK+"Buttons/play.png"));
+        leftarrow = new JLabel(previous);
         leftarrow.setVisible(true);
         leftarrow.addMouseListener(new MouseAdapter() {
             public void mouseClicked(MouseEvent e) {
@@ -240,7 +242,7 @@ public class ShopMenu extends JPanel {
             }
         });
 
-        rightarrow = new JLabel(new ImageIcon(Window.BASE+Window.TEXTUREPACK+"Buttons/play.png"));
+        rightarrow = new JLabel(next);
         rightarrow.setVisible(true);
         rightarrow.addMouseListener(new MouseAdapter() {
             public void mouseClicked(MouseEvent e) {

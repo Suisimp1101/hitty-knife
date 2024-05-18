@@ -5,13 +5,13 @@ import src.view.LoadImage;
 import src.view.Window;
 
 public enum Purchasable {
-    TRIGOPARTICLE(0, new LoadImage("Buttons/FollowButton.png", (int)(Board.tailleEcran.getWidth()/5.49), (int)(Board.tailleEcran.getHeight()/4.32)), "Trigonometric particle"),
-    ROUNDPARTICLE(5000, new LoadImage("Buttons/VSButton.png", (int)(Board.tailleEcran.getWidth()/5.49), (int)(Board.tailleEcran.getHeight()/4.32)), "Round particle"),
-    RANDOMPARTICLE(10000, new LoadImage("Buttons/CoopButton.png", (int)(Board.tailleEcran.getWidth()/5.49), (int)(Board.tailleEcran.getHeight()/4.32)), "Random particle"),
-    RANDOMCOLOR(4000, new LoadImage("Buttons/SoloButton.png", (int)(Board.tailleEcran.getWidth()/5.49), (int)(Board.tailleEcran.getHeight()/4.32)), "Random color"),
-    REDCOLOR(0, new LoadImage("Image/GoldenTarget.png", (int)(Board.tailleEcran.getWidth()/15.36), (int)(Board.tailleEcran.getHeight()/8.64)), "Red color"),
-    BLUECOLOR(1000, new LoadImage("Image/BlueTarget.png", (int)(Board.tailleEcran.getWidth()/15.36), (int)(Board.tailleEcran.getHeight()/8.64)), "Blue color"),
-    GREENCOLOR(1000, new LoadImage("Image/Target.png", (int)(Board.tailleEcran.getWidth()/15.36), (int)(Board.tailleEcran.getHeight()/8.64)), "Green color"),
+    TRIGOPARTICLE(0, new LoadImage("Image/trigo.png", (int)(Board.tailleEcran.getWidth()/10.98), (int)(Board.tailleEcran.getHeight()/8.64)), "Trigonometric particle"),
+    ROUNDPARTICLE(5000, new LoadImage("Image/round.png", (int)(Board.tailleEcran.getWidth()/10.98), (int)(Board.tailleEcran.getHeight()/8.64)), "Round particle"),
+    RANDOMPARTICLE(10000, new LoadImage("Image/random.png", (int)(Board.tailleEcran.getWidth()/10.98), (int)(Board.tailleEcran.getHeight()/8.64)), "Random particle"),
+    RANDOMCOLOR(4000, new LoadImage("Image/randomColor.png", (int)(Board.tailleEcran.getWidth()/15.36), (int)(Board.tailleEcran.getHeight()/8.64)), "Random color"),
+    REDCOLOR(0, new LoadImage("Image/red.png", (int)(Board.tailleEcran.getWidth()/15.36), (int)(Board.tailleEcran.getHeight()/8.64)), "Red color"),
+    BLUECOLOR(1000, new LoadImage("Image/blue.png", (int)(Board.tailleEcran.getWidth()/15.36), (int)(Board.tailleEcran.getHeight()/8.64)), "Blue color"),
+    GREENCOLOR(1000, new LoadImage("Image/green.png", (int)(Board.tailleEcran.getWidth()/15.36), (int)(Board.tailleEcran.getHeight()/8.64)), "Green color"),
     SPEEDYKNIFE(1500, new LoadImage("Image/BlueKnife.png", (int)(Board.tailleEcran.getWidth()/15),(int)(Board.tailleEcran.getHeight()/8.44)), "SpeedyKnife"),
     DEFAULTKNIFE(0, LoadImage.couteau, "Default knife");
 
