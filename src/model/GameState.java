@@ -135,9 +135,9 @@ public class GameState {
                 }
                 switch(color1){
                     case 9 : {c= new BetterColor(true, null);break;}
-                    case 11 : {c= new BetterColor(false, Color.BLUE);break;}
-                    case 12 : {c= new BetterColor(false, Color.GREEN);break;}
-                    default : {c = new BetterColor(false, Color.RED);break;}
+                    case 11 : {c= new BetterColor(false, new Color(66, 81, 245));break;}
+                    case 12 : {c= new BetterColor(false, new Color(66, 245, 129));break;}
+                    default : {c = new BetterColor(false, new Color(245, 66, 66));break;}
                 }
                 switch(particle1){
                     case 7 : {p = new RoundParticle(100, k.getPosition(), null);break;}
