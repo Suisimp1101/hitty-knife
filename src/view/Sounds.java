@@ -4,12 +4,19 @@ import java.io.File;
 import java.io.IOException;
 import javax.sound.sampled.*;
 
+/**
+ * Sounds class handles loading, playing, and controlling audio clips for the application.
+ */
 public class Sounds {
     // Declare static Clip variables for different sounds
     private static Clip Start, Mode, LevelOne, TwoPlayers, Selected, KnifeThrow, KnifeThrowTwo, TargetHit, TargetDestroyed, Pause;
     private static boolean isMuted = false; //Mute flag
     private static final float DEFAULT_VOLUME = 1.0f; //Default volume for all sounds
-    private Sounds() {} // Private constructor to prevent instantiation
+
+    /**
+     * Private constructor to prevent instantiation.
+     */
+    private Sounds() {}
 
     
     // Static block to load sound clips
@@ -29,7 +36,15 @@ public class Sounds {
             e.printStackTrace();
         }
     }
-      // Method to load a Clip from a file path
+    /**
+     * Loads a Clip from the specified file path.
+     *
+     * @param path the path to the audio file.
+     * @return the loaded Clip.
+     * @throws LineUnavailableException if a line cannot be opened.
+     * @throws UnsupportedAudioFileException if the audio file format is not supported.
+     * @throws IOException if an I/O error occurs.
+     */
     private static Clip loadClip(String path) throws LineUnavailableException, UnsupportedAudioFileException, IOException {
         File file = new File(Window.BASE + Window.TEXTUREPACK + path); // Create a File object using the base directory, texture pack, and the provided path
         AudioInputStream audioStream = AudioSystem.getAudioInputStream(file); // Get an audio input stream from the specified file
@@ -39,15 +54,21 @@ public class Sounds {
         return clip;
     }
 
-    // Singleton instance of Sounds
+    /**
+     * Singleton instance of the Sounds class.
+     */
     public static final Sounds SOUND = new Sounds();
 
-     // Toggle mute state
+    /**
+     * Toggles the mute state of the sound system.
+     */
     public static void toggleMute() {
         isMuted = !isMuted;
     }
 
-    // Plays the music clip on loop if not muted 
+    /**
+     * Plays the start music.
+     */
     public static void playStartSound(){
         if (!isMuted && Start != null) {
             Start.setFramePosition(0); // Put the clip at the very beginning of the sound 
@@ -55,52 +76,75 @@ public class Sounds {
             Start.start(); // Starts the clip to play the sound
         }
     }
-    // Stops the sounds
+
+    /**
+     * Stops the start music.
+     */
     public static void stopStartSound(){
         if (Start != null)
         Start.stop(); // Stops the clip to stop the sound
     }
 
+    /**
+     * Plays the TwoPlayers music.
+     */
     public static void playTwoPlayersSound(){
         if (!isMuted && TwoPlayers != null) {
-            Start.setFramePosition(0);
+            TwoPlayers.setFramePosition(0);
             TwoPlayers.loop(Clip.LOOP_CONTINUOUSLY);
             TwoPlayers.start();
         }
     }
 
+    /**
+     * Stops the TwoPlayers music.
+     */
     public static void stopTwoPlayersSound(){
         if (TwoPlayers != null)
         TwoPlayers.stop();
     }
 
+    /**
+     * Plays the LevelOne music.
+     */
     public static void playLevelOneSound(){
         if (!isMuted && TwoPlayers != null) {
-            Start.setFramePosition(0);
-            TwoPlayers.loop(Clip.LOOP_CONTINUOUSLY);
-            TwoPlayers.start();
+            LevelOne.setFramePosition(0);
+            LevelOne.loop(Clip.LOOP_CONTINUOUSLY);
+            LevelOne.start();
         }
     }
 
+    /**
+     * Stops the LevelOne music.
+     */
     public static void stopLevelOneSound(){
-        if (TwoPlayers != null)
-        TwoPlayers.stop();
+        if (LevelOne != null)
+        LevelOne.stop();
     }
 
+    /**
+     * Plays the Mode music.
+     */
     public static void playModeSound(){
         if (!isMuted && Mode != null) {
-            Start.setFramePosition(0);
+            Mode.setFramePosition(0);
             Mode.loop(Clip.LOOP_CONTINUOUSLY);
             Mode.start();
         }
     }
 
+    /**
+     * Stops the Mode music.
+     */
     public static void stopModeSound(){
         if (Mode != null)
         Mode.stop();
     }
 
-    // Plays the sfx clip once if not muted
+    /**
+     * Plays the KnifeThrow sfx.
+     */
     public static void playKnifeThrowSound() {
         if (!isMuted && KnifeThrow != null) {
             try {
@@ -112,6 +156,9 @@ public class Sounds {
         }
     }
 
+    /**
+     * Plays the KnifeThrowTwo sfx.
+     */
     public static void playKnifeThrowTwoSound() {
         if (!isMuted && KnifeThrowTwo != null) {
             try {
@@ -123,6 +170,9 @@ public class Sounds {
         }
     }
 
+    /**
+     * Plays the TargetHit sfx.
+     */
     public static void playTargetHitSound() {
         if (!isMuted && TargetHit != null) {
             try {
@@ -134,6 +184,9 @@ public class Sounds {
         }
     }
 
+    /**
+     * Plays the TargetDestroyed sfx.
+     */
     public static void playTargetDestroyedSound() {
         if (!isMuted && TargetDestroyed != null) {
             try {
@@ -145,6 +198,9 @@ public class Sounds {
         }
     }
 
+    /**
+     * Plays the Selected sfx.
+     */
     public static void playSelectedSound() {
         if (!isMuted && Selected != null) {
             try {
@@ -156,6 +212,9 @@ public class Sounds {
         }
     }
 
+    /**
+     * Plays the Pause sfx.
+     */
     public static void playPauseSound() {
         if (!isMuted && Pause != null) {
             try {
@@ -167,7 +226,9 @@ public class Sounds {
         }
     }
 
-    // Stops all sounds
+    /**
+     * Stops all currently playing sounds.
+     */
     public static void stopAllSounds() {
         Clip[] clips = {Start, Mode, LevelOne, TwoPlayers, Selected, KnifeThrow, KnifeThrowTwo, TargetHit, TargetDestroyed, Pause}; // Goes through all the clips
         for (Clip clip : clips) {
@@ -175,15 +236,23 @@ public class Sounds {
         }
     }
 
-    // Adjusts volume for a specified clip
+    /**
+     * Adjusts the volume for a specified clip.
+     *
+     * @param clip the clip whose volume is to be adjusted.
+     * @param volume the new volume level (0.0 to 1.0).
+     */
     public static void adjustVolume(Clip clip, float volume) {
         if (clip == null) return;
         FloatControl control = (FloatControl) clip.getControl(FloatControl.Type.MASTER_GAIN); // Obtain the FloatControl for the clip, which is used to manipulate the volume level of the audio
         float dB = (float) (Math.log(volume) / Math.log(10.0) * 20.0); // Converts the volume to a decibel value, approriate for volume control
         control.setValue(dB); // Sets the volume level for the specified clip
     }
-
-    // Adjusts volume for all music clips
+    /**
+     * Adjusts the volume for all music clips.
+     *
+     * @param volume the new volume level (0.0 to 1.0).
+     */
     public static void adjustVolumeForAllMusic(float volume) {
         Clip[] clips = {Start, Mode, LevelOne, TwoPlayers};  // Goes through all the music clips
         for (Clip clip : clips) {
@@ -195,7 +264,11 @@ public class Sounds {
         }
     }
 
-    // Adjusts volume for all sound effects clips
+    /**
+     * Adjusts the volume for all sfx clips.
+     *
+     * @param volume the new volume level (0.0 to 1.0).
+     */
     public static void adjustVolumeForAllSfx(float volume) {
         Clip[] clips = {Selected, KnifeThrow, KnifeThrowTwo, TargetHit, TargetDestroyed, Pause}; // Goes through all the sfx clips
         for (Clip clip : clips) {
@@ -207,7 +280,11 @@ public class Sounds {
         }
     }
 
-        // Reset volume of a specific clip to default
+    /**
+     * Resets the volume of a specified clip to the default level.
+     *
+     * @param clip the clip whose volume is to be reset.
+     */
     public static void resetVolume(Clip clip) {
         adjustVolume(clip, DEFAULT_VOLUME); // Adjusts the volume for the specified clip to the default value
     }

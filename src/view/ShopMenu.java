@@ -305,7 +305,7 @@ public class ShopMenu extends JPanel {
     @Override
     public void paintComponent(Graphics g) {
         super.paintComponent(g);
-        g.drawImage(LoadImage.defaultBackground.getSprite(), 0, 0, null);
+        g.drawImage(LoadImage.shopBackground.getSprite(), 0, 0, null);
         drawShop(g);
         player.setIcon(chosenPlayerImage);
         place1.setIcon(new ImageIcon(products[index].getPurchasableImage().getSprite()));
