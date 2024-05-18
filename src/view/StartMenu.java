@@ -19,43 +19,43 @@ import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
 
 public class StartMenu extends JPanel{
-    private final ImageIcon startIcon = new ImageIcon(Window.BASE+Window.TEXTUREPACK+"Buttons/play.png");
-    private final ImageIcon startSelectedIcon = new ImageIcon(Window.BASE+Window.TEXTUREPACK+"Buttons/selectedPlay.png");
+    private ImageIcon startIcon;
+    private ImageIcon startSelectedIcon;
 
-    private final ImageIcon shopIcon = new ImageIcon(Window.BASE+Window.TEXTUREPACK+"Buttons/play.png");
-    private final ImageIcon shopSelectedIcon = new ImageIcon(Window.BASE+Window.TEXTUREPACK+"Buttons/selectedPlay.png");
-    private final ImageIcon exitIcon = new ImageIcon(Window.BASE+Window.TEXTUREPACK+"Buttons/exit.png");
-    private final ImageIcon exitSelectedIcon = new ImageIcon(Window.BASE+Window.TEXTUREPACK+"Buttons/selectedExit.png");
-    private final ImageIcon soundIcon = new ImageIcon(Window.BASE+Window.TEXTUREPACK+"Buttons/Volume.png");
-    private final ImageIcon soundSelectedIcon = new ImageIcon(Window.BASE+Window.TEXTUREPACK+"Buttons/selectedVolume.png");
+    private ImageIcon shopIcon;
+    private ImageIcon shopSelectedIcon;
 
-    private final JLabel start = new JLabel(startIcon);
+    private ImageIcon exitIcon;
+    private ImageIcon exitSelectedIcon;
 
-    private final JLabel shop = new JLabel(startIcon);
+    private ImageIcon soundIcon;
+    private ImageIcon soundSelectedIcon;
 
-    private final JLabel exit = new JLabel(exitIcon);
+    private final JLabel start = new JLabel();
 
-    private final JLabel soundButton = new JLabel(soundIcon);
+    private final JLabel shop = new JLabel();
+
+    private final JLabel exit = new JLabel();
+
+    private final JLabel soundButton = new JLabel();
 
     private final SoundsMenu soundsMenu = new SoundsMenu();
 
     private JComboBox<Path> texturePackComboBox = new JComboBox<>();
 
     public StartMenu(int width, int height) {
+        reloadStartMenuButtons();
         setLayout(null);
         setPreferredSize(new Dimension(width, height));
         setVisible(true);
 
-        start.setBounds((int)(width/2.23), (int)(height/1.69), (int)(width/14.59), (int)(height/37));
-        start.setVisible(true);
-        
-        start.setBounds((int)(width/2.23), (int)(height/1.69), (int)(width/14.59), (int)(height/37));
-        start.setVisible(true);        
+        start.setBounds((int)(width/2.23), (int)(height/1.80), (int)(width/14.59), (int)(height/37));
+        start.setVisible(true);     
 
         Sounds.playStartSound();
         add(start);
 
-        shop.setBounds((int)(width/2.23), (int)(height/1.80), (int)(width/14.59), (int)(height/37));
+        shop.setBounds((int)(width/2.23), (int)(height/1.69), (int)(width/14.59), (int)(height/37));
         shop.setVisible(true);
         Sounds.playStartSound();
         add(shop);
@@ -64,7 +64,7 @@ public class StartMenu extends JPanel{
         exit.setVisible(true);
         add(exit);
 
-        soundButton.setBounds((int) (width / 2.35), (int) (height / 1.49), 200, 25);
+        soundButton.setBounds((int) (width / 2.23), (int) (height / 1.49), 200, 25);
         soundButton.setVisible(true);
         add(soundButton);
 
@@ -119,9 +119,6 @@ public class StartMenu extends JPanel{
                 s.setVisible(false);
                 Window frame = (Window) SwingUtilities.getWindowAncestor(s);
                 frame.getContentPane().remove(s);
-                /*Board board = new Board(); // Create an instance of Board
-                frame.add(board);
-                board.requestFocusInWindow(); // Request focus for the Board component*/
                 frame.add(new ShopMenu(width, height));
                 Sounds.stopStartSound();
                 Sounds.playModeSound();
@@ -203,6 +200,30 @@ public class StartMenu extends JPanel{
     public void setTexturePack(Path dir) {
         Window.TEXTUREPACK = "TexturePacks/" + getTexturePack(dir) + "/";
         LoadImage.reloadAll();
+        reloadStartMenuButtons();
+        repaint();
+    }
+
+    /**
+     * loads or reloads the buttons' sprites
+     */
+    public void reloadStartMenuButtons() {
+        startIcon = new ImageIcon(LoadImage.playButton.getSprite());
+        startSelectedIcon = new ImageIcon(LoadImage.selectedPlayButton.getSprite());
+
+        shopIcon = new ImageIcon(LoadImage.shopButton.getSprite());
+        shopSelectedIcon = new ImageIcon(LoadImage.selectedShopButton.getSprite());
+
+        exitIcon = new ImageIcon(LoadImage.exitButton.getSprite());
+        exitSelectedIcon = new ImageIcon(LoadImage.selectedExitButton.getSprite());
+
+        soundIcon = new ImageIcon(LoadImage.volumeButton.getSprite());
+        soundSelectedIcon = new ImageIcon(LoadImage.selectedVolumeButton.getSprite());
+
+        start.setIcon(startIcon);
+        shop.setIcon(shopIcon);
+        exit.setIcon(exitIcon);
+        soundButton.setIcon(soundIcon);
     }
 
     /**

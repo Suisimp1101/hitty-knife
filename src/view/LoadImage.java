@@ -103,24 +103,39 @@ public class LoadImage {
     public static LoadImage blueTarget = new LoadImage("Image/BlueTarget.png", (int)(screenWidth/15.36), (int)(screenHeight/8.64));
     public static LoadImage goldenTarget = new LoadImage("Image/GoldenTarget.png", (int)(screenWidth/15.36), (int)(screenHeight/8.64));
     public static LoadImage defaultBackground = new LoadImage("Image/DefaultBackground.png", (int)screenWidth, (int)screenHeight);
+
     public static LoadImage background1 = new LoadImage("Image/background2.png", (int)(screenWidth), (int)(screenHeight));
     public static LoadImage menuPrincipal = new LoadImage("Image/menu_principal.png", (int)(screenWidth), (int)(screenHeight));
+    public static LoadImage menuSelection = new LoadImage("Image/MenuSelection.png", (int)(screenWidth), (int)(screenHeight));
+
+    public static LoadImage playButton = new LoadImage("Buttons/play.png", (int)(screenWidth/26), (int)(screenHeight/47));
+    public static LoadImage selectedPlayButton = new LoadImage("Buttons/selectedPlay.png", (int)(screenWidth/26), (int)(screenHeight/47));
+    public static LoadImage shopButton = new LoadImage("Buttons/Shop.png", (int)(screenWidth/26), (int)(screenHeight/47));
+    public static LoadImage selectedShopButton = new LoadImage("Buttons/selectedShop.png", (int)(screenWidth/26), (int)(screenHeight/47));
+    public static LoadImage exitButton = new LoadImage("Buttons/exit.png", (int)(screenWidth/26), (int)(screenHeight/47));
+    public static LoadImage selectedExitButton = new LoadImage("Buttons/selectedExit.png", (int)(screenWidth/26), (int)(screenHeight/47));
+    public static LoadImage volumeButton = new LoadImage("Buttons/Volume.png", (int)(screenWidth/26), (int)(screenHeight/47));
+    public static LoadImage selectedVolumeButton = new LoadImage("Buttons/SelectedVolume.png", (int)(screenWidth/26), (int)(screenHeight/47));
+    public static LoadImage resumeButton = new LoadImage("Buttons/Resume.png", (int)(screenWidth/26), (int)(screenHeight/47));
+    public static LoadImage selectedResumeButton = new LoadImage("Buttons/selectedResume.png", (int)(screenWidth/26), (int)(screenHeight/47));
+    public static LoadImage retryButton = new LoadImage("Buttons/Retry.png", (int)(screenWidth/26), (int)(screenHeight/47));
+    public static LoadImage selectedRetryButton = new LoadImage("Buttons/selectedRetry.png", (int)(screenWidth/26), (int)(screenHeight/47));
+    public static LoadImage menuButton = new LoadImage("Buttons/Menu.png", (int)(screenWidth/26), (int)(screenHeight/47));
+    public static LoadImage selectedMenuButton = new LoadImage("Buttons/selectedMenu.png", (int)(screenWidth/26), (int)(screenHeight/47));
+    
+
     public static LoadImage soloButton = new LoadImage("Buttons/SoloButton.png", (int)(screenWidth/5.49), (int)(screenHeight/4.32));
     public static LoadImage coopButton = new LoadImage("Buttons/CoopButton.png", (int)(screenWidth/5.49), (int)(screenHeight/4.32));
     public static LoadImage versusButton = new LoadImage("Buttons/VSButton.png", (int)(screenWidth/5.49), (int)(screenHeight/4.32));
     public static LoadImage followButton = new LoadImage("Buttons/FollowButton.png", (int)(screenWidth/5.49), (int)(screenHeight/4.32));
+
     public static LoadImage imgBOSS1 = new LoadImage("Image/boss1.png", (int)(screenWidth/9.6),  (int)(screenHeight/5.4));
     public static LoadImage imgHeart = new LoadImage("Image/coeur.png", -1, -1);
-    public static LoadImage resumeButton = new LoadImage("Buttons/Resume.png", (int)(screenWidth/10.21), (int)(screenHeight/23.48));
-    public static LoadImage selectedResumeButton = new LoadImage("Buttons/selectedResume.png", (int)(screenWidth/8.9), (int)(screenHeight/23.48));
-    public static LoadImage menuButton = new LoadImage("Buttons/Menu.png", (int)(screenWidth/16), (int)(screenHeight/23.48));
-    public static LoadImage selectedMenuButton = new LoadImage("Buttons/selectedMenu.png", (int)(screenWidth/12.97), (int)(screenHeight/23.48));
-    public static LoadImage exitButton = new LoadImage("Buttons/exit.png", (int)(screenWidth/16), (int)(screenHeight/23.48));
-    public static LoadImage selectedExitButton = new LoadImage("Buttons/selectedExit.png", (int)(screenWidth/12.97), (int)(screenHeight/23.48));
+
     public static LoadImage endMenuSolo = new LoadImage("Image/endscreenSolo.png", (int)(screenWidth),  (int)(screenHeight));               //image de fond de l'écran de fin du mode Solo
     public static LoadImage endMenuCoop = new LoadImage("Image/endscreenCoop.png", (int)(screenWidth),  (int)(screenHeight));               //image de fond de l'écran de fin du mode Coop
     public static LoadImage endMenuVs1 = new LoadImage("Image/endscreenVS1.png", (int)(screenWidth),  (int)(screenHeight));                   //image de fond de l'écran de fin du mode Versus
     public static LoadImage endMenuVs2 = new LoadImage("Image/endscreenVS2.png", (int)(screenWidth),  (int)(screenHeight)); 
     public static LoadImage endMenuFollow = new LoadImage("Image/endscreenFollow.png", (int)(screenWidth),  (int)(screenHeight));           //image de fond de l'écran de fin du mode Follow
-    public static LoadImage menuSelection = new LoadImage("Image/MenuSelection.png", (int)(screenWidth), (int)(screenHeight));
+
 }
