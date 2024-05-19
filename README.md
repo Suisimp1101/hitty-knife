@@ -1,9 +1,11 @@
-#L-Knife
+# L-Knife
 
-Bienvenu sur le projet du HittyKnife par Nils Vidal, Sagor Das, Jiahao Huang, Philippe-John Jacobo et Szpunar Daniel.
+Bienvenu sur L-Knife, le projet inspiré de HittyKnife par Nils Vidal, Sagor Das, Jiahao Huang, Philippe-John Jacobo et Daniel Szpunar.
+
+Vous pourrez trouver le rapport du projet dans le dossier actuel.
 
 
-Comment lancer le jeu : 
+## Comment lancer le jeu : 
     Soit en lançant le fichier L-Knife.jar
     Sinon : 
         1) (optionnel) installer la bonne version de java : "sudo apt install openjdk-21-jdk"
