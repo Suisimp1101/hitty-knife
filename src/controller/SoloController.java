@@ -5,7 +5,7 @@ import src.model.GameState;
 import src.view.Sounds;
 
 /*
-* Controller pour le mode Solo, permet de lancer le couteau en une pression sur espace
+* Controller for Solo mode, allows you to throw the knife with a press of space
 */
 public class SoloController implements KeyListener{
     GameState game;

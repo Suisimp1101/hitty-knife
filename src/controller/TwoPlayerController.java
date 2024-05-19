@@ -5,7 +5,7 @@ import src.model.GameState;
 import src.view.Sounds;
 
 /*
- * Controller pour les mode Coop et Versus, permet de lancer les couteaux en une pression sur 'a' ou 'p'
+ * Controller for Coop and Versus mode, allows you to throw knives with a press of 'a' or 'p'
 */
 public class TwoPlayerController implements KeyListener{
     GameState game;
