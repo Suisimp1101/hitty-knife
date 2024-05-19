@@ -16,18 +16,18 @@ import src.model.GameMode;
 import src.model.GameState;
 
 public class EndMenuFollow extends JPanel{
-    private final ImageIcon retryIcon = new ImageIcon(LoadImage.retryButton.getSprite());
+    private final ImageIcon retryIcon = new ImageIcon(LoadImage.retryButton.getSprite());               //add images for the buttons
     private final ImageIcon retrySelectedIcon = new ImageIcon(LoadImage.selectedRetryButton.getSprite());
     private final ImageIcon menuIcon = new ImageIcon(LoadImage.menuButton.getSprite());
     private final ImageIcon menuSelectedIcon = new ImageIcon(LoadImage.selectedMenuButton.getSprite());
     private final ImageIcon exitIcon = new ImageIcon(LoadImage.exitButton.getSprite());
     private final ImageIcon exitSelectedIcon = new ImageIcon(LoadImage.selectedExitButton.getSprite());
 
-    private final JLabel retry = new JLabel(retryIcon);
+    private final JLabel retry = new JLabel(retryIcon);                                                 //creation of buttons
     private final JLabel menu = new JLabel(menuIcon);
     private final JLabel exit = new JLabel(exitIcon);
 
-    private JLabel scoreText,HighscoreText;
+    private JLabel scoreText,HighscoreText;                                                             //creation of texts
     private Font font;
 
     public EndMenuFollow(int width, int height,GameState game){
@@ -43,21 +43,21 @@ public class EndMenuFollow extends JPanel{
             System.out.println(e.getMessage());
         }
 
-        retry.addMouseListener(new MouseAdapter() {
+        retry.addMouseListener(new MouseAdapter() {                                                     //detect any mouse action
             @Override
-            public void mouseClicked(MouseEvent e) {
-                Sounds.playSelectedSound();
-                Sounds.playLevelOneSound();
+            public void mouseClicked(MouseEvent e) {                                                    //launch the Follow game mode when clicked
+                Sounds.playSelectedSound();                                                             //play the "selected" sound
+                Sounds.playLevelOneSound();                                                             //relance la musique du mode Solo
                 initializeGame(GameMode.FOLLOWMODE);
             }
 
             @Override
-            public void mouseEntered(MouseEvent e) {
+            public void mouseEntered(MouseEvent e) {                                                    //when the cursor is on the button, change the button's image to its "selected" version
                 retry.setIcon(retrySelectedIcon);
             }
 
             @Override
-            public void mouseExited(MouseEvent e) {
+            public void mouseExited(MouseEvent e) {                                                     //when the cursor leaves the button, change the button's image to its normal version
                 retry.setIcon(retryIcon);
             }
 
@@ -65,45 +65,45 @@ public class EndMenuFollow extends JPanel{
 
         });
 
-        menu.addMouseListener(new MouseAdapter() {
+        menu.addMouseListener(new MouseAdapter() {                                                      //detect any mouse action
             @Override
-            public void mouseClicked(MouseEvent e) {
+            public void mouseClicked(MouseEvent e) {                                                    //close the actual menu and create a main menu when clicked
                 follow.setVisible(false);
                 Window frame = (Window) SwingUtilities.getWindowAncestor(follow);
                 frame.getContentPane().remove(follow);
-                frame.add(new StartMenu(width, height));
+                frame.add(new StartMenu(width, height));                                                //add the the main menu to the frame
             }
 
             @Override
-            public void mouseEntered(MouseEvent e) {
+            public void mouseEntered(MouseEvent e) {                                                    //when the cursor is on the button, change the button's image to its "selected" version
                 menu.setIcon(menuSelectedIcon);
             }
 
             @Override
-            public void mouseExited(MouseEvent e) {
+            public void mouseExited(MouseEvent e) {                                                     //when the cursor leaves the button, change the button's image to its normal version
                 menu.setIcon(menuIcon);
             }
         });
 
-        exit.addMouseListener(new MouseAdapter() {
+        exit.addMouseListener(new MouseAdapter() {                                                      //detect any mouse action
             @Override
-            public void mouseClicked(MouseEvent e) {
+            public void mouseClicked(MouseEvent e) {                                                    //exit the game when clicked
                 System.exit(0);
             }
 
             @Override
-            public void mouseEntered(MouseEvent e) {
+            public void mouseEntered(MouseEvent e) {                                                    //when the cursor is on the button, change the button's image to its "selected" version
                 exit.setIcon(exitSelectedIcon);
             }
 
             @Override
-            public void mouseExited(MouseEvent e) {
+            public void mouseExited(MouseEvent e) {                                                     //when the cursor leaves the button, change the button's image to its normal version
                 exit.setIcon(exitIcon);
             }
         });  
 
 
-        retry.setBounds(width/2-100, height/2 + 100, 91, 23);
+        retry.setBounds(width/2-100, height/2 + 100, 91, 23);                              //set the button's size and add it to the Panel
         retry.setVisible(true);
         add(retry);
 
@@ -119,26 +119,26 @@ public class EndMenuFollow extends JPanel{
         scoreText.setForeground(Color.WHITE);
         scoreText.setBounds(600, 200, 2000, 50);
         scoreText.setFont(font);
-        add(scoreText);
+        add(scoreText);                                                                                 //add the score to the Panel
 
         HighscoreText = new JLabel("Highscore : " + Integer.toString(game.getMaxScore()));
         HighscoreText.setForeground(Color.WHITE);
         HighscoreText.setBounds(600, 300, 2000, 50);
         HighscoreText.setFont(font);
-        add(HighscoreText);
+        add(HighscoreText);                                                                             //add the highscore to the Panel
     }
 
     public void initializeGame(GameMode mode) {
         setVisible(false);
         Window frame = (Window) SwingUtilities.getWindowAncestor(this);
         frame.getContentPane().remove(this);
-        Board board = new Board(mode); 
-        frame.add(board);
-        board.requestFocusInWindow(); 
+        Board board = new Board(mode);                                                                  //create an instance of Board
+        frame.add(board);                                                                               //add the Board to the frame
+        board.requestFocusInWindow();                                                                   //request focus on the Board's component
     }
 
     @Override
-    public void paintComponent(Graphics g){
+    public void paintComponent(Graphics g){                                                             //paint the background for the menu
         super.paintComponent(g);
         g.drawImage(LoadImage.endMenuFollow.getSprite(), 0, 0, null);
     }
