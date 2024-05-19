@@ -15,29 +15,35 @@ import javax.swing.SwingUtilities;
 import src.model.GameMode;
 import src.model.GameState;
 
+/**
+ * class extending Jpanel which shows the EndGame screen for the versus mode
+ */
 public class EndMenuVs extends JPanel{
-    private final ImageIcon retryIcon = new ImageIcon(LoadImage.retryButton.getSprite());               //add images for the buttons
+    //add images for the buttons
+    private final ImageIcon retryIcon = new ImageIcon(LoadImage.retryButton.getSprite());               
     private final ImageIcon retrySelectedIcon = new ImageIcon(LoadImage.selectedRetryButton.getSprite());
     private final ImageIcon menuIcon = new ImageIcon(LoadImage.menuButton.getSprite());
     private final ImageIcon menuSelectedIcon = new ImageIcon(LoadImage.selectedMenuButton.getSprite());
     private final ImageIcon exitIcon = new ImageIcon(LoadImage.exitButton.getSprite());
     private final ImageIcon exitSelectedIcon = new ImageIcon(LoadImage.selectedExitButton.getSprite());
 
-    private final JLabel retry = new JLabel(retryIcon);                                                 //creation of buttons
+    //creation of JLabel buttons
+    private final JLabel retry = new JLabel(retryIcon);                                                 
     private final JLabel menu = new JLabel(menuIcon);
     private final JLabel exit = new JLabel(exitIcon);
 
-    private JLabel score1Text, score2Text, HighscoreText, winnerText;                                   //creation of texts
+    //creation of JLabel texts
+    private JLabel score1Text, score2Text, HighscoreText, winnerText;                                   
     private Font font;
     private String winnerS;
     private int numWinner;
-
+   
     public EndMenuVs(int width, int height, GameState game, int winner){
         setLayout(null);
         setPreferredSize(new Dimension(width, height));
         setVisible(true);
 
-        numWinner = winner;                                                                             //get the winner
+        numWinner = winner;                                                                             
 
         if(winner==(-1)){
             winnerS = "Tie";                                                                            
@@ -53,21 +59,22 @@ public class EndMenuVs extends JPanel{
             System.out.println(e.getMessage());
         }
 
-        retry.addMouseListener(new MouseAdapter() {                                                     //detect any mouse action
+        //add a mouse listener for each buttons
+        retry.addMouseListener(new MouseAdapter() {                                                     
             @Override
-            public void mouseClicked(MouseEvent e) {                                                    //launch the Versus game mode when clicked
-                Sounds.playSelectedSound();                                                             //play the "selected" sound
-                Sounds.playTwoPlayersSound();                                                           //play the Versus mode music
+            public void mouseClicked(MouseEvent e) {                                                    
+                Sounds.playSelectedSound();                                                             
+                Sounds.playTwoPlayersSound();                                                           
                 initializeGame(GameMode.VERSUS);
             }
 
             @Override
-            public void mouseEntered(MouseEvent e) {                                                    //when the cursor is on the button, change the button's image to its "selected" version
+            public void mouseEntered(MouseEvent e) {
                 retry.setIcon(retrySelectedIcon);
             }
 
             @Override
-            public void mouseExited(MouseEvent e) {                                                      //when the cursor leaves the button, change the button's image to its normal version
+            public void mouseExited(MouseEvent e) {                                                      
                 retry.setIcon(retryIcon);
             }
 
@@ -75,45 +82,45 @@ public class EndMenuVs extends JPanel{
 
         });
 
-        menu.addMouseListener(new MouseAdapter() {                                                      //detect any mouse action
+        menu.addMouseListener(new MouseAdapter() {                                                      
             @Override
-            public void mouseClicked(MouseEvent e) {                                                    //close the actual menu and create a main menu when clicked
+            public void mouseClicked(MouseEvent e) {                                                    
                 endVs.setVisible(false);            
                 Window frame = (Window) SwingUtilities.getWindowAncestor(endVs);
                 frame.getContentPane().remove(endVs);
-                frame.add(new StartMenu(width, height));                                                //add the the main menu to the frame
+                frame.add(new StartMenu(width, height));                                                 
             }
 
             @Override
-            public void mouseEntered(MouseEvent e) {                                                    //when the cursor is on the button, change the button's image to its "selected" version
+            public void mouseEntered(MouseEvent e) {
                 menu.setIcon(menuSelectedIcon);
             }
 
             @Override
-            public void mouseExited(MouseEvent e) {                                                     //when the cursor leaves the button, change the button's image to its normal version
+            public void mouseExited(MouseEvent e) {                                                     
                 menu.setIcon(menuIcon);
             }
         });
 
-        exit.addMouseListener(new MouseAdapter() {                                                      //detect any mouse action
+        exit.addMouseListener(new MouseAdapter() {                                                      
             @Override
-            public void mouseClicked(MouseEvent e) {                                                    //exit the game when clicked
+            public void mouseClicked(MouseEvent e) {                                                    
                 System.exit(0);
             }
 
             @Override
-            public void mouseEntered(MouseEvent e) {                                                    //when the cursor is on the button, change the button's image to its "selected" version
+            public void mouseEntered(MouseEvent e) {
                 exit.setIcon(exitSelectedIcon);
             }
 
             @Override
-            public void mouseExited(MouseEvent e) {                                                     //when the cursor leaves the button, change the button's image to its normal version
+            public void mouseExited(MouseEvent e) {                                                     
                 exit.setIcon(exitIcon);
             }
         });  
 
-
-        retry.setBounds(width/2-100, height/2 + 100, 91, 23);                              //set the button's size and add it to the Panel
+        //adds the buttons and texts to the panel
+        retry.setBounds(width/2-100, height/2 + 100, 91, 23);                              
         retry.setVisible(true);
         add(retry);     
 
@@ -136,51 +143,58 @@ public class EndMenuVs extends JPanel{
             winnerText.setForeground(Color.BLACK);
         }
         if(winner == -1){
-            winnerText.setBounds(800, 100, 2000, 50);                                 //show "Tie"
+            winnerText.setBounds(800, 100, 2000, 50);                                 
         }else{
-            winnerText.setBounds(600, 100, 2000, 50);                                 //show the winner
+            winnerText.setBounds(600, 100, 2000, 50);                                 
         }
         winnerText.setFont(font);
-        add(winnerText);                                                                               //add the text to the Panel
+        add(winnerText);                                                                               
 
         score1Text = new JLabel("Player 1 score : " + Integer.toString(game.getPlayers()[0].getScore()));  
         score1Text.setForeground(Color.BLACK);
         score1Text.setBounds(100, 200, 2000, 50);
         score1Text.setFont(font);
-        add(score1Text);                                                                               //add player 1's score to the Panel
+        add(score1Text);                                                                               
 
         score2Text = new JLabel("Player 2 score : " + Integer.toString(game.getPlayers()[1].getScore()));   
         score2Text.setForeground(Color.BLACK);
         score2Text.setBounds(100, 300, 2000, 50);
         score2Text.setFont(font);
-        add(score2Text);                                                                                //add player 1's score to the Panel                                                                           
+        add(score2Text);                                                                                                                                                         
 
         HighscoreText = new JLabel("Highscore : " + Integer.toString(game.getMaxScore()));              
         HighscoreText.setForeground(Color.BLACK);
         HighscoreText.setBounds(600, 400, 2000, 50);
         HighscoreText.setFont(font);
-        add(HighscoreText);                                                                             //add the highscore to the Panel
+        add(HighscoreText);                                                                             
 
     }
 
-    public void initializeGame(GameMode mode) {                                                         //initialize a new game when the Retry button is clicked
+    /**
+     * function which initialize a new game based on the same game mode as the previous game
+     * @param mode : the selected game mode
+     */
+    public void initializeGame(GameMode mode) {                                                         
         setVisible(false);
         Window frame = (Window) SwingUtilities.getWindowAncestor(this);
         frame.getContentPane().remove(this);
-        Board board = new Board(mode);                                                                  //create an instance of Board
-        frame.add(board);                                                                               //add the Board to the frame
-        board.requestFocusInWindow();                                                                   //request focus on the Board's component
+        Board board = new Board(mode);                                                                  
+        frame.add(board);                                                                               
+        board.requestFocusInWindow();                                                                   
     }
 
+    /**
+     * draws the background image of the menu
+     */
     @Override
-    public void paintComponent(Graphics g){                                                             //paint the background for the menu
+    public void paintComponent(Graphics g){                                                             
         super.paintComponent(g);
         if(numWinner == 1){
-            g.drawImage(LoadImage.endMenuVs1.getSprite(), 0, 0, null);                     //case where player 1 wins
+            g.drawImage(LoadImage.endMenuVs1.getSprite(), 0, 0, null);                     
         }else if(numWinner == 2){
-            g.drawImage(LoadImage.endMenuVs2.getSprite(), 0, 0, null);                     //case where player 2 wins 
+            g.drawImage(LoadImage.endMenuVs2.getSprite(), 0, 0, null);                      
         }else{
-            g.drawImage(LoadImage.endMenuCoop.getSprite(), 0, 0, null);                    //case where ther is a tie
+            g.drawImage(LoadImage.endMenuCoop.getSprite(), 0, 0, null);                    
         }
     }
 }
