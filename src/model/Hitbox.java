@@ -5,7 +5,9 @@ import java.util.ArrayList;
 
 import src.model.Entite.AncestorEntity;
 
-
+/**
+ * Class representing the visual edges of each object
+ */
 public class Hitbox {
     Polygon contenu = new Polygon();
     ArrayList<Coord> listPoint = new ArrayList<>();
@@ -43,6 +45,12 @@ public class Hitbox {
         return contenu;
     }
 
+    /**
+     * moves the hitbox x on the abscissa and y on the ordinate taking into account the angle of the entity
+     * @param x the translation in abscissa to be done
+     * @param y the translation in ordinate to be done
+     * @param angle the angle of the entity
+     */
     public void translate(int x, int y, int angle){
         for (Coord c:listPoint){
             c.setX(c.getX()+x);
@@ -52,6 +60,10 @@ public class Hitbox {
         rotate(angle);
     }
 
+    /**
+     * rotates the hitbox with the degree of angle
+     * @param angle the degree to rotate
+     */
     public void rotate(int angle){
         double angleRadians = Math.toRadians(angle);
         double centerX = 0, centerY = 0;

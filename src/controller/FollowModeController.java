@@ -12,7 +12,6 @@ import java.awt.event.MouseMotionListener;
 /*
 * Le FollowModeController est le controller permettant de jouer dans le "FollowMode"
 * il s'agit d'un mode controlé à la souris
-* Pour le moment ne fonctionne pas
 */
 public class FollowModeController implements MouseListener,MouseMotionListener {
     GameState game;

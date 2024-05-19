@@ -4,6 +4,9 @@ import src.model.Entite.Knife;
 import src.view.BetterColor;
 import src.view.Particle;
 
+/**
+ * class representing the player and his information
+ */
 public class Players {
     private int score;
     private int combo;
