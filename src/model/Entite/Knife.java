@@ -30,9 +30,6 @@ public class Knife extends AncestorEntity {
         this.owner = owner;
     }
 
-    public void destroy(){
-    }
-
     public static int getCos(int x){
         double a = Math.toRadians(x);
         return (int) Math.round(Math.cos(a)*10000);
@@ -62,7 +59,7 @@ public class Knife extends AncestorEntity {
     //public static Coord debugPoint = new Coord(0,0); //debug
 
     /**
-     * 
+     * moves the knife and its hitbox according to its vector and the game mode in which it is, also manages the moment when the knife leaves the screen
      */
     @Override
     public void move() {
@@ -90,7 +87,7 @@ public class Knife extends AncestorEntity {
                     listVectDeplacement = new ArrayList<>();
                     listVectDeplacement.add(game.getGameMode().getOriginsVect()[this.getPlayerNumber()].clone());
                 }
-                this.updatePos(game);
+                this.updatePos();
                 init();
             } else {
                 setPosition(new Coord(-1000, -1000));
@@ -100,7 +97,7 @@ public class Knife extends AncestorEntity {
     }
 
     /**
-     * 
+     * handles knife collision depending on game mode
      */
     public void knifeCollision(){
         if (game.getGameMode() != GameMode.FOLLOWMODE) {
@@ -110,7 +107,7 @@ public class Knife extends AncestorEntity {
             } else {
                 listVectDeplacement = new ArrayList<>();
                 listVectDeplacement.add(game.getGameMode().getOriginsVect()[this.getPlayerNumber()].clone());
-                this.updatePos(game);
+                this.updatePos();
                 this.startRotation();
                 init();
             }
@@ -118,15 +115,31 @@ public class Knife extends AncestorEntity {
     }
 
     @Override
-    public void updatePos(GameState game){
-        super.updatePos(game);
+    public void updatePos(){
+        super.updatePos();
         position = game.getGameMode().getOriginsVect()[getPlayerNumber()].getOrigine().clone();
     }
 
+    public void destroy(){}
+
+    /**
+     * this function allows you to clone a knife (according to the prototype pattern) and give it a new movement vector and assign it to a player
+     * @param strai the movement vector 
+     * @param playerNumber the player to whom to assign the knife
+     * @param game current game mode
+     * @return the cloned knife with the correct parameters
+     */
     public Knife clone(Straight strai, int playerNumber, GameState game){
         return new Knife(strai, (playerNumber == 1 ? LoadImage.blueKnife : LoadImage.redKnife), this.rotationSpeed, deplacementSpeed, playerNumber, game);
     }
 
+    /**
+     * this function allows you to clone a knife (according to the prototype pattern) and give it a new movement vector and assign it to a player
+     * @param strai the list of movement vector 
+     * @param playerNumber the player to whom to assign the knife
+     * @param game current game mode
+     * @return the cloned knife with the correct parameters
+     */
     public Knife clone(ArrayList<Straight> strai, int playerNumber, GameState game){
         return new Knife(strai, (playerNumber == 1 ? LoadImage.blueKnife : LoadImage.redKnife), this.rotationSpeed, deplacementSpeed, playerNumber, game);
     }

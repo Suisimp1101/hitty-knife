@@ -37,6 +37,12 @@ public class Coord {
         return (coordinateY.getX() == coordinateY.getX() && coordinateY.getY() == coordinateY.getY());
     }
 
+    /**
+     * 
+     * @param coordinate the Coord object to be compared
+     * @param step the gap to be tested
+     * @return true if the tested object is next to this with an interval of step, false otherwise
+     */
     public boolean nextTo(Coord coordinate, int step){
         return (this.getX() >= coordinate.getX()-step && this.getX() <= coordinate.getX() + step) && (this.getY() >= coordinate.getY()-step && this.getY() <= coordinate.getY()+step);
     }
@@ -65,6 +71,11 @@ public class Coord {
         return new Coord(x, y);
     }
 
+    /**
+     * convert a Point object to a Coord object
+     * @param p the Point to convert
+     * @return the Coord object
+     */
     public static Coord fromPoint(Point p) {
         return new Coord((int) Math.round(p.getX()), (int) Math.round(p.getY()));
     }

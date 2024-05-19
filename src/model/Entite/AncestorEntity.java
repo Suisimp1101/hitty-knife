@@ -9,6 +9,9 @@ import src.view.Board;
 import src.view.LoadImage;
 
 
+/**
+ * The parent class of all game entities
+ */
 public abstract class AncestorEntity implements Moveable {
     protected List<Straight> listVectDeplacement;
     protected List<Straight> originalListVectDeplacement;
@@ -25,6 +28,7 @@ public abstract class AncestorEntity implements Moveable {
     public static final int straightDeplacement = 0;
     public static final int upperCurvedDeplacement = 1;
     public static final int lowerCurvedDeplacement = 2;
+    //public static Coord debugPoint = new Coord(0, 0); //debug (affiche un rond indiquant le point de controle (voir deplacementBezier)
 
     protected int rotationSpeed;
     protected int angle;
@@ -68,6 +72,9 @@ public abstract class AncestorEntity implements Moveable {
         originalSpeed = vitesse;
     }
 
+    /**
+     * @return true if a collision has occurred, false otherwise
+     */
     public boolean getTouched(){
         return touched;
     }
@@ -75,6 +82,11 @@ public abstract class AncestorEntity implements Moveable {
     public void setTouched(boolean t){
         this.touched = t;
     }
+
+    /**
+     * 
+     * @return the displacement vector
+     */
     public Straight getVect() {
         return listVectDeplacement.get(0);
     }
@@ -143,6 +155,10 @@ public abstract class AncestorEntity implements Moveable {
         return (position.nextTo(listVectDeplacement.get(0).getArrive(), deplacementSpeed));
     }
 
+    /**
+     * 
+     * @return boolean wheter the entity moves or not
+     */
     public boolean isMoving() {
         if(direction == null || !isMoving) {
             return false;
@@ -150,14 +166,24 @@ public abstract class AncestorEntity implements Moveable {
         return !direction.isEmpty();
     }
 
+    /**
+     * activates the movement of the entity 
+     */
     public void startMoving() {
         isMoving = true;
     }
 
+    /**
+     * stop the movement of the entity
+     */
     public void stopMoving() {
         isMoving = false;
     }
 
+    /**
+     * 
+     * @return the next position where the entity should be
+     */
     public ArrayList<Coord> getNextPositions() {
         return direction;
     }
@@ -184,6 +210,9 @@ public abstract class AncestorEntity implements Moveable {
         return angle;
     }
 
+    /**
+     * correctly increments the current rotation of the entity
+     */
     public void moveRotation() {
         if (isRotating()){
             angle +=rotationSpeed;
@@ -191,20 +220,35 @@ public abstract class AncestorEntity implements Moveable {
         }
     }
 
+    /**
+     * stops the rotation of an object
+     */
     public void stopRotation(){
         isRotating=false;
         deplacementSpeed += 6;
     }
 
+    /**
+     * start the rotation of an object
+     */
     public void startRotation(){
         isRotating=true;
         deplacementSpeed=originalSpeed;
     }
 
+
+    
+
+    /**
+     * reverses the rotation of an object
+     */
     public void reverseRotation(){
         isRotating=!isRotating;
     }
 
+    /**
+     * @return true if the object rotates, false otherwise
+     */
     public boolean isRotating(){
         return isRotating;
     }
@@ -236,12 +280,11 @@ public abstract class AncestorEntity implements Moveable {
         }
     }
 
-    //public static Coord debugPoint = new Coord(0, 0); //debug (affiche un rond indiquant le point de controle (voir deplacementBezier)
 
     /**
      * Calculates and return the euclidian distance between 2 points of real coordinates.
      * 
-     * {@a}{@b} two points of RealCoordinates.
+     * @param {@a}{@b} two points of RealCoordinates.
      * @return the distance (in double) between the points.
     */
     public static double euclidianDistance(Coord a, Coord b){
@@ -336,7 +379,10 @@ public abstract class AncestorEntity implements Moveable {
         return(this.getHitbox().getContenu().intersects(d.getHitbox().getContenu().getBounds2D()));
     }
 
-    public void updatePos(GameState game){
+    /**
+     * update hitbox position
+     */
+    public void updatePos(){
         this.hitbox = new Hitbox(this);
     }
 

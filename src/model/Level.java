@@ -7,14 +7,11 @@ import src.view.LoadImage;
 import java.util.ArrayList;
 import java.util.List;
 
+
+/**
+ * The Class representing the solo mode levels
+ */
 public class Level {
-    // d'avoir une liste de level sur laquelle on bouclera h24 jusqua que l'user perde ou quitte (ou a la limite quand il atteind un certain nombre de point)
-    // La classe level contiendra l'information de toute les cibles présent dans le level et de leurs comportements (vitesse et trajectoire différentes)
-    // les levels doivent etre exprimés sous forme de fichier
-
-    //
-
-
     private int levelNum;       //correspond au numero attribué au level
     private List<Target> targets;   //liste des cibles présentes dans le niveau
     private final boolean isBoss;
@@ -41,6 +38,13 @@ public class Level {
         this.targets.remove(c);
     }
 
+    /**
+     * places the targets at random position in a predefined zone going from initX to endX on the abscissa and initY to endY on the ordinate
+     * @param initX the start of the zone at x
+     * @param endX the end of the zone at x
+     * @param initY the start of the zone at y
+     * @param endY the end of the zone at y
+     */
     public void addRandomTargets(int initX, int endX, int initY, int endY) {
         Coord tempCoord = new Coord(GameState.getRandomNumber(initX, endX), GameState.getRandomNumber(initY, endY));
         switch (typeDeplacement) {
@@ -59,9 +63,17 @@ public class Level {
         }
     }
 
+    /**
+     * add a boss to the current list of target
+     */
     public void addBoss(){
         targets.add(Target.Boss1.clone());
     }
+
+    /**
+     * 
+     * @return true if all targets have been destroyed
+     */
     public boolean levelCleared(){
         return this.targets.isEmpty();
     }
@@ -70,8 +82,10 @@ public class Level {
         targets.clear();
     }
 
+    /**
+     * places all targets of the current level in zones depending on the number of targets to place (only for solo mode)
+     */
     public void reRandom(){
-        //System.out.println(this.levelNum);
         int taille = targets.size();
         int sizeZone = (int)Board.tailleEcran.getWidth()/Math.max(Integer.valueOf(taille),1);
         int initX = (int)((Board.tailleEcran.getWidth()/15.36)/2);

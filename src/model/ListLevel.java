@@ -4,10 +4,9 @@ import java.io.FileInputStream;
 import java.util.ArrayList;
 import java.util.Scanner;
 import java.util.List;
-import src.model.Entite.AncestorEntity;
 import src.model.Entite.Target;
 import src.view.Board;
-import src.view.LoadImage;
+
 
 public class ListLevel {
     public static String levelFilePath = src.view.Window.BASE+"Levels";

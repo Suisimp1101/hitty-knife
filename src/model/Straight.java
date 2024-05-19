@@ -6,7 +6,7 @@ import java.util.List;
 
 
 /*
- * Classe utilisée pour modéliser un Vecteur composé de deux points
+ * Class used to model a Vector composed of two points
  */
 public class Straight {
     private Coord origine;
@@ -46,10 +46,18 @@ public class Straight {
         return origine + " -> " + arrive;
     }
 
+    /**
+     * @return a copy of the current straight
+     */
     public Straight clone(){
         return new Straight(origine, arrive);
     }
 
+    /**
+     * calculating the angle between the actual straight lines and the b straight
+     * @param b the straight to compare
+     * @return the angle between the two straight
+     */
     public int angleBetweenTwoStraight(Straight b) {
         double x1 = getArrive().getX() - getOrigine().getX();
         double x2 = getArrive().getY() - getOrigine().getY();
@@ -63,6 +71,10 @@ public class Straight {
         return (int) Math.round(Math.acos((x1 * y1 + x2 * y2) / (distanceA * distanceB)) * (180/Math.PI));
     }
 
+    /**
+     * returns the list of straight
+     * @param l the list to return
+     */
     public static void reverseList(List<Straight> l) {
         for(int i = 0; i < l.size(); i++) {
             l.set(i, l.get(i).getVecteurInverse());

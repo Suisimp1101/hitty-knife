@@ -3,14 +3,14 @@ package src.model;
 import src.view.Board;
 import src.view.LoadImage;
 
-/*
- * Enumération contenant les informations des différents mode de jeu :
- *      - Solo -> jeu de base
- *      - Coop -> jeu de base mais avec deux couteaux controlable chacun par un joueur et qui se détruise si ils s'entrechoque
- *      - Versus -> pareil qu'en Coop sauf que chacun a des cibles de couleurs différentes si tu détruit la cible de ta couleur +5pts, si tu détruis la cible de la couleur de ton adversaire +1pts
- *      - FollowMode -> le couteau suit la souris
- * 
- *      Chaque mode de jeu est parametré par son nombre de joueur(nbKnife) et le nombre de vie par joueur(lives). (Chaque mode de jeu peuvent avoir un nombre de vie personnalisé)
+/**
+ * List containing information about the different game modes:
+ * - Single player -> base game
+ * - Coop -> basic game but with two knives each controllable by a player and which are destroyed if they collide
+ * - Versus -> the same as in Coop except that everyone has targets of different colors if you destroy the target of your color +5pts, if you destroy the target of your opponent's color +1pts
+ * - FollowMode -> the knife follows the mouse
+ *
+ * Each game mode is configured by its number of players (nbKnife) and the number of lives per player (lives). (Each game mode can have a custom number of lives)
  */
 public enum GameMode {
     SOLO(1, 3), COOP(2, 6), VERSUS(2, 3), FOLLOWMODE(1, 3);

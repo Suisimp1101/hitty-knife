@@ -36,6 +36,12 @@ public class Target extends AncestorEntity {
         this.basePv = pv;
     }
 
+    /**
+     * Initializes a new target according to the prototype pattern depending on the player number to whom the target will be assigned and its new vector
+     * @param numplayer the player to assign the target to
+     * @param vect the displacement vector that the target will have
+     * @return the new target with the correct parameters
+     */
     public static Target initialiseTarget(int numplayer, Straight vect) {
         Target newTarget;
         switch(numplayer) {
@@ -54,6 +60,10 @@ public class Target extends AncestorEntity {
         }
     }
 
+    /**
+     * launches a timer which will regularly spawn a gold target, it is a target which can be broken by both players without giving a penalty and which gives more points than a normal target.
+     * @param game current game mode
+     */
     public static void initialiseGoldenTarget(GameState game) {
         int x1 = (int) Board.tailleEcran.getWidth()/3;
         int x2 = (2*(int) Board.tailleEcran.getWidth()/3)-(int)(Board.tailleEcran.getWidth()/9.6);
@@ -70,6 +80,9 @@ public class Target extends AncestorEntity {
         }, GameState.getRandomNumber(3000, 7000));
     }
 
+    /**
+     * function managing the reduction of HP and destruction if necessary
+     */
     public void destroy(){
         pv--;
         if(this.pv==0){
@@ -106,6 +119,9 @@ public class Target extends AncestorEntity {
         }
     }
 
+    /**
+     * manage the collision of this target
+     */
     public void targetCollision(){
         this.destroy();
         this.setTouched(true);
@@ -117,6 +133,9 @@ public class Target extends AncestorEntity {
         }, 500);
     }
 
+    /**
+     * return a clone of this target
+     */
     public Target clone(){
         return new Target (new ArrayList<>(listVectDeplacement), this.imgChar, this.deplacementSpeed, this.typeDeplacement, this.basePv, getPlayerNumber(), getGameState());
     }
