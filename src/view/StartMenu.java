@@ -18,6 +18,9 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
 
+/**
+ * class extending JPanel which shows the main menu of the game
+ */
 public class StartMenu extends JPanel{
     private ImageIcon startIcon;
     private ImageIcon startSelectedIcon;
@@ -31,6 +34,7 @@ public class StartMenu extends JPanel{
     private ImageIcon soundIcon;
     private ImageIcon soundSelectedIcon;
 
+    //creation of JLabel objects 
     private final JLabel start = new JLabel();
 
     private final JLabel shop = new JLabel();
@@ -49,6 +53,7 @@ public class StartMenu extends JPanel{
         setPreferredSize(new Dimension(width, height));
         setVisible(true);
 
+        //adds the JPanel objects created earlier
         start.setBounds((int)(width/2.23), (int)(height/1.80), (int)(width/14.59), (int)(height/37));
         start.setVisible(true);     
 
@@ -74,6 +79,9 @@ public class StartMenu extends JPanel{
 
         StartMenu s = this;
 
+        /**
+         * adds a mouse listener for every JLabel objects
+         */
         start.addMouseListener(new MouseAdapter() {
             @Override
             public void mouseClicked(MouseEvent e) {
@@ -169,15 +177,15 @@ public class StartMenu extends JPanel{
      * updates the JComboBox with all the texture packs directories
      */
     public void dirUpdate() {
-        texturePackComboBox.removeAllItems(); //on vide les éléments contenus dans le comboBox pour rajouter tous les éléments
-        Path dir = Paths.get(Window.BASE+"TexturePacks"); //On garde le chemin relatif du dossier contenant les packs de textures
+        texturePackComboBox.removeAllItems(); //removes the elements in the comboBox and adds new ones
+        Path dir = Paths.get(Window.BASE+"TexturePacks"); //keeps the texture packs folder's relative path
 
-        ArrayList<Path> dirList = new ArrayList<>(); //on crée une liste qui conserve tous les dossiers sauf le dossier du pack actuellement utilisé
+        ArrayList<Path> dirList = new ArrayList<>(); //creates a new list in whick all the texture packs folders are stocked except the current one 
 
         try (DirectoryStream<Path> stream = Files.newDirectoryStream(dir)) {
             for(Path file : stream) {
                 if (file.toString().contains(getTexturePack(Window.TEXTUREPACK))) {
-                    texturePackComboBox.addItem(file); //on ajoute comme premier élément le texture pack actuellement utilisé
+                    texturePackComboBox.addItem(file); //adds the current texture pack as the first element to the comboBox
                 } else {
                     dirList.add(file);
                 }
@@ -188,7 +196,7 @@ public class StartMenu extends JPanel{
         }
 
         for (Path file : dirList) {
-            //on rajoute ensuite tous les autres dossiers détectés sauvegardés dans la liste
+            //adds all the remaining detected folders in the list to the comboBox
             texturePackComboBox.addItem(file);
         }
     }

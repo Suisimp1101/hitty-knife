@@ -15,21 +15,27 @@ import javax.swing.SwingUtilities;
 import src.model.GameMode;
 import src.model.GameState;
 
+/**
+ * class extending Jpanel which shows the EndGame screen for the coop mode
+ */
 public class EndMenuCoop extends JPanel{
-    private final ImageIcon retryIcon = new ImageIcon(LoadImage.retryButton.getSprite());
+    //add images for the buttons
+    private final ImageIcon retryIcon = new ImageIcon(LoadImage.retryButton.getSprite());               
     private final ImageIcon retrySelectedIcon = new ImageIcon(LoadImage.selectedRetryButton.getSprite());
     private final ImageIcon menuIcon = new ImageIcon(LoadImage.menuButton.getSprite());
     private final ImageIcon menuSelectedIcon = new ImageIcon(LoadImage.selectedMenuButton.getSprite());
     private final ImageIcon exitIcon = new ImageIcon(LoadImage.exitButton.getSprite());
     private final ImageIcon exitSelectedIcon = new ImageIcon(LoadImage.selectedExitButton.getSprite());
 
-    private final JLabel retry = new JLabel(retryIcon);
+    //creation of JLabel buttons
+    private final JLabel retry = new JLabel(retryIcon);                                                 
     private final JLabel menu = new JLabel(menuIcon);
     private final JLabel exit = new JLabel(exitIcon);
 
-    private JLabel scoreText, HighscoreText;
+    //creation of JLabel texts
+    private JLabel scoreText, HighscoreText;                                                            
     private Font font;
-
+    
     public EndMenuCoop(int width, int height, GameState game){
         setLayout(null);
         setPreferredSize(new Dimension(width, height));
@@ -43,11 +49,12 @@ public class EndMenuCoop extends JPanel{
             System.out.println(e.getMessage());
         }
 
-        retry.addMouseListener(new MouseAdapter() {
+        //adds a mouse listener for each buttons
+        retry.addMouseListener(new MouseAdapter() {                                                     
             @Override
-            public void mouseClicked(MouseEvent e) {
-                Sounds.playSelectedSound();
-                Sounds.playTwoPlayersSound();
+            public void mouseClicked(MouseEvent e) {                                                    
+                Sounds.playSelectedSound();                                                             
+                Sounds.playTwoPlayersSound();                                                           
                 initializeGame(GameMode.COOP);
             }
 
@@ -57,7 +64,7 @@ public class EndMenuCoop extends JPanel{
             }
 
             @Override
-            public void mouseExited(MouseEvent e) {
+            public void mouseExited(MouseEvent e) {                                                     
                 retry.setIcon(retryIcon);
             }
 
@@ -65,13 +72,13 @@ public class EndMenuCoop extends JPanel{
 
         });
 
-        menu.addMouseListener(new MouseAdapter() {
+        menu.addMouseListener(new MouseAdapter() {                                                      
             @Override
-            public void mouseClicked(MouseEvent e) {
+            public void mouseClicked(MouseEvent e) {                                                    
                 endCoop.setVisible(false);
                 Window frame = (Window) SwingUtilities.getWindowAncestor(endCoop);
                 frame.getContentPane().remove(endCoop);
-                frame.add(new StartMenu(width, height));
+                frame.add(new StartMenu(width, height));                                                 
             }
 
             @Override
@@ -80,14 +87,14 @@ public class EndMenuCoop extends JPanel{
             }
 
             @Override
-            public void mouseExited(MouseEvent e) {
+            public void mouseExited(MouseEvent e) {                                                     
                 menu.setIcon(menuIcon);
             }
         });
 
-        exit.addMouseListener(new MouseAdapter() {
+        exit.addMouseListener(new MouseAdapter() {                                                      
             @Override
-            public void mouseClicked(MouseEvent e) {
+            public void mouseClicked(MouseEvent e) {                                                    
                 System.exit(0);
             }
 
@@ -97,49 +104,56 @@ public class EndMenuCoop extends JPanel{
             }
 
             @Override
-            public void mouseExited(MouseEvent e) {
+            public void mouseExited(MouseEvent e) {                                                     
                 exit.setIcon(exitIcon);
             }
         });  
 
-
-        retry.setBounds(width/2-100, height/2 + 100, 91, 23);
+        //adds the buttons and texts to the panel
+        retry.setBounds(width/2-100, height/2 + 100, 91, 23);                              
         retry.setVisible(true);
-        add(retry);
+        add(retry);                                                                                     
 
         menu.setBounds(width/2-100, height/2 + 140, 74, 23);
         menu.setVisible(true);
-        add(menu);
+        add(menu);                                                                                      
 
         exit.setBounds(width/2-100, height/2 + 180, 74, 23);
         exit.setVisible(true);
-        add(exit);
+        add(exit);                                                                                      
 
         scoreText = new JLabel("Votre score : " + Integer.toString(game.getTotalScore()));
         scoreText.setForeground(Color.BLACK);
         scoreText.setBounds(600, 200, 2000, 50);
         scoreText.setFont(font);
-        add(scoreText);
+        add(scoreText);                                                                                 
 
         HighscoreText = new JLabel("Highscore : " + Integer.toString(game.getMaxScore()));
         HighscoreText.setForeground(Color.BLACK);
         HighscoreText.setBounds(600, 300, 2000, 50);
         HighscoreText.setFont(font);
-        add(HighscoreText);
+        add(HighscoreText);                                                                             
 
     }
 
-    public void initializeGame(GameMode mode) {
+    /**
+     * function which initialize a new game based on the same game mode as the previous game
+     * @param mode : the selected game mode
+     */
+    public void initializeGame(GameMode mode) {                                                         
         setVisible(false);
         Window frame = (Window) SwingUtilities.getWindowAncestor(this);
         frame.getContentPane().remove(this);
-        Board board = new Board(mode); 
-        frame.add(board);
-        board.requestFocusInWindow();
+        Board board = new Board(mode);                                                                  
+        frame.add(board);                                                                               
+        board.requestFocusInWindow();                                                                   
     }
 
+    /**
+     * draws the background image of the menu
+     */
     @Override
-    public void paintComponent(Graphics g){
+    public void paintComponent(Graphics g){                                                             
         super.paintComponent(g);
         g.drawImage(LoadImage.endMenuCoop.getSprite(), 0, 0, null);
     }
