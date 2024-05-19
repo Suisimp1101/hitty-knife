@@ -320,7 +320,7 @@ public class ShopMenu extends JPanel {
      */
     public void paintComponent(Graphics g) {
         super.paintComponent(g);
-        g.drawImage(LoadImage.defaultBackground.getSprite(), 0, 0, null); //Loads background
+        g.drawImage(LoadImage.shopBackground.getSprite(), 0, 0, null);
         drawShop(g);
         //Reloads the icons
         player.setIcon(chosenPlayerImage);

@@ -144,6 +144,7 @@ public class LoadImage {
     public static LoadImage endMenuFollow = new LoadImage("Image/endscreenFollow.png", (int)(screenWidth),  (int)(screenHeight));           //image de fond de l'écran de fin du mode Follow
 
     // images for the shop
+    public static LoadImage shopBackground = new LoadImage("Image/shop.png", (int)(screenWidth), (int)(screenHeight));            //image de fond de la boutique
     public static LoadImage previous = new LoadImage("Buttons/previous.png", (int)(screenWidth), (int)(screenHeight));                  //image pour le bouton "prev" utilisé dans la boutique
     public static LoadImage next = new LoadImage("Buttons/next.png", (int)(screenWidth), (int)(screenHeight));                          //image pour le bouton "next" utilisé dans la boutique
     public static LoadImage randomColor = new LoadImage("Image/randomColor.png", (int)(screenWidth), (int)(screenHeight));              //images pour indiquer les couleurs des particules dans la boutique
