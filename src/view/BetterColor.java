@@ -2,6 +2,9 @@ package src.view;
 
 import java.awt.Color;
 
+/**
+ * A class allowing you to implement a "multicolor" color
+ */
 public class BetterColor {
     private Color actualColor;
     private boolean randomC;
@@ -20,6 +23,9 @@ public class BetterColor {
         return actualColor;
     }
 
+    /**
+     * @return the new BetterColor for the multicolor color
+     */
     public BetterColor update(){
         return new BetterColor(randomC, actualColor);
     }

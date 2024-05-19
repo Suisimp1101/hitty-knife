@@ -18,6 +18,9 @@ import javax.swing.SwingUtilities;
 
 import src.model.GameMode;
 
+/**
+ * A class that makes up the panel to choose the game mode
+ */
 public class SelectionMenu extends JPanel {
     private JLabel retour,solo,coop,versus,followMode,selectionText,currencyText;
 
@@ -166,6 +169,10 @@ public class SelectionMenu extends JPanel {
         add(currencyText);
     }
 
+    /**
+     * change the screen and launch the board with the selected mode
+     * @param mode the selected game mode
+     */ 
     public void initializeGame(GameMode mode) {
         setVisible(false);
         Window frame = (Window) SwingUtilities.getWindowAncestor(this);
@@ -182,6 +189,9 @@ public class SelectionMenu extends JPanel {
         drawMaxScore(g);
     } 
 
+    /**
+     * draw the max score for all the game mode
+     */
     public void drawMaxScore(Graphics g){
         g.setColor(Color.WHITE);
         g.setFont(font.deriveFont(30.0f));
@@ -191,3 +201,4 @@ public class SelectionMenu extends JPanel {
         g.drawString("Max Score : "+scoreFOLLOW, (int)Math.round(followMode.getBounds().getLocation().getX()+followMode.getWidth()/10), (int)Math.round(followMode.getBounds().getLocation().getY() + followMode.getHeight()));
     }
 }
+
