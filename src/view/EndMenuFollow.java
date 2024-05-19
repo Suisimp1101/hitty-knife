@@ -49,7 +49,7 @@ public class EndMenuFollow extends JPanel{
             System.out.println(e.getMessage());
         }
 
-        //add a mouse listener for each buttons
+        //adds a mouse listener for each buttons
         retry.addMouseListener(new MouseAdapter() {                                                     
             @Override
             public void mouseClicked(MouseEvent e) {                                                    

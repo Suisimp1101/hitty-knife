@@ -4,6 +4,9 @@ import java.awt.Graphics;
 
 import src.model.Coord;
 
+/**
+ * class which creates particles
+ */
 public interface Particle {
     boolean isDead();
     void update();

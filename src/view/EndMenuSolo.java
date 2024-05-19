@@ -53,7 +53,7 @@ public class EndMenuSolo extends JPanel{
         }
 
        
-        //add a mouse listener for each buttons
+        //adds a mouse listener for each buttons
         
         retry.addMouseListener(new MouseAdapter() {                                                     
             @Override
