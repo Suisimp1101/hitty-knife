@@ -1,74 +1,92 @@
 package src.model;
 
-import java.io.*;
-import java.util.Scanner;
-
 import src.view.Window;
 
+import java.io.*;
+
 /**
- * Class used for actions in the shop
+ * The Economy class handles the purchasing and equipping of items in the shop.
  */
 public class Economy {
-    /**
-    *Does the right action when clicked on an item in the shop : @return true if there was no probleme , false otherwise
-    * @param ind : index of the item we clicked on
-    * @param cur : money
-    * @param list : ShopData infos
-    * @param products : list of items we can buy
-    * @param choosingPlayer : the player who clicked
-    */
-    public static boolean shopAction(int ind, int cur, int[] list, Purchasable[] products,int choosingPlayer){
-        boolean success = true; //Returned boolean
-        if(list[ind+6]==1){ //If the item is already bought
-            Economy.equip(ind,list,products,choosingPlayer); //Equips the item
-        }
-        else{success = Economy.buy(ind,cur,list,products,choosingPlayer);} // Buys the item
-        return success;
-    }
 
     /**
-    *Buys an item in the shop and @return true if it worked , false otherwise
-     * @param ind : index of the item we clicked on
-     * @param cur : money
-     * @param list : ShopData infos
-     * @param products : list of items we can buy
-     * @param choosingPlayer : the player who clicked
-    */
-    private static boolean buy(int ind, int cur,int[] list, Purchasable[] products,int choosingPlayer) {
-        if(cur >= products[ind].getPrice()) { //If we have enought money
-            GameState.updateCurrency(-products[ind].getPrice());
-            list[ind+6] = 1; //Indicate that the item is bought
-            equip(ind, list, products,choosingPlayer);
-        }else{return false;}
-        return true;
-    }
-
-    /**
-     *Equips the item and saves the shopdata in the ShopData file
-     * @param ind : index of the item we clicked on
-     * @param list : ShopData infos
-     * @param products : list of items we can buy
-     * @param choosingPlayer : the player who clicked
+     * Processes a shop action, either buying or equipping an item.
+     * @param ind The index of the item in the shop.
+     * @param cur The current currency of the player.
+     * @param list The list of purchased items.
+     * @param products The array of purchasable products.
+     * @param choosingPlayer The player making the choice.
+     * @return true if the action was successful, false otherwise.
      */
-    private static void equip(int ind, int[] list,Purchasable[] products,int choosingPlayer){
-        if(ind<=2){list[2+choosingPlayer]=ind+6;} //Checks if the item is a particle
-        else{if(ind<=6){list[4+choosingPlayer]=ind+6;} //Checks if the item is a color
-        else{list[choosingPlayer]=ind+6;}} //Checks if the item is a knife
-        try{ //Rewrites the new ShopData
-            (new File(Window.BASE+"Data/ShopData")).createNewFile();
-            PrintWriter writerDataShop = new PrintWriter(Window.BASE+"Data/ShopData");
-            writerDataShop.println("CURRENTKNIFE1:" + list[0]);
-            writerDataShop.println("CURRENTKNIFE2:" + list[1]);
-            writerDataShop.println("CURRENTPARTICLE1:" + list[2]);
-            writerDataShop.println("CURRENTPARTICLE2:" + list[3]);
-            writerDataShop.println("CURRENTCOLOR1:" + list[4]);
-            writerDataShop.println("CURRENTCOLOR2:" + list[5]);
-            for(int i = 6 ; i<list.length;i++){
-                writerDataShop.println(products[i-6].getName()+":" + list[i]);
+    public static boolean shopAction(int ind, int cur, int[] list, Purchasable[] products, int choosingPlayer) {
+        boolean success = true;
+        if (list[ind + 6] == 1) { // Check if the item is already purchased
+            Economy.equip(ind, list, products, choosingPlayer); // Equip the item if already purchased
+        } else {
+            success = Economy.buy(ind, cur, list, products, choosingPlayer); // Try to buy the item if not already purchased
+        }
+        return success; // Return the success status
+    }
+
+    /**
+     * Handles the purchasing of an item.
+     * @param ind The index of the item in the shop.
+     * @param cur The current currency of the player.
+     * @param list The list of purchased items.
+     * @param products The array of purchasable products.
+     * @param choosingPlayer The player making the purchase.
+     * @return true if the purchase was successful, false otherwise.
+     */
+    private static boolean buy(int ind, int cur, int[] list, Purchasable[] products, int choosingPlayer) {
+        if (cur >= products[ind].getPrice()) { // Check if the player has enough currency
+            GameState.updateCurrency(-products[ind].getPrice()); // Deduct the price from the player's currency
+            list[ind + 6] = 1; // Mark the item as purchased
+            equip(ind, list, products, choosingPlayer); // Equip the item
+        } else {
+            return false; // Return false if the player doesn't have enough currency
+        }
+        return true; // Return true if the purchase was successful
+    }
+
+    /**
+     * Equips an item to the player.
+     * @param ind The index of the item in the shop.
+     * @param list The list of purchased items.
+     * @param products The array of purchasable products.
+     * @param choosingPlayer The player equipping the item.
+     */
+    private static void equip(int ind, int[] list, Purchasable[] products, int choosingPlayer) {
+        if (ind <= 2) { // Check if the item is a particle effect
+            list[2 + choosingPlayer] = ind + 6; // Equip particle effect
+        } else if (ind <= 6) { // Check if the item is a color
+            list[4 + choosingPlayer] = ind + 6; // Equip color
+        } else { // Item is a knife
+            list[choosingPlayer] = ind + 6; // Equip knife
+        }
+        saveShopData(list, products); // Save the updated shop data to a file
+    }
+
+    /**
+     * Saves the shop data to a file.
+     * @param list The list of purchased items.
+     * @param products The array of purchasable products.
+     */
+    private static void saveShopData(int[] list, Purchasable[] products) {
+        try {
+            (new File(Window.BASE + "Data/ShopData")).createNewFile(); // Create the shop data file if it doesn't exist
+            PrintWriter writerDataShop = new PrintWriter(Window.BASE + "Data/ShopData"); // Open the file for writing
+            writerDataShop.println("CURRENTKNIFE1:" + list[0]); // Write current knife for player 1
+            writerDataShop.println("CURRENTKNIFE2:" + list[1]); // Write current knife for player 2
+            writerDataShop.println("CURRENTPARTICLE1:" + list[2]); // Write current particle effect for player 1
+            writerDataShop.println("CURRENTPARTICLE2:" + list[3]); // Write current particle effect for player 2
+            writerDataShop.println("CURRENTCOLOR1:" + list[4]); // Write current color for player 1
+            writerDataShop.println("CURRENTCOLOR2:" + list[5]); // Write current color for player 2
+            for (int i = 6; i < list.length; i++) { // Write purchased status for each item
+                writerDataShop.println(products[i - 6].getName() + ":" + list[i]);
             }
-            writerDataShop.close();
-        } catch (Exception error){
-            System.out.println(error.getMessage());
+            writerDataShop.close(); // Close the writer
+        } catch (Exception error) {
+            System.out.println(error.getMessage()); // Print any errors that occur during file writing
         }
     }
 }
